@@ -784,6 +784,2518 @@ Before reporting the task done, check each line against the actual work:
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
+## Skill: motion-entrance
+
+One-shot entrances and small overlays, grouped. Most are CSS keyframes with a `.open`/`.closing` class pattern.
+
+### Purpose
+
+One-shot entrance motion for elements that arrive: modals, lightboxes, palettes, toasts, hero lines, and photo cards.
+It prevents entrances that flash in unstyled, fight a resting transform, or trap the user behind an overlay with no exit path.
+
+### When to use
+
+| Trigger | Example |
+| --- | --- |
+| An element must appear: modal, lightbox, palette, toast | "Open the certificate modal with a rise + backdrop fade" |
+| A page or hero needs a first-paint entrance | "Stagger the hero lines in on load" |
+| A transient message must arrive and leave | "Slide the copied toast up, then hide it" |
+
+Do NOT use when: the motion is driven by the pointer — `motion-hover` owns that; the motion is driven by scrolling — `motion-scroll` owns that; the job is the animation principles themselves (easing, stagger, performance) — `motion-design` owns those.
+
+## References
+
+| Reference | What it covers |
+|---|---|
+| [motion-theme-pop](#skill-motion-theme-pop) | Small popover pop (fade + lift + scale overshoot). |
+| [motion-command-palette-in](#skill-motion-command-palette-in) | Ctrl-K palette open/close (drop+fade in, `.closing` reverse). |
+| [motion-cert-modal](#skill-motion-cert-modal) | Backdrop blur + panel rise + rotating close icon. |
+| [motion-case-lightbox](#skill-motion-case-lightbox) | Full-screen image lightbox, two-phase fade/rise open and close. |
+| [motion-case-page-in](#skill-motion-case-page-in) | Secondary-page fade-in + View Transition crossfade. |
+| [motion-toast-slide](#skill-motion-toast-slide) | Bottom accent toast, top pop-toast, palette toast. |
+| [motion-rise-slide](#skill-motion-rise-slide) | Simple 16px rise with delay for staggered first paint. |
+| [motion-hero-rise-lines](#skill-motion-hero-rise-lines) | Staggered hero lines with clearing blur. |
+| [motion-photo-card-enter](#skill-motion-photo-card-enter) | Featured photo card rises/scales into its resting tilt. |
+| [motion-spinning-badge](#skill-motion-spinning-badge) | Pop-in + continuous spin, reverse spin on hover. |
+| [motion-script-squiggle](#skill-motion-script-squiggle) | SVG stroke-dashoffset draw-on + script label. |
+| [motion-hoverme-hint](#skill-motion-hoverme-hint) | "Hover me" hint that shows once and hides. |
+| [motion-ambient-orbs](#skill-motion-ambient-orbs) | Slow-drifting blurred gradient orbs for depth. |
+
+## Rules
+- Entrance keyframes may use `from` only; the element's natural state is the end state.
+- Use `.closing` for exits that must play before `display:none`; remove classes on a timer or `animationend`.
+- Don't let an entrance transform fight a resting transform — wrap the element.
+- Keep overlays above content (`z-index`) and lock body scroll while open.
+- Always add a `prefers-reduced-motion` branch (instant show/hide).
+
+---
+
+## Full recipes
+
+## Skill: motion-theme-pop
+
+A compact dropdown materializes with a snap: `opacity 0→1`, `translateY(-8px)→0`, `scale(.96)→1`, using an overshoot curve so it feels springy.
+
+### When to use
+- Color/theme switchers, account menus, any small anchored popover.
+- When a plain fade feels flat.
+
+### Recipe
+- `.open{display:block;animation:pop .22s cubic-bezier(.3,1.4,.5,1)}`.
+- Keyframe only defines `from` (to = natural state).
+- Overshoot bezier `cubic-bezier(.3,1.4,.5,1)` (control point >1).
+- On close, simply remove `.open` (display:none). For a close animation, mirror with an out keyframe.
+
+### Code
+```css
+.theme-pop{display:none;position:absolute;top:calc(100% + 8px);right:0}
+.theme-pop.open{display:block;animation:pop .22s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+```
+```js
+btn.addEventListener('click',e=>{ e.stopPropagation(); pop.classList.toggle('open'); });
+```
+
+### Source
+- `assets/css/style.css:79-80`
+
+---
+
+## Skill: motion-command-palette-in
+
+The palette box appears with a short drop+fade, the backdrop fades in; closing is class-driven (`#pal.closing`) so the exit mirrors the entrance before `display:none`.
+
+### When to use
+- Command palettes (Ctrl/Cmd-K), quick search overlays, pickers.
+
+### Recipe
+- Open: add `.open` (display:block) → box `animation:palIn .2s cubic-bezier(.22,1,.36,1)` from `opacity:0; translateY(-8px) scale(.98)`.
+- Backdrop + box share `transition:opacity .15s ease,transform .2s cubic-bezier(.22,1,.36,1)`.
+- Close: add `.closing` → backdrop `opacity:0`, box `opacity:0; translateY(-8px) scale(.98)`; remove classes after ~180ms then display:none.
+- Open also focuses the input and locks scroll (`motion-lenis-smooth-scroll`).
+
+### Code
+```css
+#pal{position:fixed;inset:0;display:none;z-index:10000}
+#pal.open{display:block}
+.pal-ov{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.pal-box{position:relative;width:min(512px,92vw);margin:14vh auto 0;border-radius:16px;
+  background:#161616;box-shadow:0 30px 100px rgba(0,0,0,.7);animation:palIn .2s cubic-bezier(.22,1,.36,1)}
+@keyframes palIn{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.pal-ov,.pal-box{transition:opacity .15s ease,transform .2s cubic-bezier(.22,1,.36,1)}
+#pal.closing .pal-ov{opacity:0}
+#pal.closing .pal-box{opacity:0;transform:translateY(-8px) scale(.98)}
+```
+```js
+function open(){ pal.classList.remove('closing'); pal.classList.add('open'); input.focus(); }
+function close(){ pal.classList.add('closing');
+  setTimeout(()=>{ pal.classList.remove('open','closing'); }, 180); }
+```
+
+### Source
+- `assets/css/style.css:341-368`
+- `assets/js/main.js:728-810`
+
+---
+
+## Skill: motion-cert-modal
+
+A centered modal over a blurred dark backdrop. Backdrop fades (`certFade`), panel rises and scales in (`certIn`), and the close button rotates on hover.
+
+### When to use
+- Certificate / badge preview modals.
+- Any single-media enlarged view that isn't a full-screen gallery.
+
+### Recipe
+- Overlay: `certFade .25s ease-out` (opacity 0→1), `backdrop-filter:blur(8px)`.
+- Box: `certIn .3s cubic-bezier(.22,1,.36,1)` from `opacity:0; translateY(12px) scale(.985)`.
+- Close `X`: `transition:background .2s, transform .2s`; hover `rotate(90deg)` + accent bg.
+- Container `.open{display:flex}`; body lock while open.
+- Reduced motion: no animation.
+
+### Code
+```css
+.cert-modal{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:20px}
+.cert-modal.open{display:flex}
+.cert-modal-ov{position:absolute;inset:0;background:rgba(0,0,0,.74);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:certFade .25s ease-out}
+.cert-modal-box{position:relative;z-index:1;max-height:calc(100vh - 40px);overflow:auto;
+  background:#141414;border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 30px 100px rgba(0,0,0,.72);animation:certIn .3s cubic-bezier(.22,1,.36,1)}
+.cert-modal-x{position:absolute;top:12px;right:12px;transition:background .2s,transform .2s}
+.cert-modal-x:hover{background:var(--acc);color:#111;transform:rotate(90deg)}
+@keyframes certFade{from{opacity:0}}
+@keyframes certIn{from{opacity:0;transform:translateY(12px) scale(.985)}}
+@media(prefers-reduced-motion:reduce){.cert-modal-ov,.cert-modal-box{animation:none}}
+```
+```js
+function openCert(){ modal.classList.add('open'); document.body.classList.add('cert-open'); }
+function closeCert(){ modal.classList.remove('open'); document.body.classList.remove('cert-open'); }
+```
+
+### Source
+- `assets/css/style.css:209-231`
+- `assets/js/main.js:1899-1930` (cert modal)
+
+---
+
+## Skill: motion-case-lightbox
+
+A full-screen viewer: the container fades in (`caseLbFade`), the image rises from below (`caseLbIn`), and closing fades the whole thing (`caseLbOut`) before `display:none`.
+
+### When to use
+- Case-study screenshot viewer.
+- Any full-bleed image zoom where a modal-panel entrance is too small.
+
+### Recipe
+- Open: `.open{display:block;animation:caseLbFade .25s ease-out both}`; inner `caseLbIn .25s cubic-bezier(.22,1,.36,1)` from `opacity:0; translateY(12px)`.
+- Close: add `.closing{display:block;animation:caseLbOut .2s ease-in both}`; remove classes on `animationend`.
+- Bar (title + close) is fixed with backdrop blur.
+- Reduced motion: no animation.
+
+### Code
+```css
+.case-lightbox{position:fixed;inset:0;z-index:140;display:none;background:#000}
+.case-lightbox.open{display:block;animation:caseLbFade .25s ease-out both}
+.case-lightbox.closing{display:block;animation:caseLbOut .2s ease-in both}
+.case-lb-inner{display:flex;align-items:flex-start;justify-content:center;min-height:100vh;
+  animation:caseLbIn .25s cubic-bezier(.22,1,.36,1) both}
+@keyframes caseLbFade{from{opacity:0}to{opacity:1}}
+@keyframes caseLbOut{from{opacity:1}to{opacity:0}}
+@keyframes caseLbIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .case-lightbox.open,.case-lightbox.closing,.case-lb-inner{animation:none}
+}
+```
+```js
+function openLb(){ lb.classList.remove('closing'); lb.classList.add('open'); }
+function closeLb(){ lb.classList.add('closing');
+  lb.addEventListener('animationend',()=>lb.classList.remove('open','closing'),{once:true}); }
+```
+
+### Source
+- `assets/css/style.css:1185-1209`
+- `assets/js/case-study.js` (open/close handlers)
+
+---
+
+## Skill: motion-case-page-in
+
+The main content fades in over `.4s` on load. If the browser supports cross-document View Transitions, the page-level animation is disabled and the transition handles the crossfade instead (no double-fade).
+
+### When to use
+- Detail / case-study pages reached via a card link.
+- Any page where a blank first frame looks bad.
+
+### Recipe
+- `.case-main{animation:casePageIn .4s cubic-bezier(.22,1,.36,1) both}` (opacity 0→1).
+- `@view-transition{navigation:auto}` for cross-document transitions.
+- `@supports(view-transition-name:none){.case-main{animation:none}}` to avoid double animation.
+- Reduced motion: near-instant view-transition durations.
+
+### Code
+```css
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.001s}
+}
+.case-main{padding:40px 0 96px;animation:casePageIn .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes casePageIn{from{opacity:0}to{opacity:1}}
+@supports (view-transition-name:none){.case-main{animation:none}}
+```
+
+### Source
+- `assets/css/style.css:1127-1138`
+
+---
+
+## Skill: motion-toast-slide
+
+Transient messages that animate via a `.show` class: an accent toast rises from below, a pop-toast drops from the top, and a palette toast slides down — all `opacity` + `translate`.
+
+### When to use
+- "Copied to clipboard", like/reaction confirmations, command feedback.
+- Any non-blocking transient message.
+
+### Recipe
+- Base: hidden (`opacity:0`, offset translate), `pointer-events:none`.
+- `.show`: `opacity:1` + `translate` to 0.
+- Bottom toast: from `translateY(20px)`; top toasts: from `translateY(-12px)`.
+- Duration ~`.25–.3s`; hide by removing `.show` after a timer.
+- Keep `z-index` above content.
+
+### Code
+```css
+#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--acc);color:#111;padding:11px 20px;border-radius:999px;opacity:0;transition:.3s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+.pop-toast{position:fixed;top:86px;left:50%;transform:translateX(-50%) translateY(-12px);
+  background:#141417;border-radius:14px;padding:10px 16px;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:90}
+.pop-toast.show{opacity:1;transform:translateX(-50%)}
+
+#palToast{position:fixed;left:50%;top:24px;transform:translateX(-50%) translateY(-8px);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s cubic-bezier(.22,1,.36,1)}
+#palToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+```
+```js
+function toast(msg,ms){ el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),ms||1800); }
+```
+
+### Source
+- `assets/css/style.css:364-374,560-561`
+- `assets/js/main.js:1331` (`showPop`)
+
+---
+
+## Skill: motion-rise-slide
+
+A short, reusable entrance: element starts `translateY(16px)` and animates up, usually `backwards` fill so it is hidden/offset during the delay. Delay creates first-paint choreography.
+
+### When to use
+- Hero subhead, eyebrow/meta labels, small intro text.
+- Stacking several elements with delays for a composed entrance.
+
+### Recipe
+- `animation: riseSlide .9s cubic-bezier(.22,1,.36,1) <delay> backwards`.
+- Keyframes: `from{transform:translateY(16px)} to{transform:none}`.
+- Stagger delays: e.g. meta `0.2s`, subhead `1.0s`.
+- Reduced motion: animation off.
+
+### Code
+```css
+@keyframes riseSlide{from{transform:translateY(16px)}to{transform:none}}
+.meta-mono{animation:riseSlide .9s cubic-bezier(.22,1,.36,1) .2s backwards}
+.hero-sub{animation:riseSlide .9s cubic-bezier(.22,1,.36,1) 1s backwards}
+@media(prefers-reduced-motion:reduce){ .meta-mono,.hero-sub{animation:none} }
+```
+
+### Source
+- `assets/css/style.css:494-495,724`
+
+---
+
+## Skill: motion-hero-rise-lines
+
+Hero lines ease up into place one after another; an optional small `blur` clearing as they rise makes the type feel like it "focuses" in.
+
+### When to use
+- Homepage hero headline (multi-line).
+- Any staged "lines arriving" intro.
+
+### Recipe
+- Keyframe: `from{opacity:0; transform:translateY(24px); filter:blur(8px)} to{opacity:1; transform:none; filter:blur(0)}`.
+- Duration ~`.8s`, ease `cubic-bezier(.22,1,.36,1)`, `both`/`forwards`.
+- Stagger per line with `animation-delay` (e.g. `0.05s, 0.12s, 0.19s…`) or `nth-child`.
+- Do not animate `filter` on huge text on low-end devices — gate blur with a media query if needed.
+- Reduced motion: reveal immediately (no transform/blur).
+
+### Code
+```css
+.hero-rise > *{animation:heroRise .8s cubic-bezier(.22,1,.36,1) both}
+.hero-rise > :nth-child(1){animation-delay:.05s}
+.hero-rise > :nth-child(2){animation-delay:.12s}
+.hero-rise > :nth-child(3){animation-delay:.19s}
+.hero-rise > :nth-child(4){animation-delay:.26s}
+@keyframes heroRise{
+  from{opacity:0;transform:translateY(24px);filter:blur(8px)}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-rise > *{animation:none;opacity:1;filter:none;transform:none}
+}
+```
+
+### Source
+- `assets/css/style.css` (hero intro-rise section, ~`320-345`)
+- `assets/js/main.js:1140-1176` (hero word/line intro)
+
+---
+
+## Skill: motion-photo-card-enter
+
+The featured card eases into place once on load: from `opacity:0; translateY(40px) scale(.97)` to its resting state, then stays (`forwards`). It composes with a resting rotation/tilt on the same element.
+
+### When to use
+- Hero portrait/photo card.
+- Any single large image that arrives after a short delay.
+
+### Recipe
+- `animation: cardIn 1s cubic-bezier(.22,1,.36,1) forwards` (optionally with a small delay).
+- Keyframe `from{opacity:0; transform:translateY(40px) scale(.97)}` — end = natural (keep the resting `rotate(3deg)` handled separately so it isn't overwritten; use a wrapper if needed).
+- If resting transform exists, animate a wrapper, not the tilted element, to avoid clobbering.
+- Reduced motion: show immediately.
+
+### Code
+```css
+.photo-enter{animation:cardIn 1s cubic-bezier(.22,1,.36,1) .15s forwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){.photo-enter{animation:none;opacity:1}}
+```
+```html
+<!-- wrap so the entrance transform doesn't fight the resting tilt on .photo-card -->
+<div class="photo-enter"><div class="photo-card">…</div></div>
+```
+
+### Source
+- `assets/css/style.css:344` (`cardIn`)
+- `assets/js/main.js:955-983` (resting tilt on the card)
+
+---
+
+## Skill: motion-spinning-badge
+
+The badge scales/rotates in on load, then a slow continuous spin; hovering reverses the spin direction (a satisfying "wind back" feel).
+
+### When to use
+- "Open to work" seals, award/stamp badges.
+- Circular text that should orbit.
+
+### Recipe
+- Enter: `badgeIn .8s cubic-bezier(.22,1,.36,1) both` from `opacity:0; scale(.6); rotate(-15deg)`.
+- Spin: `spin 16s linear infinite`.
+- Hover: `spinBack 16s linear infinite` (same keyframe reversed via separate keyframes or `animation-direction:reverse`).
+- Combine: apply enter + spin via two animations (comma-separated) so both run.
+- Reduced motion: no spin, static badge.
+
+### Code
+```css
+.badge{display:grid;place-items:center;border-radius:50%;
+  animation:badgeIn .8s cubic-bezier(.22,1,.36,1) both,spin 16s linear infinite}
+.badge:hover{animation:badgeIn .8s cubic-bezier(.22,1,.36,1) both,spinBack 16s linear infinite}
+@keyframes badgeIn{from{opacity:0;transform:scale(.6) rotate(-15deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinBack{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.badge,.badge:hover{animation:badgeIn .001s both}}
+```
+
+### Source
+- `assets/css/style.css:537-546`
+
+---
+
+## Skill: motion-script-squiggle
+
+An inline SVG path appears to be hand-drawn as its stroke is revealed left-to-right (`stroke-dasharray/offset`), and a label animates in.
+
+### When to use
+- Hand-drawn underline under a word.
+- Signature/annotation flourish.
+
+### Recipe
+- Path: `stroke-dasharray:300; stroke-dashoffset:300; animation:squiggleDraw 2s <delay> ease forwards`.
+- Keyframe: `to{stroke-dashoffset:0}`.
+- Keep `stroke-linecap:round`.
+- Label beside it: `scriptIn .8s ease .1s both` from `opacity:0; translateY(6px)`.
+- Use `pathLength="1"` (or the real length) for reliable draw distances.
+- Reduced motion: show the path fully.
+
+### Code
+```css
+.squiggle path{stroke:#f5f5f4;stroke-width:2;fill:none;stroke-linecap:round;
+  stroke-dasharray:300;stroke-dashoffset:300;animation:squiggleDraw 2s .8s ease forwards}
+.script-label{animation:scriptIn .8s ease .1s both}
+@keyframes squiggleDraw{to{stroke-dashoffset:0}}
+@keyframes scriptIn{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){
+  .squiggle path{animation:none;stroke-dashoffset:0}
+  .script-label{animation:none}
+}
+```
+```html
+<svg class="squiggle" viewBox="0 0 300 20"><path pathLength="1" d="M2 12 C 60 2, 120 20, 180 10 S 260 2, 298 12"/></svg>
+```
+
+### Source
+- `assets/css/style.css:489-499`
+
+---
+
+## Skill: motion-hoverme-hint
+
+A tiny floating hint appears above an interactive card (fade + rise + scale), then disappears on the first hover/pointer interaction so it teaches once and never nags.
+
+### When to use
+- Cards that are draggable or tilt-sensitive.
+- "Try me" affordances.
+
+### Recipe
+- In: `hovermeIn .5s cubic-bezier(.22,1,.36,1) both` from `opacity:0; translateY(4px) scale(.9)`.
+- Absolute-position above the card; pointer-events none.
+- JS: on first `pointerenter`/`pointerdown` of the card, add `.hidden` (fade out) and remove after transition; persist with `localStorage` if desired.
+- Reduced motion: show/hide instantly.
+
+### Code
+```css
+.hoverme-hint{position:absolute;top:-30px;left:50%;translate:-50% 0;
+  background:rgba(20,20,20,.9);border:1px solid rgba(255,255,255,.1);color:#888;
+  font-size:10px;padding:3px 8px;border-radius:6px;pointer-events:none;
+  animation:hovermeIn .5s cubic-bezier(.22,1,.36,1) both;transition:opacity .3s}
+.hoverme-hint.hidden{opacity:0}
+@keyframes hovermeIn{from{opacity:0;transform:translateY(4px) scale(.9)}}
+```
+```js
+const once=()=>{ hint.classList.add('hidden');
+  card.removeEventListener('pointerenter',once); card.removeEventListener('pointerdown',once); };
+card.addEventListener('pointerenter',once); card.addEventListener('pointerdown',once);
+```
+
+### Source
+- `assets/css/style.css:554-559`
+- `assets/js/main.js` (hint hide on first interaction, hero card section)
+
+---
+
+## Skill: motion-ambient-orbs
+
+Large, heavily-blurred radial-gradient circles float slowly behind content, giving the page depth without competing with it.
+
+### When to use
+- Dark hero/backgrounds needing atmosphere.
+- Section dividers that feel too flat.
+
+### Recipe
+- Orbs: absolutely positioned, `border-radius:50%`, large `filter:blur(...)`, radial gradient.
+- Drift keyframe: gentle `translate` + `scale` over 14–26s, `ease-in-out`, `infinite alternate`.
+- Give each orb a different duration/delay/direction so they never sync.
+- Keep behind content (`z-index`, `pointer-events:none`, low opacity).
+- Reduced motion: `animation:none` (keep static glow).
+- Blur is GPU-expensive on mobile — reduce orbs/blur on small screens.
+
+### Code
+```css
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px);opacity:.5;
+  animation:drift 18s ease-in-out infinite alternate;will-change:transform}
+.orb.a{width:420px;height:420px;left:-8%;top:-10%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--acc) 35%,transparent),transparent 70%)}
+.orb.b{width:360px;height:360px;right:-6%;top:20%;animation-duration:24s;animation-delay:-6s}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(30px,-20px,0) scale(1.06)}
+  100%{transform:translate3d(-20px,25px,0) scale(1.02)}
+}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}}
+@media(max-width:640px){.orb{filter:blur(50px);opacity:.35}}
+```
+
+### Source
+- `assets/css/style.css` (hero/background `orb` rules, ~`320-340`)
+
+### Validation gate
+
+Before reporting the task done, check each line against the actual work:
+
+- [ ] Keyframes define `from` only; the element's natural state is the end state
+- [ ] Exits use `.closing` and play before `display:none` (timer or `animationend`)
+- [ ] The entrance transform does not fight a resting transform (wrapper used where needed)
+- [ ] Overlays sit above content (`z-index`) and lock body scroll while open
+- [ ] A `prefers-reduced-motion` branch shows/hides instantly
+
+### Examples
+
+**Do:** a modal that rises with `certIn .3s cubic-bezier(.22,1,.36,1)` from `opacity:0; translateY(12px) scale(.985)`, backdrop fading in, body scroll locked, instant show under reduced motion.
+
+**Do not:** an entrance keyframe that defines both `from` and `to` with a hardcoded end state that overwrites the element's resting tilt — or an overlay with no `.closing` path that vanishes mid-animation.
+
+### Sources
+
+- Distilled from the portfolio site's own code — `assets/css/style.css` and `assets/js/main.js` (plus `assets/js/case-study.js` for the lightbox handlers). Every recipe cites its `file:line` source inline.
+- CSS View Transitions API (web platform) — the `motion-case-page-in` recipe's cross-document crossfade; named in the recipe, no external docs cited.
+- Easing and `from`-only keyframe conventions — general practice (the overshoot curve `cubic-bezier(.3,1.4,.5,1)` and the `.open`/`.closing` class pattern are the file's own conventions).
+
+### Changelog
+
+- 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
+- 1.0.0 — 2026-12-13 — Initial version (grouped entrance skills, 13 recipes).
+
+## Skill: motion-hover
+
+Pointer- and hover-driven motion, grouped. Start with the spring reference if you need smooth chasing or settling; the others build on it.
+
+### Purpose
+
+Pointer- and hover-driven motion: spring chasing, 3D tilt, cursor spotlights, pointer-following preview cards, and drag-with-spring interactions.
+It prevents hover motion that lags the pointer, animates layout properties, or keeps running after the pointer leaves.
+
+### When to use
+
+| Trigger | Example |
+| --- | --- |
+| An element must chase the pointer or settle after release | "Tilt the photo card toward the cursor with a spring" |
+| A card needs a cursor-following glow or preview | "Spotlight follows the mouse across feature cards" |
+| Chips or notes must be draggable and settle | "Drag toolkit chips freely, spring back on release" |
+
+Do NOT use when: the motion is a one-shot entrance — `motion-entrance` owns that; the motion is scroll-driven — `motion-scroll` owns that; the job is a ready-made animated component — `vengeance-ui` owns those.
+
+## References
+
+| Reference | What it covers |
+|---|---|
+| [motion-spring-physics](#skill-motion-spring-physics) | Dependency-free spring integrator + tuning table (tilt, follow, drag, progress). |
+| [motion-card-3d-tilt](#skill-motion-card-3d-tilt) | Spring `rotateX/rotateY` tilt, cursor glow, image crossfade. |
+| [motion-spotlight-follow](#skill-motion-spotlight-follow) | `--mx/--my` spotlight glow + masked accent ring, optional tilt. |
+| [motion-skill-hover-card](#skill-motion-skill-hover-card) | Portal preview card follows pointer, WAAPI body swap, pin. |
+| [motion-toolkit-drag-spring](#skill-motion-toolkit-drag-spring) | Free-drag chips, elastic bounds, spring settle, tidy reset. |
+| [motion-guestbook-drag](#skill-motion-guestbook-drag) | Sticky-note rotation, hover straighten/scale, drag-and-drop. |
+| [motion-hover-microinteractions](#skill-motion-hover-microinteractions) | Card lift, image zoom, button brightness, chip press, link colors. |
+
+## Rules
+- Gate expensive hover effects to `@media(hover:hover) and (pointer:fine)`.
+- Write pointer position to CSS vars or `translate`; never animate `top/left`.
+- Cancel/own your rAF loop; stop it on settle and on `pointerleave`.
+- Respect `prefers-reduced-motion` (no tilt/drag animation, keep state changes).
+- This skill reuses `motion-spring-physics`; keep one tuning table as the source of truth.
+
+---
+
+## Full recipes
+
+## Skill: motion-spring-physics
+
+A minimal spring `step(dt)` that advances a value toward a target and returns `true` once settled (then snaps away residual). Drives many effects: 3D tilt, card follow, drag return, tracker/progress fills.
+
+### When to use
+- Anything that should chase a moving target (pointer) or settle naturally after release.
+- Replacing janky `setTimeout`-based motion.
+- When multiple effects should share one tuning language.
+
+### Recipe
+- Semi-implicit Euler: `v += ((-k*(x-t) - c*v)/m)*dt; x += v*dt`.
+- Clamp `dt` to ≤ `.033` (33ms) per frame so a tab-switch spike can't explode it.
+- Settle when `|v| < rest && |x-t| < rest`; then `x=t; v=0`.
+- Common tunings (k, c, m):
+  - Hero photo tilt: 150 / 18 / 1
+  - Feature-card spotlight tilt: 420 / 36 / 0.6
+  - Skill card follow (desktop): 1000 / 100 / 1 ; (touch): 420 / 36 / 0.6
+  - Project tracker fill: 380 / 34 / 1
+  - Timeline fill: 120 / 30 / 1, rest .001
+
+### Code
+```js
+function spring(k, c, m, rest){
+  m = m || 1; rest = rest === undefined ? 0.01 : rest;
+  return {
+    x:0, v:0, t:0,
+    to(t){ this.t=t; return this; },
+    snap(){ this.x=this.t; this.v=0; return this; },
+    step(dt){
+      this.v += ((-k*(this.x-this.t) - c*this.v)/m) * dt;
+      this.x += this.v*dt;
+      if(Math.abs(this.v)<rest && Math.abs(this.x-this.t)<rest){ this.x=this.t; this.v=0; return true; }
+      return false;
+    }
+  };
+}
+```
+```js
+// drive it in rAF until settled
+let raf=0,last=0;
+function frame(now){
+  if(!last)last=now;
+  const dt=Math.min((now-last)/1000,.033); last=now;
+  const done=sx.step(dt)&&sy.step(dt);
+  el.style.transform='translate3d('+sx.x+'px,'+sy.x+'px,0)';
+  if(done){raf=0;last=0;return}
+  raf=requestAnimationFrame(frame);
+}
+```
+
+### Source
+- `assets/js/main.js:1-32` (MOTION table + spring)
+
+---
+
+## Skill: motion-card-3d-tilt
+
+The card tilts toward the cursor with `perspective(1000px) rotateX/rotateY`, eased by a spring so it feels weighty. A radial glow tracks the pointer, and (optionally) two images crossfade on hover ("duty flip").
+
+### When to use
+- Profile/portrait photo card.
+- Any hero image that should feel physical and interactive.
+
+### Recipe
+- Tilt range ±7° (`rotateX = (0.5-ny)*14`, `rotateY=(nx-0.5)*14`).
+- Spring `k=150, c=18, m=1`; clamp dt.
+- Glow: `radial-gradient(60% 50% at gx% gy%, rgba(255,255,255,.18), transparent 70%)`, lerp toward cursor `.25`.
+- Desktop + fine pointer only; reduced motion = no tilt.
+- Rest tilt stays `rotate(3deg)` in the same transform string.
+
+### Code
+```js
+const pc=document.getElementById('photoCard');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sx=spring(150,18,1), sy=spring(150,18,1);
+let gx=50,gy=50,gcx=50,gcy=50,raf=0,last=0;
+function frame(now){
+  if(!last)last=now; const dt=Math.min((now-last)/1000,.033); last=now;
+  const done=sx.step(dt)&&sy.step(dt);
+  gcx+=(gx-gcx)*.25; gcy+=(gy-gcy)*.25;
+  pc.style.transform='rotate(3deg) perspective(1000px) rotateX('+sy.x.toFixed(3)+'deg) rotateY('+sx.x.toFixed(3)+'deg)';
+  const g=document.getElementById('photoGlow');
+  if(g)g.style.background='radial-gradient(60% 50% at '+gcx.toFixed(1)+'% '+gcy.toFixed(1)+'%, rgba(255,255,255,0.18), transparent 70%)';
+  if(done){raf=0;last=0;return} raf=requestAnimationFrame(frame);
+}
+pc.addEventListener('pointermove',e=>{
+  if(reduced||e.pointerType!=='mouse')return;
+  const r=pc.getBoundingClientRect();
+  const nx=(e.clientX-r.left)/r.width, ny=(e.clientY-r.top)/r.height;
+  sx.to((nx-.5)*14); sy.to((.5-ny)*14); gx=nx*100; gy=ny*100;
+  if(!raf){last=0;raf=requestAnimationFrame(frame)}
+});
+pc.addEventListener('mouseleave',()=>{sx.to(0);sy.to(0);if(!raf){last=0;raf=requestAnimationFrame(frame)}});
+```
+```css
+.photo-card{transform:rotate(3deg);transform-style:preserve-3d;will-change:transform;
+  transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.photo-glow{position:absolute;inset:0;opacity:0;transition:opacity .3s;mix-blend-mode:overlay;pointer-events:none}
+.photo-card:hover .photo-glow{opacity:1}
+/* duty flip — two stacked images crossfade */
+.photo img{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.photo img.bot{opacity:0;transform:scale(1.1)}
+.photo-card.off .photo img.top{opacity:0;transform:scale(1.1)}
+.photo-card.off .photo img.bot{opacity:1;transform:scale(1)}
+```
+
+### Source
+- `assets/js/main.js:955-983` (tilt), `:929-935` (duty flip)
+- `assets/css/style.css:515-526`
+
+---
+
+## Skill: motion-spotlight-follow
+
+A radial highlight and an accent ring follow the cursor across a card by writing `--mx`/`--my` custom properties. The ring is a masked gradient border. Optionally the card also tilts (spring) on a wide fine pointer.
+
+### When to use
+- Feature cards, pricing cards, bento grids.
+- Dark UIs where a spotlight reads well.
+
+### Recipe
+- On `pointermove`: `el.style.setProperty('--mx', x+'px'); --my, y+'px')`.
+- Glow layer: `radial-gradient(320px circle at var(--mx) var(--my), rgba(255,255,255,.06), transparent 70%)`, shown on `:hover`.
+- Ring layer: same radial accent gradient, masked to a 1px border via `mask-composite:exclude`.
+- On leave: set `--mx/--my` far away (`-1000px`) so nothing shows.
+- Tilt (optional): spring 420/36/.6, `perspective(1000px) rotateX/rotateY`, desktop + fine pointer + not low-end.
+
+### Code
+```css
+.spot{position:relative;overflow:hidden;transform:perspective(1000px);transform-style:preserve-3d;
+  transition:border-color .25s,box-shadow .25s;will-change:transform}
+.spot-glow,.spot-ring{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s}
+.spot-glow{background:radial-gradient(320px circle at var(--mx,-1000px) var(--my,-1000px),rgba(255,255,255,.06),transparent 70%)}
+.spot-ring{padding:1px;
+  background:radial-gradient(256px circle at var(--mx,-1000px) var(--my,-1000px),color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.spot:hover .spot-glow,.spot:hover .spot-ring{opacity:1}
+```
+```js
+const sx=spring(420,36,.6), sy=spring(420,36,.6);
+let raf=0,last=0;
+el.addEventListener('pointermove',e=>{
+  const r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+  el.style.setProperty('--mx',x+'px'); el.style.setProperty('--my',y+'px');
+  if(reduced||e.pointerType!=='mouse')return;         // tilt only for fine mouse
+  sy.to(-(y/r.height-.5)*8); sx.to((x/r.width-.5)*8);
+  if(!raf){last=0;raf=requestAnimationFrame(frame)};
+});
+```
+
+### Source
+- `assets/js/main.js:437-472`
+- `assets/css/style.css:939-951`
+
+---
+
+## Skill: motion-skill-hover-card
+
+Hovering a word opens a small portal card that springs to the cursor (or to the word on touch), renders that word's data, and crossfades the body when the hovered word changes. Can be pinned by click.
+
+### When to use
+- Skill/tag lists with screenshots or details.
+- Any "hover a term → preview" interaction.
+
+### Recipe
+- Card is `position:fixed`, moved with `translate` driven by two springs.
+- Tunings: fine pointer 1000/100/1, touch 420/36/.6 (see `motion-spring-physics`).
+- Keep the card inside the viewport (offset 22px, edge 12px; flip to the left/below near edges).
+- Body change: WAAPI out `opacity 1→0, y 0→-4px` (150ms) → render → in `opacity 0→1, y 4→0` (150ms), `cubic-bezier(.22,1,.36,1)`.
+- Open/close: `.open`/`.closing` classes (see `motion-skill-card-open`).
+- Reduced motion: swap instantly.
+
+### Code (core)
+```js
+const SP = fine ? {k:1000,c:100,m:1} : {k:420,c:36,m:.6};
+const sx=spring(SP.k,SP.c,SP.m), sy=spring(SP.k,SP.c,SP.m);
+function write(){ card.style.translate=sx.x.toFixed(2)+'px '+sy.x.toFixed(2)+'px'; }
+function frame(now){
+  if(!last)last=now; const dt=Math.min((now-last)/1000,.033); last=now;
+  const dx=sx.step(dt), dy=sy.step(dt); write();
+  if(dx&&dy){last=0;raf=0;write();return}
+  raf=requestAnimationFrame(frame);
+}
+function moveTo(x,y,jump){
+  const w=card.offsetWidth||288,h=card.offsetHeight||190, OFF=22, EDGE=12;
+  let tx=x+OFF+w>innerWidth?x-OFF-w:x+OFF, ty=y+OFF+h>innerHeight?y-OFF-h:y+OFF;
+  tx=Math.max(EDGE,Math.min(tx,innerWidth-w-EDGE)); ty=Math.max(EDGE,Math.min(ty,innerHeight-h-EDGE));
+  if(jump){sx.to(tx);sy.to(ty);sx.snap();sy.snap();write()}
+  else{sx.to(tx);sy.to(ty);if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+}
+function swapBody(word){
+  body.getAnimations().forEach(a=>a.cancel());
+  body.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-4px)'}],
+    {duration:150,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}).onfinish=()=>{
+      render(word);
+      body.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:150,easing:'cubic-bezier(.22,1,.36,1)'});
+    };
+}
+word.addEventListener('pointerenter',e=>{ show(word,e); moveTo(e.clientX,e.clientY,false); });
+```
+
+### Source
+- `assets/js/main.js:224-436`
+- `assets/css/style.css:994-1012`
+
+---
+
+## Skill: motion-toolkit-drag-spring
+
+Chips can be dragged freely inside a container. On release they spring back and settle (or stay where dropped, clamped to bounds), with elastic resistance past the edges. A "Tidy up" button returns all chips home.
+
+### When to use
+- "My toolkit" chip clouds.
+- Tag/sticker pickers that should feel tactile.
+
+### Recipe
+- Track per-chip `tx/ty` in CSS vars `--tx/--ty`; position via `translate:var(--tx) var(--ty)`.
+- During drag: clamp with 15% elastic overshoot (`min + (v-min)*.15`).
+- On release: integrate a spring `v += (-300*(t-o) - 18*v)*dt` toward the clamped target; stop when near rest.
+- Hover `--lift:-2px`; dragging `--scale:1.08`, grab cursor, raised z.
+- Tidy: zero all offsets, restart the entry animation.
+- Reduced motion: set final position instantly.
+
+### Code
+```css
+.tool{display:inline-flex;align-items:center;gap:8px;border-radius:999px;cursor:grab;
+  translate:var(--tx,0px) var(--ty,0px);scale:var(--scale,1);transform:translateY(var(--lift,0px));
+  transition:scale .3s cubic-bezier(.175,.885,.32,1.275),transform .3s cubic-bezier(.175,.885,.32,1.275);
+  will-change:translate,scale,transform}
+.tool:hover{--lift:-2px}
+.tool.dragging{--scale:1.08;--lift:0px;cursor:grabbing;z-index:20}
+```
+```js
+let tx=0,ty=0,vx=0,vy=0,ox=0,oy=0,last=0;
+function frame(now){
+  if(!last)last=now; const dt=Math.min((now-last)/1000,.033); last=now;
+  vx+=(-300*(tx-ox)-18*vx)*dt; tx+=vx*dt;
+  vy+=(-300*(ty-oy)-18*vy)*dt; ty+=vy*dt;
+  chip.style.setProperty('--tx',tx+'px'); chip.style.setProperty('--ty',ty+'px');
+  if(Math.abs(vx)>.05||Math.abs(tx-ox)>.05||Math.abs(vy)>.05||Math.abs(ty-oy)>.05){
+    chip._raf=requestAnimationFrame(frame); return;
+  }
+  tx=ox;ty=oy;vx=vy=0;last=0;chip._raf=0;
+}
+// on pointerup: clamp to bounds, set ox/oy target, start frame()
+```
+
+### Source
+- `assets/js/main.js:535-605`
+- `assets/css/style.css:1027-1031,1050-1053`
+
+---
+
+## Skill: motion-guestbook-drag
+
+Notes keep a per-item rotation at rest (`--note-rot`), reveal with the pop animation, straighten and scale `1.03` on hover, and can be dragged (lifted) then released back.
+
+### When to use
+- Guestbook/testimonial walls, moodboards, pinned notes.
+
+### Recipe
+- Rest rotation via CSS var: `.guest.vis{rotate:var(--note-rot,0deg)}`.
+- Hover: `scale:1.03; rotate:0; z-index:10` (only on `@media(hover:hover)`).
+- Drag: pointer down adds `.dragging`, translate follows pointer, release clears translate.
+- Reveal: use `motion-scroll-reveal-pop` (`.rv-pop`).
+- Tape pin: a small rotated translucent strip at the top.
+- Reduced motion: no transition.
+
+### Code
+```css
+.guest{break-inside:avoid;background:var(--note-bg,#E6FBA8);color:#1c1917;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.7);transition:scale .3s,rotate .3s}
+.guest.vis{rotate:var(--note-rot,0deg)}
+@media(hover:hover){.guest:hover,.guest:focus-visible{scale:1.03;rotate:0deg;z-index:10}}
+.tape{position:absolute;top:-10px;left:50%;width:64px;height:20px;
+  transform:translateX(-50%) rotate(-2deg);background:rgba(255,255,255,.4)}
+@media(prefers-reduced-motion:reduce){.guest{transition:none}}
+```
+```js
+// drag (same pattern as motion-scroll-reveal-pop)
+el.addEventListener('pointerdown',e=>{
+  if(e.button||e.target.closest('a,button,input,textarea'))return;
+  drag=true;sx=e.clientX;sy=e.clientY;el.classList.add('dragging');
+  try{el.setPointerCapture(e.pointerId)}catch(_){}
+});
+el.addEventListener('pointermove',e=>{ if(drag) el.style.translate=(e.clientX-sx)+'px '+(e.clientY-sy)+'px'; });
+```
+
+### Source
+- `assets/css/style.css:426-445`
+- `assets/js/main.js:90-109` (drag), reveal via `.rv-pop`
+
+---
+
+## Skill: motion-hover-microinteractions
+
+Small, fast, compositor-friendly hovers done in pure CSS `transition` + `:hover`/`:active`. Keep durations short (150–300ms) and ease-out (`cubic-bezier(.22,1,.36,1)` or `.2s ease`).
+
+### When to use
+- Any interactive surface: cards, buttons, chips, links, icons.
+- When you want "premium but subtle" with zero JS.
+
+### Recipe (pick the matching rule)
+| Element | Effect | Rule |
+|---|---|---|
+| Card | lift −5px + accent border + shadow | `.card:hover` |
+| Stat | lift −3px + accent border | `.stat:hover` |
+| Reel item | lift −4px; inner image `scale(1.05)` | `.il-frame:hover`, `.il-frame:hover .il-img` |
+| Primary button | `filter:brightness(1.1)` only (no lift) | `.btn:hover` |
+| Chip | border/text brighten; press `scale(.95)` | `.chip:hover`, `.chip:active` |
+| Cert card | lift −4px | `.cert:hover` |
+| Footer/links | color stone-400 → stone-100 | `.footer-links a:hover` |
+| Social icon | icon color brighten | `.footer-socials a:hover svg` |
+| Arrow button | `translate(2px,2px)` / `translateX(2px)` | `.btn:hover .cta-arr`, `.contact-submit:hover svg` |
+| Icon button | bg white/6 + brighten | `.icon-btn:hover` |
+
+### Code
+```css
+.card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+
+.btn{transition:all .2s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.btn:hover{filter:brightness(1.1)}
+
+.chip{transition:color .2s,background-color .2s,border-color .2s,transform .2s}
+.chip:hover{border-color:rgba(255,255,255,.2);color:#f5f5f4}
+.chip:active{transform:scale(.95)}
+
+.il-frame{transition:transform .2s,border-color .2s,box-shadow .2s}
+.il-frame:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 30%,transparent)}
+.il-frame:hover .il-img{transform:scale(1.05)}     /* .il-img has transition:transform .7s ease-out */
+
+.cert{transition:.3s}
+.cert:hover{border-color:rgba(255,255,255,.15);transform:translateY(-4px)}
+
+.cta-arr{transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.btn.talk:hover .cta-arr{transform:translateY(2px)}
+
+@media(prefers-reduced-motion:reduce){ footer a,footer svg{transition:none} }
+```
+
+### Source
+- `assets/css/style.css:36-143,200-208,306-315,378-389,712-715,728-738`
+
+### Validation gate
+
+Before reporting the task done, check each line against the actual work:
+
+- [ ] Expensive hover effects gated to `@media(hover:hover) and (pointer:fine)`
+- [ ] Pointer position written to CSS vars or `translate`, never `top`/`left`
+- [ ] The rAF loop is cancelled/owned: stops on settle and on `pointerleave`
+- [ ] `prefers-reduced-motion` respected (no tilt/drag animation, state changes kept)
+- [ ] Spring tuning comes from the one tuning table in the spring recipe
+
+### Examples
+
+**Do:** a photo card tilting ±7° on a spring (`k=150, c=18, m=1`) with a radial glow lerping toward the cursor, rAF stopped on settle, no tilt under reduced motion.
+
+**Do not:** writing the pointer position into `top`/`left` every frame, or leaving a rAF loop running after `pointerleave`.
+
+### Sources
+
+- Distilled from the portfolio site's own code — `assets/js/main.js` and `assets/css/style.css`. Every recipe cites its `file:line` source inline.
+- The spring integrator (`assets/js/main.js:1-32`) is the file's own implementation; semi-implicit Euler integration is general practice (a standard numerical method, not a cited source).
+- Hover micro-interaction timings (150–300ms, ease-out) — general practice.
+
+### Changelog
+
+- 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
+- 1.0.0 — 2026-12-13 — Initial version (grouped hover skills, 7 recipes).
+
+## Skill: motion-scroll
+
+Scroll and navigation motion, grouped. Each recipe is a self-contained reference with code and `file:line` sources. Open the reference that matches the effect you need.
+
+### Purpose
+
+Scroll-driven motion: smooth scrolling, reveals, parallax, scrollytelling, progress rails, marquees, and scroll-aware navigation.
+It prevents scroll handlers that jank, layout-thrashing scroll animations, and motion with no reduced-motion path.
+
+### When to use
+
+| Trigger | Example |
+| --- | --- |
+| The page needs inertial smooth scrolling | "Wire Lenis with a .7s ease-out cubic and a rAF loop" |
+| Content must reveal or parallax as it scrolls | "Fade sections up with IntersectionObserver" |
+| A section must pin while its steps advance | "Sticky work preview that swaps shots on scroll" |
+
+Do NOT use when: the motion is a one-shot entrance — `motion-entrance` owns that; the motion follows the pointer — `motion-hover` owns that; the job is the animation principles themselves (easing, stagger, performance) — `motion-design` owns those.
+
+## References
+
+| Reference | What it covers |
+|---|---|
+| [motion-lenis-smooth-scroll](#skill-motion-lenis-smooth-scroll) | Lenis smooth scroll, rAF loop, anchor scrolling, scroll lock, low-end gate. |
+| [motion-scroll-reveal](#skill-motion-scroll-reveal) | IntersectionObserver fade-up reveal (`.rv`), optional blur, reduced-motion. |
+| [motion-scroll-reveal-pop](#skill-motion-scroll-reveal-pop) | Scale/rotate pop reveal with drag-to-place (guestbook notes). |
+| [motion-hero-scroll-parallax](#skill-motion-hero-scroll-parallax) | Hero background/foreground parallax driven by scroll progress. |
+| [motion-scrollytelling-sticky](#skill-motion-scrollytelling-sticky) | Sticky pinned section that advances steps while scrolling. |
+| [motion-timeline-progress-spring](#skill-motion-timeline-progress-spring) | Spring-driven vertical progress fill + knob with scroll-spy. |
+| [motion-timeline-year-swap](#skill-motion-timeline-year-swap) | Big year counter swap (slide up out / in) on active-item change. |
+| [motion-marquee-loop](#skill-motion-marquee-loop) | Seamless infinite marquee, pause on hover, duplicate-content rule. |
+| [motion-screenshot-pan](#skill-motion-screenshot-pan) | Auto-pan tall screenshots inside a fixed frame, gated by `.on`. |
+| [motion-nav-floating-pill](#skill-motion-nav-floating-pill) | Nav turns into a blurred pill on scroll; sliding active-link pill. |
+
+## Rules
+- Prefer `transform`/`opacity`; avoid animating layout properties.
+- Throttle scroll handlers with rAF; use `passive:true`.
+- Always provide a `prefers-reduced-motion` path (instant state, no loop).
+- Shared spring tuning lives in `motion-hover` → `motion-spring-physics.md`.
+- If a recipe says "see motion-spring-physics", that is `motion-spring-physics` in the `motion-hover` skill.
+
+---
+
+## Full recipes
+
+## Skill: motion-lenis-smooth-scroll
+
+Smooth, momentum-based wheel scrolling. Lenis tweens the scroll position; native CSS `scroll-behavior:smooth` is the fallback. Skip on touch pointers, low-end devices, and reduced-motion.
+
+### When to use
+- Marketing/portfolio pages that want premium inertial scroll.
+- Any page that also runs scroll-linked effects (parallax, progress bars) so they all read one smooth scrollY.
+
+### Recipe
+- `duration: .7`, easing `1-(1-t)^3` (ease-out cubic), `wheelMultiplier: 1.2`, `touchMultiplier: 1.5`, vertical only.
+- Do NOT enable on `(pointer: coarse)` / touch, low-end devices, or `prefers-reduced-motion`.
+- Keep one rAF loop; pause `raf` while the tab is hidden.
+- Anchor links: `lenis.scrollTo(target, { duration: 1.1, offset: -80 })`; fall back to `window.scrollTo({behavior:'smooth'})`.
+
+### Code
+```js
+(function(){
+  if(!window.Lenis)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const coarse=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0;
+  if(coarse||(window.__perf&&window.__perf.lowEnd))return;
+  let raf=0;
+  const lenis=new Lenis({
+    duration:.7,
+    easing:function(t){return 1-Math.pow(1-t,3)},
+    orientation:'vertical', gestureOrientation:'vertical',
+    smoothWheel:true, wheelMultiplier:1.2, touchMultiplier:1.5, infinite:false
+  });
+  window.lenis=lenis;
+  function loop(time){ if(!document.hidden)lenis.raf(time); raf=requestAnimationFrame(loop); }
+  raf=requestAnimationFrame(loop);
+  addEventListener('pagehide',function(){cancelAnimationFrame(raf);lenis.destroy();window.lenis=null},{once:true});
+})();
+
+// anchor clicks → lenis.scrollTo (fallback to native)
+document.addEventListener('click',function(e){
+  const a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a)return;
+  const href=a.getAttribute('href'); if(!href||href==='#')return;
+  const target=document.getElementById(href.slice(1)); if(!target)return;
+  e.preventDefault();
+  const l=window.lenis;
+  if(l&&l.scrollTo){ if(href==='#top')l.scrollTo(0,{duration:1.1}); else l.scrollTo(target,{duration:1.1,offset:-80}); }
+  else{ const y=href==='#top'?0:target.getBoundingClientRect().top+window.scrollY-80; window.scrollTo({top:y,behavior:'smooth'}); }
+});
+```
+```css
+html{scroll-behavior:smooth}
+.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
+```
+
+### Lock while a modal/panel is open
+```js
+function palLock(on){
+  if(on){ window.lenis&&lenis.stop(); document.body.style.overflow='hidden'; }
+  else { window.lenis&&lenis.start(); document.body.style.overflow=''; }
+}
+```
+
+### Source
+- `assets/js/main.js:34-82`
+- `assets/css/style.css:11-12`
+
+---
+
+## Skill: motion-scroll-reveal
+
+A `.rv` element starts at `opacity:0; translate3d(0,16px,0)` and, when it enters the viewport, gets `.vis` → `opacity:1; translate3d(0,0,0)`. Fires once, unobserve after.
+
+### When to use
+- Section headers, cards, rows that should rise into view.
+- Any "as you scroll, content appears" effect.
+
+### Recipe
+- Transition: `opacity .7s` + `transform .7s` `cubic-bezier(.22,1,.36,1)` (ease-out).
+- Stagger: per-element `--rvd` (transition-delay), e.g. `0.06s * index`.
+- Observer: `rootMargin: '-60px 0px -60px 0px'`, once → `io.unobserve(el)`.
+- Reduced motion: `opacity:1; transform:none; transition:none`.
+
+### Code
+```css
+.rv{opacity:0;transform:translate3d(0,16px,0);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--rvd,0s);will-change:opacity,transform}
+.rv.vis{opacity:1;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+```
+```js
+(function(){
+  document.querySelectorAll('.rv[data-rvd],.rv-pop[data-rvd]')
+    .forEach(el=>el.style.setProperty('--rvd',el.dataset.rvd+'s'));
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } });
+  },{rootMargin:'-60px 0px -60px 0px'});
+  document.querySelectorAll('.rv,.rv-pop').forEach(el=>io.observe(el));
+})();
+```
+Usage: `<div class="rv" data-rvd="0.12">…</div>`.
+
+### Source
+- `assets/js/main.js:83-89`
+- `assets/css/style.css:335-339`
+
+---
+
+## Skill: motion-scroll-reveal-pop
+
+Variant of scroll-reveal where items "pop" in (scale + rotate) instead of sliding, then remain grabbable/draggable with a hover lift.
+
+### When to use
+- Guestbook / note walls, sticker grids, any playful card set.
+- When a plain fade-up is too subtle.
+
+### Recipe
+- Entry: `opacity:0; scale:.9; rotate:-3deg` → `.vis{opacity:1;scale:1;rotate:0}` over `.3s cubic-bezier(.22,1,.36,1)`.
+- Stagger via `--rvd` (e.g. `.02s` apart).
+- Hover/focus: `translate:0 -2px; box-shadow`.
+- Dragging: `scale:1.08`, raised z, grab cursor.
+- Reduced motion: static.
+
+### Code
+```css
+.rv-pop{opacity:0;scale:.9;rotate:-3deg;cursor:grab;will-change:opacity,scale,rotate;
+  transition:opacity .3s cubic-bezier(.22,1,.36,1) var(--rvd,0s),
+             scale .3s cubic-bezier(.22,1,.36,1) var(--rvd,0s),
+             rotate .3s cubic-bezier(.22,1,.36,1) var(--rvd,0s),
+             translate .2s ease,box-shadow .2s ease}
+.rv-pop.vis{opacity:1;scale:1;rotate:0deg}
+.rv-pop:hover,.rv-pop:focus-visible{translate:0 -2px;box-shadow:0 8px 24px -12px rgba(0,0,0,.6)}
+.rv-pop.dragging{scale:1.08;z-index:20;cursor:grabbing;user-select:none;
+  transition:scale .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease;box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
+@media(prefers-reduced-motion:reduce){.rv-pop{opacity:1;scale:1;rotate:0deg;transition:none}}
+```
+```js
+// drag: translate the element with the pointer, reset on release
+document.querySelectorAll('.rv-pop').forEach(el=>{
+  let sx=0,sy=0,drag=false;
+  el.addEventListener('pointerdown',e=>{
+    if(e.button)return; if(e.target.closest('a,button,input,textarea'))return;
+    drag=true;sx=e.clientX;sy=e.clientY;el.classList.add('dragging');
+    try{el.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  el.addEventListener('pointermove',e=>{ if(!drag)return; el.style.translate=(e.clientX-sx)+'px '+(e.clientY-sy)+'px'; });
+  function end(){ if(!drag)return; drag=false;el.classList.remove('dragging');el.style.translate=''; }
+  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+});
+```
+Note: if a drag starts, suppress the link/button default via `e.target.closest` guard (shown above).
+
+### Source
+- `assets/css/style.css:446-453`
+- `assets/js/main.js:90-109`
+
+---
+
+## Skill: motion-hero-scroll-parallax
+
+As the user scrolls through the hero, the content layer fades `1→0` and the decor/backdrop layer fades `1→.2`, both translating up. Equal split like GSAP `start start / end start`.
+
+### When to use
+- Full-viewport hero that should hand off to the next section elegantly.
+- Fixed/absolute decor behind hero text that should not scroll rigidly.
+
+### Recipe
+- progress `p = clamp(scrollY / heroHeight, 0, 1)`.
+- content: `opacity = max(0, 1 - p/0.7)`, `y = p * -120`.
+- decor: `opacity = max(0.2, 1 - (1-0.2)*min(1, p/0.8))`, `y = p * -120`.
+- rAF-throttle on scroll; skip writes when the rounded signature is unchanged.
+- `min-width:1024px` only; reduced motion = static.
+
+### Code
+```js
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const hero=document.getElementById('top'), inner=hero&&hero.querySelector('.hero-inner');
+  const decor=hero&&hero.querySelector('.hero-decor');
+  if(!hero||!inner||!decor)return;
+  const mq=matchMedia('(min-width: 1024px)');
+  let active=mq.matches,ticking=false,h=0,last='';
+  function measure(){h=hero.offsetHeight||inner.offsetHeight||0}
+  function apply(){
+    ticking=false;
+    if(!active){ if(last!==''){[inner,decor].forEach(el=>{el.style.opacity='';el.style.transform=''});last=''} return; }
+    if(h<=0)return;
+    const p=Math.min(1,Math.max(0,(window.scrollY||window.pageYOffset||0)/h));
+    const op=Math.max(0,1-p/0.7);                      // content gone at .7
+    const dop=Math.max(0.2,1-(1-0.2)*Math.min(1,p/0.8));
+    const sig=op.toFixed(4)+'|'+dop.toFixed(4); if(sig===last)return; last=sig;
+    inner.style.opacity=op.toFixed(4);  inner.style.transform='translate3d(0,'+(p*-120).toFixed(2)+'px,0)';
+    decor.style.opacity=dop.toFixed(4); decor.style.transform='translate3d(0,'+(p*-120).toFixed(2)+'px,0)';
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(apply)}}
+  measure(); addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){measure();last='';onScroll()});
+  mq.addEventListener&&mq.addEventListener('change',e=>{active=e.matches;measure();last='';onScroll()});
+  apply();
+})();
+```
+```css
+.hero-decor{position:absolute;inset:0;z-index:0;pointer-events:none;will-change:opacity,transform}
+.hero-inner{position:relative;z-index:1}
+```
+
+### Source
+- `assets/js/main.js:984-1019`
+- `assets/css/style.css:673-679`
+
+---
+
+## Skill: motion-scrollytelling-sticky
+
+A left column of items scrolls; a right sticky "browser" preview swaps its screenshot, the active tracker tab fills with a spring, and the address chip flips in/out — the item in the vertical center drives the state.
+
+### When to use
+- Portfolio "selected work" lists, case study indexes.
+- Any scroll-linked master/detail where a mockup stays pinned.
+
+### Recipe
+- Active item: IntersectionObserver `rootMargin:'-45% 0px -50% 0px'` (center band).
+- Tracker fill: spring (see `motion-spring-physics`), `scaleX` 0↔1, k=380 c=34 m=1.
+- URL chip: WAAPI translateY out (−6px, .125s) → swap text → translateY in (.125s), ease `cubic-bezier(.22,1,.36,1)`.
+- Shots/phone crossfade: opacity + scale(.02) over `.7s` ease-out.
+- Tabs click → `lenis.scrollTo(itemTop-80, {duration:.6})`.
+- Reduced motion: snap states.
+
+### Code (JS core)
+```js
+const items=[...list.querySelectorAll('.work-item')];
+const tabs=[...document.querySelectorAll('.work-preview .tab')];
+const shots=[...document.querySelectorAll('.work-preview .shot')];
+const phones=[...document.querySelectorAll('.work-preview .phone-shot')];
+const fills=tabs.map(t=>t.querySelector('.fill'));
+const sp=fills.map((f,k)=>{const s=spring(380,34,1);s.to(k===at?1:0);s.snap();return s});
+
+function chaseTab(i){
+  sp.forEach((s,k)=>s.to(k===i?1:0));
+  if(!tabRaf){tabLast=performance.now();tabRaf=requestAnimationFrame(tabFrame)};
+}
+function tabFrame(now){
+  const dt=Math.min((now-tabLast)/1000,.033); tabLast=now; let done=true;
+  fills.forEach((f,k)=>{ if(!sp[k].step(dt))done=false; f.style.transform='scaleX('+sp[k].x.toFixed(4)+')'; });
+  if(done){tabRaf=0;return} tabRaf=requestAnimationFrame(tabFrame);
+}
+// URL chip flip (WAAPI)
+function swapUrl(txt){
+  if(!urlEl||txt===urlEl.textContent)return;
+  urlEl.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-6px)',opacity:0}],
+    {duration:125,easing:'cubic-bezier(.22,1,.36,1)'}).finished.then(()=>{
+      urlEl.textContent=txt;
+      urlEl.animate([{transform:'translateY(6px)',opacity:0},{transform:'translateY(0)',opacity:1}],
+        {duration:125,easing:'cubic-bezier(.22,1,.36,1)'});
+    });
+}
+// active item drives state
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(items.indexOf(e.target))})},
+  {rootMargin:'-45% 0px -50% 0px'});
+items.forEach(el=>io.observe(el));
+```
+```css
+.sticky-stack{position:sticky;top:0;display:flex;height:100vh;align-items:center}
+.shot{position:absolute;inset:0;opacity:0;transform:scale(1.02);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.shot.on{opacity:1;transform:scale(1)}
+.track .fill{transform:scaleX(0);transform-origin:left;background:var(--acc)}
+```
+
+### Source
+- `assets/js/main.js:658-718`
+- `assets/css/style.css:830-903`
+
+---
+
+## Skill: motion-timeline-progress-spring
+
+A vertical rail fills as you scroll through a list; the fill uses a spring (not a CSS transition) so it settles smoothly, and the knob rides the fill tip. Items become `.on` when centered.
+
+### When to use
+- Experience/journey timelines, changelog feeds, step-by-step sections.
+
+### Recipe
+- Raw progress: `p = clamp((viewportCenter - listTop) / listHeight, 0, 1)`.
+- Spring: `k=120, c=30, m=1, rest=0.001` (see `motion-spring-physics`).
+- Write `fill.style.transform='scaleY(p)'` (transform-origin top) and `knob.style.top = p*100%`.
+- Active item: IntersectionObserver `rootMargin:'-45% 0px -50% 0px'`.
+- Primed snap on first paint; reduced-motion = instant.
+
+### Code
+```js
+const P={k:120,c:30,m:1,rest:0.001};
+const sp=spring(P.k,P.c,P.m,P.rest);
+let sraf=0,stime=0,primed=false,ticking=false;
+function write(v){ fill.style.transform='scaleY('+v.toFixed(4)+')'; if(knob)knob.style.top=(v*100).toFixed(2)+'%'; }
+function draw(){
+  const now=performance.now(), dt=Math.min((now-stime)/1000,.033); stime=now;
+  const done=sp.step(dt); write(Math.max(0,Math.min(1,done?sp.t:sp.x)));
+  if(done){sraf=0;return} sraf=requestAnimationFrame(draw);
+}
+function chase(p,instant){
+  if(instant||reduce){sp.to(p);sp.snap();write(p);return}
+  sp.to(p); if(!sraf){stime=performance.now();sraf=requestAnimationFrame(draw)};
+}
+function paint(){
+  ticking=false; const vh=innerHeight, r=list.getBoundingClientRect();
+  const p=Math.max(0,Math.min(1,((vh*.5)-r.top)/Math.max(r.height,1)));
+  chase(p,!primed); primed=true;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}},{passive:true});
+paint();
+```
+```css
+.tl-rail{position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(255,255,255,.08)}
+.tl-fill{position:absolute;inset:0;background:color-mix(in srgb,var(--acc) 70%,transparent);
+  transform:scaleY(0);transform-origin:top}
+.tl-knob{position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 80%,transparent);transform:translateY(-50%)}
+```
+
+### Source
+- `assets/js/main.js:1864-1898`
+- `assets/css/style.css:177-186`
+
+---
+
+## Skill: motion-timeline-year-swap
+
+When the active timeline item changes, a big year label swaps: old slides up out, new slides up in, both 500ms on `cubic-bezier(.22,1,.36,1)`. A cloned node lets both run simultaneously.
+
+### When to use
+- Sticky "now showing: 2024" style counters.
+- Any large single value that updates on scroll-spy.
+
+### Recipe
+- Container: `position:relative; overflow:hidden`; the number is absolutely positioned.
+- In: `journeyYear` from `opacity:0; translateY(100%)` → `opacity:1; none`.
+- Old (`.swap-out`): `journeyYearOut` from `opacity:1; none` → `opacity:0; translateY(-100%)`.
+- JS: clone current node → `.swap-out`, set new text on the live node → `.swap`, remove clone on `animationend`.
+- Reduced motion: set text directly.
+
+### Code
+```css
+.stage{position:relative;height:5.5rem;overflow:hidden}
+.year{position:absolute;inset:0}
+.year.swap{animation:journeyYear .5s cubic-bezier(.22,1,.36,1)}
+.year.swap-out{animation:journeyYearOut .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+@keyframes journeyYear{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@keyframes journeyYearOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){.year.swap,.year.swap-out{animation:none}}
+```
+```js
+function swapYear(next){
+  stage.querySelectorAll('.year.swap-out').forEach(el=>el.remove());
+  const old=now.cloneNode(true);
+  old.removeAttribute('id'); old.classList.remove('swap'); old.classList.add('swap-out');
+  old.setAttribute('aria-hidden','true'); stage.appendChild(old);
+  now.textContent=next;
+  now.classList.remove('swap','swap-out'); void now.offsetWidth; now.classList.add('swap');
+  old.addEventListener('animationend',()=>old.remove(),{once:true});
+}
+```
+
+### Source
+- `assets/css/style.css:166-171,195`
+- `assets/js/main.js:1820-1850`
+
+---
+
+## Skill: motion-marquee-loop
+
+A flex row translated from `0` to `-50%` forever. To make it seamless, render the content **twice** (the second copy is the visual duplicate), so at `-50%` the layout is identical to `0`.
+
+### When to use
+- Logo clouds, "trusted by" strips, screenshot reels, ticker text.
+
+### Recipe
+- `display:flex; width:max-content; animation: marquee-x 40s linear infinite; will-change:transform`.
+- `@keyframes marquee-x{0%{transform:translateX(0)}to{transform:translateX(-50%)}}`.
+- Duplicate children 2× (or 4×) for robustness; wrap in an overflow-hidden container with a horizontal fade mask.
+- Hover → `animation-play-state:paused` (CSS or JS).
+- Reduced motion → `animation:none`.
+
+### Code
+```css
+.marquee-wrap{overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee{display:flex;width:max-content;gap:24px;padding:8px 0;
+  animation:marquee-x 40s linear infinite;will-change:transform}
+.marquee:hover{animation-play-state:paused}
+@keyframes marquee-x{0%{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee{animation:none}}
+```
+```html
+<div class="marquee-wrap">
+  <div class="marquee"><!-- copy A --><div class="item">…</div>…<!-- copy B (duplicate) --><div class="item">…</div>…</div>
+</div>
+```
+```js
+// optional: pause programmatically
+mq.addEventListener('mouseenter',()=>{mq.style.animationPlayState='paused'});
+mq.addEventListener('mouseleave',()=>{mq.style.animationPlayState='running'});
+```
+
+### Source
+- `assets/css/style.css:95-108` (hero marquee), `:773-791` & `:905-923` (work marquee)
+- `assets/js/main.js:719-727`
+
+---
+
+## Skill: motion-screenshot-pan
+
+A tall screenshot is placed in an overflow-hidden frame and slowly translated up to reveal the rest of the page, then back (alternate), or looped for a stacked preview. Play state is gated so it only runs when the item is active.
+
+### When to use
+- Project/case previews showing a "live page walkthrough" inside a mockup.
+- Any "scrolling screenshot" hero.
+
+### Recipe
+- Single image: `pan-y` over `var(--pan-duration,18s)` `cubic-bezier(.45,0,.55,1)` `infinite alternate`, `animation-play-state:paused` until `.on`.
+- Stacked screens: `workPan` translate `0 → -47.4%` linear infinite (the `%` matches content height).
+- Pause on hover; pause by default; reduced motion → `animation:none`.
+- Set the travel distance with `--pan` (in px) so it adapts to image height.
+
+### Code
+```css
+.shot-img{display:block;width:100%;height:auto;
+  animation:pan-y var(--pan-duration,18s) cubic-bezier(.45,0,.55,1) infinite alternate;
+  animation-play-state:paused}
+.shot.on .shot-img{animation-play-state:running}
+.shot-img:hover{animation-play-state:paused}
+@keyframes pan-y{0%,10%{transform:translateY(0)}90%,to{transform:translateY(var(--pan,0))}}
+
+.pan{display:flex;height:190%;flex-direction:column;
+  animation:workPan var(--pan-dur,16s) linear infinite;animation-play-state:paused}
+.shot.on .pan{animation-play-state:running}
+@keyframes workPan{from{transform:translateY(0)}to{transform:translateY(-47.4%)}}
+@media(prefers-reduced-motion:reduce){.pan,.shot-img{animation:none}}
+```
+JS (optional): set `--pan` from the image's overflow height:
+```js
+const overflow = img.offsetHeight - frame.offsetHeight;
+frame.style.setProperty('--pan', (-overflow) + 'px');
+```
+
+### Source
+- `assets/css/style.css:842-851`
+- `assets/js/main.js:658-718` (toggles `.on`)
+
+---
+
+## Skill: motion-nav-floating-pill
+
+Two related effects: (1) the nav container fades in a rounded pill background after 24px of scroll; (2) a moving highlight pill sits behind whichever section link is active, positioned by pixel with a smooth transition.
+
+### When to use
+- Sticky top nav on a dark hero.
+- Nav where the active section should be highlighted.
+
+### Recipe
+- `.nav-in` transparent by default; `.nav-in.scrolled` adds border + `rgba(18,18,18,.75)` + blur + shadow, transitioned `.5s`.
+- Toggle `.scrolled` when `scrollY > 24` (rAF-throttled), optional `force-pill` when mobile menu opens.
+- Active pill: absolutely positioned `.nav-pill`; set `left`/`width` from the active link's rect; transition `left/width .3s cubic-bezier(.22,1,.36,1)`.
+- Active section via IntersectionObserver `rootMargin:'-45% 0px -50% 0px'`.
+- Reposition on resize + `load`.
+
+### Code
+```css
+.nav-in{position:relative;height:56px;border-radius:9999px;border:1px solid transparent;
+  background:transparent;transition:background-color .5s ease,border-color .5s ease,box-shadow .5s ease}
+.nav-in.scrolled{border-color:rgba(255,255,255,.08);background:rgba(18,18,18,.75);
+  box-shadow:0 8px 30px rgba(0,0,0,.35);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.nav-pill{position:absolute;top:0;left:0;height:100%;border-radius:9999px;
+  background:rgba(255,255,255,.07);z-index:-1;pointer-events:none;opacity:0;
+  transition:left .3s cubic-bezier(.22,1,.36,1),width .3s cubic-bezier(.22,1,.36,1),opacity .2s}
+.nav-pill.show{opacity:1}
+```
+```js
+// scroll state (rAF-throttled)
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{
+  tick=false; nav.classList.toggle('scrolled',(window.scrollY||0)>24);
+})}},{passive:true});
+
+// active pill
+const list=document.querySelector('.links');
+const links=[...list.querySelectorAll('a[href^="#"]')];
+const pill=document.createElement('span'); pill.className='nav-pill'; list.appendChild(pill);
+const byId={}; links.forEach(a=>byId[a.getAttribute('href').slice(1)]=a);
+function place(a){const r=a.getBoundingClientRect(),lr=list.getBoundingClientRect();
+  pill.style.left=(r.left-lr.left)+'px'; pill.style.width=r.width+'px'; pill.classList.add('show');}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+  const a=byId[e.target.id]; a?place(a):pill.classList.remove('show');
+}})},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(byId).forEach(id=>{const el=document.getElementById(id); if(el)io.observe(el)});
+```
+
+### Source
+- `assets/css/style.css:23-43`
+- `assets/js/main.js:110-124,170-223`
+
+### Validation gate
+
+Before reporting the task done, check each line against the actual work:
+
+- [ ] Only `transform`/`opacity` are animated — no layout properties
+- [ ] Scroll handlers throttled with rAF and `passive:true`
+- [ ] A `prefers-reduced-motion` path exists (instant state, no loop)
+- [ ] Spring tuning comes from the spring recipe in `motion-hover` (one source of truth)
+- [ ] Lenis is skipped on touch pointers, low-end devices, and reduced motion
+
+### Examples
+
+**Do:** a `.rv` element fading up with `opacity .7s` + `transform .7s cubic-bezier(.22,1,.36,1)`, fired once by IntersectionObserver, instantly visible under reduced motion.
+
+**Do not:** animating `top` in a scroll handler without rAF throttling, or enabling Lenis on a touch pointer with no reduced-motion escape.
+
+### Sources
+
+- Distilled from the portfolio site's own code — `assets/js/main.js` and `assets/css/style.css`. Every recipe cites its `file:line` source inline.
+- [Lenis](https://github.com/darkroomengineering/lenis) — the smooth-scroll library behind the `motion-lenis-smooth-scroll` recipe (settings, rAF loop, and `scrollTo` usage follow the library's API).
+- IntersectionObserver and the Web Animations API (WAAPI) — web platform APIs named in the recipes; no external docs cited.
+- The GSAP ScrollTrigger comparison in the parallax recipe is an analogy only, not a source.
+
+### Changelog
+
+- 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
+- 1.0.0 — 2026-12-13 — Initial version (grouped scroll skills, 10 recipes).
+
+## Skill: motion-widgets
+
+Widget and feedback motion, grouped. These are the playful, app-like effects.
+
+### Purpose
+
+Interactive widget and feedback motion: chat FABs, confetti, copy confirmations, hand tracking, dot grids, like/reaction feedback, rotating words, accordions, and status indicators.
+It prevents feedback that leaves transient DOM behind, breaks mouse/keyboard paths, or keeps canvas effects running offscreen.
+
+### When to use
+
+| Trigger | Example |
+| --- | --- |
+| A widget needs playful app-like motion | "Confetti burst when a like milestone is hit" |
+| Chat or feedback needs arrival/typing states | "Messages fade in, three dots bounce while waiting" |
+| A status or count must update in place | "Roll the like count old-out/new-in" |
+
+Do NOT use when: the motion is a one-shot page entrance — `motion-entrance` owns that; the motion follows the pointer — `motion-hover` owns that; the job is the animation principles themselves (easing, stagger, performance) — `motion-design` owns those.
+
+## References
+
+| Reference | What it covers |
+|---|---|
+| [motion-ai-icon-morph](#skill-motion-ai-icon-morph) | Chat FAB morphs into a wide input pill (spring easing). |
+| [motion-ai-message-in](#skill-motion-ai-message-in) | Chat bubble fade+rise entrance. |
+| [motion-typing-dots](#skill-motion-typing-dots) | Three-dot typing indicator. |
+| [motion-confetti-canvas](#skill-motion-confetti-canvas) | Single-canvas particle burst (gravity, drag, self-cleanup). |
+| [motion-confetti-dom](#skill-motion-confetti-dom) | Lightweight DOM confetti via one keyframe. |
+| [motion-copy-icon-swap](#skill-motion-copy-icon-swap) | Copy→check icon swap + label reset. |
+| [motion-cta-arrow-slide](#skill-motion-cta-arrow-slide) | 2px arrow nudge on CTA hover. |
+| [motion-hand-tracking](#skill-motion-hand-tracking) | MediaPipe hand cursor, pinch click, hold-scroll, skeleton. |
+| [motion-hero-dot-grid](#skill-motion-hero-dot-grid) | Interactive canvas dot lattice with cursor clearing + idle drift. |
+| [motion-like-count-roll](#skill-motion-like-count-roll) | Count-up roll old-out/new-in. |
+| [motion-like-heart-spring](#skill-motion-like-heart-spring) | Heart spring pop + filled liked state. |
+| [motion-reaction-button-in](#skill-motion-reaction-button-in) | Staggered emoji button cascade, hover/active. |
+| [motion-reaction-float](#skill-motion-reaction-float) | Floating emoji that rises, drifts, fades. |
+| [motion-reaction-panel](#skill-motion-reaction-panel) | Reaction tray open/close + chevron flip. |
+| [motion-reaction-ring](#skill-motion-reaction-ring) | Tap ripple ring. |
+| [motion-rotating-word](#skill-motion-rotating-word) | Inline rotating word with mask + blur. |
+| [motion-skill-accordion](#skill-motion-skill-accordion) | One-at-a-time max-height accordion + 45° toggle. |
+| [motion-skill-card-open](#skill-motion-skill-card-open) | Portalled hover card scale/rotate open/close. |
+| [motion-status-line-fade](#skill-motion-status-line-fade) | Time-based status text cross-fade. |
+| [motion-status-ping](#skill-motion-status-ping) | Live status dot ping ring. |
+| [motion-tool-chip-in](#skill-motion-tool-chip-in) | Staggered chip entrances that still support drag. |
+| [motion-wordmark-tickle](#skill-motion-wordmark-tickle) | Per-letter WAAPI poke + all-poked easter egg. |
+
+## Rules
+- Canvas effects: DPR-cap at 2, pause offscreen/tab-hidden, reduced-motion = static or skip.
+- Self-clean transient DOM (confetti, floats, rings) with timers + `animationend`.
+- Keep interactions additive; never break mouse/keyboard paths.
+- Reuse `motion-hover` → `motion-spring-physics` for any chasing/settling.
+- Keep `z-index` layers explicit (overlays, toasts, confetti, cursors).
+
+---
+
+## Full recipes
+
+## Skill: motion-ai-icon-morph
+
+The chat button expands from a round bubble into a 240px input pill, animating `width` and `border-radius` with a modern `linear()` spring curve; the icon swaps between sparkle and compose.
+
+### When to use
+- Bottom-right AI/chat launcher that "peeks" an input.
+- Any FAB that should morph to reveal a field.
+
+### Recipe
+- Base: `width:56px; height:56px; border-radius:50%`.
+- `.peek`: `width:240px; border-radius:28px`.
+- Transition `width .62s <spring>, border-radius .62s <spring>`.
+- Use CSS `linear()` for a damped-spring feel (or `cubic-bezier(.34,1.3,.64,1)` as fallback).
+- Crossfade the icon (`opacity` + `scale`) on same timing.
+- Reduced motion: snap states without transition.
+
+### Code
+```css
+.ai-fab{position:relative;width:56px;height:56px;overflow:hidden;border-radius:50%;
+  background:linear-gradient(135deg,rgba(41,37,36,.95),rgba(28,25,23,.95));
+  box-shadow:0 8px 32px rgba(0,0,0,.4);
+  transition:width .62s cubic-bezier(.34,1.3,.64,1),border-radius .62s cubic-bezier(.34,1.3,.64,1)}
+.ai-fab.peek{width:240px;border-radius:28px}
+.ai-fab-ic{display:flex;transform-origin:center;transition:opacity .25s,transform .25s}
+.ai-fab.open .ai-fab-ic{opacity:0;transform:scale(.6) rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.ai-fab{transition:none}}
+```
+```css
+/* optional true-spring easing (Chrome 113+): */
+.ai-fab{transition-timing-function:linear(
+  0,0.0464,0.153,0.2843,0.4183,0.5424,0.6506,0.7406,0.8129,0.8691,
+  0.9117,0.9429,0.9652,0.9807,0.9909,0.9974,1.0013,1.0033,1.0042,
+  1.0043,1.004,1.0035,1.0029,1.0024,1.0018,1.0014,1.001,1.0005,1)}
+```
+
+### Source
+- `assets/css/style.css:573-590`
+- `assets/js/main.js:1504-1545` (FAB/peek logic)
+
+---
+
+## Skill: motion-ai-message-in
+
+Every appended message runs the same short entrance (`opacity 0→1`, `translateY(10px)→0`, `.2s`), and while waiting, a bubble shows three bouncing dots.
+
+### When to use
+- Chat threads / AI assistant panels.
+- Any appended list item that should arrive softly.
+
+### Recipe
+- `.ai-msg{opacity:0; transform:translateY(10px); animation:aiMsgIn .2s ease forwards}`.
+- Keyframe to `{opacity:1; transform:none}` (only `to`).
+- Typing indicator: 3 dots, `typingDot 1.2s ease-in-out infinite`, delays `0/.15/.3s`; see `motion-typing-dots`.
+- Render order matters: rebuild the list, then new nodes animate once.
+
+### Code
+```css
+.ai-msg{display:flex;opacity:0;transform:translateY(10px);animation:aiMsgIn .2s ease forwards}
+.ai-msg.user{justify-content:flex-end}
+.ai-msg.bot{justify-content:flex-start}
+@keyframes aiMsgIn{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ai-msg{animation:none;opacity:1;transform:none}}
+```
+```js
+const el=document.createElement('div');
+el.className='ai-msg bot';
+el.innerHTML='<div class="ai-bubble">…</div>';
+msgs.appendChild(el);       // animates in via CSS
+msgs.scrollTop=msgs.scrollHeight;
+```
+
+### Source
+- `assets/css/style.css:623-624`
+- `assets/js/main.js:1543-1560` (render)
+
+---
+
+## Skill: motion-confetti-canvas
+
+One `<canvas>` overlay for the whole burst: particles are plain JS objects (no DOM nodes), simulated with velocity + gravity + drag, drawn in one rAF loop, and the canvas is torn down automatically.
+
+### When to use
+- Celebration bursts (unlock, like milestone, completion).
+- When DOM confetti would create too many nodes (100+ particles).
+
+### Recipe
+- Canvas: fixed, full-viewport, `pointer-events:none`, high `z-index`, DPR-scaled (cap 2).
+- Spawn `n` particles: random angle, speed `4+9r`, `vy -= 6` lift, size `5+6r`, random rotation + spin, ~30% round.
+- Per frame: `vy += .28` (gravity), `vx *= .985` (drag), integrate, draw rotated rect/circle.
+- Stop when all fall past `H+20`; also hard-timeout (6s).
+- Palette derived from the accent color (mix toward black/white).
+- Reduced motion: play the sound only, skip the burst.
+- No DOM nodes → cheap cleanup.
+
+### Code
+```js
+function burst(x,y,count){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.createElement('canvas');
+  Object.assign(cv.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',
+    pointerEvents:'none',zIndex:'10000'});
+  document.body.appendChild(cv);
+  const ctx=cv.getContext('2d'); if(!ctx){cv.remove();return}
+  const dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+  const pal=['#d4fd73','#a3e635','#ffffff','#e7e5e4','#a8a29e'];
+  const parts=Array.from({length:count||120},()=>{
+    const a=Math.random()*Math.PI*2, sp=4+9*Math.random();
+    return{x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-6,size:5+6*Math.random(),
+      rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,
+      color:pal[Math.random()*pal.length|0],round:Math.random()<.3};
+  });
+  let raf=0;
+  (function loop(){
+    ctx.clearRect(0,0,W,H); let alive=0;
+    for(const p of parts){
+      p.vy+=.28; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      if(p.y<H+20)alive++;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;
+      if(p.round){ctx.beginPath();ctx.arc(0,0,p.size/2.4,0,6.2832);ctx.fill()}
+      else ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2);
+      ctx.restore();
+    }
+    if(alive) raf=requestAnimationFrame(loop); else cv.remove();
+  })();
+  setTimeout(()=>{cancelAnimationFrame(raf);cv.remove()},6000);
+}
+```
+
+### Source
+- `assets/js/main.js:873-910` (`canvasBurst`)
+
+---
+
+## Skill: motion-confetti-dom
+
+A burst of `<span class="confetti">` elements is appended to `<body>`; a single keyframe animates each outward to a random `--dx/--dy` and rotated by `--rot`, then each removes itself.
+
+### When to use
+- Small celebration bursts (~40–80 pieces).
+- When you already have DOM and want zero canvas code.
+
+### Recipe
+- `.confetti{position:fixed;pointer-events:none;animation:confFall 1.4s cubic-bezier(.2,.7,.3,1) forwards}`.
+- Keyframe from center to `translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot))`, opacity 1→0.
+- JS: random size, color, angle, distance (`90 + r*220`), upward lift `-160`, rotation ±360°, per-piece duration `0.9–1.8s`.
+- Remove each span after ~2s.
+- Reduced motion: skip (caller checks).
+
+### Code
+```css
+.confetti{position:fixed;z-index:80;pointer-events:none;border-radius:1px;
+  animation:confFall 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes confFall{
+  0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,-160px))) rotate(var(--rot,180deg))}
+}
+```
+```js
+function burst(x,y,n){
+  n=n||80;
+  const colors=['#d4fd73','#d4fd73','#fff','#e7e5e4','#a3e635'];
+  for(let k=0;k<n;k++){
+    const p=document.createElement('span'); p.className='confetti';
+    const sz=4+Math.random()*6;
+    p.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(sz*.6)+'px;height:'+sz+'px;background:'+colors[k%colors.length];
+    const a=Math.random()*Math.PI*2, d=90+Math.random()*(n>100?380:220);
+    p.style.setProperty('--dx',(Math.cos(a)*d).toFixed(1)+'px');
+    p.style.setProperty('--dy',((Math.sin(a)*d)-160).toFixed(1)+'px');
+    p.style.setProperty('--rot',((Math.random()*720)-360).toFixed(0)+'deg');
+    p.style.animationDuration=(0.9+Math.random()*0.9)+'s';
+    document.body.append(p); setTimeout(()=>p.remove(),2000);
+  }
+}
+```
+
+### Source
+- `assets/css/style.css:558-559`
+- `assets/js/main.js:1290-1307` (`burstConfetti`)
+
+---
+
+## Skill: motion-copy-icon-swap
+
+Two stacked icons crossfade + scale-swap (copy → check), with a text change and a timed reset. Clipboard write, with a `mailto:` fallback.
+
+### When to use
+- "Copy email" buttons, share/copy-link buttons.
+- Any one-click copy with confirmation.
+
+### Recipe
+- Wrapper `position:relative`; both icons absolutely stacked.
+- Each icon: `opacity:1; transition opacity .18s, transform .18s`.
+- Copied: copy icon `opacity:0; scale(.5)`, check icon `opacity:1; scale(1)` (check starts at `opacity:0; scale(.5)`).
+- Toggle `.copied` class; reset after 1800ms.
+- `navigator.clipboard.writeText`; on failure, `location.href='mailto:…'`.
+
+### Code
+```css
+.copy-ic{position:relative;display:inline-flex;width:15px;height:15px;flex:none}
+.copy-ic span{position:absolute;inset:0;display:inline-flex;align-items:center;justify-content:center;
+  opacity:1;transform:scale(1);transition:opacity .18s ease,transform .18s ease}
+.copy-ic .copy-ic-ok{color:var(--acc);opacity:0;transform:scale(.5)}
+.copy-email.copied .copy-ic-copy{opacity:0;transform:scale(.5)}
+.copy-email.copied .copy-ic-ok{opacity:1;transform:scale(1)}
+```
+```js
+btn.addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(email);
+    btn.classList.add('copied'); txt.textContent='Copied to clipboard';
+    clearTimeout(t); t=setTimeout(()=>{btn.classList.remove('copied');txt.textContent=email},1800);
+  }catch(e){ location.href='mailto:'+email; }
+});
+```
+
+### Source
+- `assets/css/style.css:266-271,728-738`
+- `assets/js/main.js:1308-1329`
+
+---
+
+## Skill: motion-cta-arrow-slide
+
+The arrow inside a button shifts slightly on hover, hinting direction without moving the whole button.
+
+### When to use
+- Primary CTA with a trailing arrow.
+- Form submit buttons.
+
+### Recipe
+- Arrow wrapper: `transition:transform .3s cubic-bezier(.4,0,.2,1)`.
+- Down-arrow CTA: `:hover { transform: translateY(2px) }`.
+- Right-arrow: `translateX(2px)`.
+- Keep the distance small (2px) so it reads as "nudge", not "slide".
+- Pair with button `filter:brightness(1.1)` (see `motion-hover-microinteractions`).
+- Reduced motion: leave static.
+
+### Code
+```css
+.cta-arr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
+  border-radius:9999px;background:rgba(12,10,9,.1);color:#0c0a09;
+  transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.btn.talk:hover .cta-arr{transform:translateY(2px)}
+
+.contact-submit svg{transition:transform .2s}
+.contact-submit:hover svg{transform:translateX(2px)}
+```
+
+### Source
+- `assets/css/style.css:713-715,728-738`
+
+---
+
+## Skill: motion-hand-tracking
+
+An optional desktop feature: MediaPipe HandLandmarker tracks the hand, a smoothed cursor follows the index fingertip, a pinch triggers a click, and holding a pinch enters scroll mode. Includes the panel/cursor/loader animations.
+
+### When to use
+- Desktop-only novelty interaction (requires a camera).
+- Kiosk/demo experiences where a "hands-free" cursor is fun.
+
+### Recipe
+- Load MediaPipe HandLandmarker lazily on toggle; show a spinner (`handSpin`) while loading.
+- Panel entrance: `handIn .3s cubic-bezier(.16,1,.3,1)` from `opacity:0; scale(.85) translateY(-10px)`.
+- Cursor smoothing: `sx += (cx-sx)*lerp` toward fingertip; `transform:translate(sx,sy)`; pinch adds `scale(.65)`.
+- Pinch = distance(indexTip, thumbTip) < `0.06`; rising edge = click (debounce ~800ms).
+- Hold pinch > 1s = scroll mode; vertical hand motion scrolls (`lenis.scrollTo` / `scrollBy`).
+- Skeleton overlay drawn on a canvas (thin accent lines).
+- Hide the trigger on touch/small screens (`@media(max-width:1023px){.hand-btn{display:none}}`).
+- Always provide the normal mouse path; this is additive.
+
+### Code (essentials)
+```css
+.hand-panel{display:none;animation:handIn .3s cubic-bezier(.16,1,.3,1)}
+@keyframes handIn{from{opacity:0;transform:scale(.85) translateY(-10px)}}
+.hand-spin{width:24px;height:24px;border-radius:50%;border:2.5px solid transparent;
+  border-top-color:var(--acc);animation:handSpin 1s linear infinite}
+@keyframes handSpin{to{transform:rotate(360deg)}}
+.hand-dot{width:6px;height:6px;border-radius:50%;background:var(--acc);
+  animation:handPulse 2s ease-in-out infinite}
+@keyframes handPulse{0%,100%{opacity:1}50%{opacity:.5}}
+@media(max-width:1023px){.hand-btn{display:none}}
+```
+```js
+// per frame
+const tip=landmarks[8], thumb=landmarks[4];
+const pinch=dist(tip,thumb)<0.06;
+sx+= (cx-sx)*0.25; sy+= (cy-sy)*0.25;                 // lerp cursor
+cursor.style.transform='translate('+sx+'px,'+sy+'px)'+(pinch?' scale(.65)':'');
+if(pinch&&!wasPinch){ clickAt(sx,sy); pinchSince=now; }// rising edge = click
+if(pinch&&now-pinchSince>1000) scrollMode=true;        // hold = scroll
+if(scrollMode){ scrollBy(dy); if(!pinch) scrollMode=false; }
+wasPinch=pinch;
+```
+
+### Source
+- `assets/js/hand-tracking.js` (full implementation)
+- `assets/css/style.css:741-766`
+- `partials/footer.php:58,124` (`#handPanel`, `toggleHandTracking`)
+
+---
+
+## Skill: motion-hero-dot-grid
+
+A canvas draws a lattice of tiny dots. Around the pointer, dots are erased (a clearing) and repainted bigger/brighter and pushed outward, so the cursor "parts" the grid. Idle, the focal point drifts on a sine path.
+
+### When to use
+- Hero backgrounds needing subtle interactivity.
+- Tech/developer portfolios.
+
+### Recipe
+- Pre-render the static lattice once per resize into an offscreen canvas (blit, don't rebuild each frame).
+- Dots cached as `Float32Array` of x/y pairs.
+- Per frame: erase a `RADIUS` circle at the cursor (`destination-out`), then for dots within radius:
+  - `e=(1-d/RADIUS)^2`, alpha `.12+.8e`, radius `.7+1.9e`.
+  - Push `14*e` along cursor→dot.
+- Cursor lerp `.1`/frame; after 4s idle, target follows `x=.5+.32 sin(.35t)`, `y=.45+.25 sin(.5t+1.2)`.
+- Look: spacing 28, radius 180, accent color re-read on `accentchange`.
+- Low-end: spacing ×1.6, DPR 1, 33ms throttle.
+- Pause when hero offscreen / tab hidden; reduced motion = one static draw.
+
+### Code (core)
+```js
+const SPACING=28, RADIUS=180;
+// size(): build offscreen lattice + dots Float32Array
+function draw(now){
+  if(!hasMouse||now-idleUntil>4000){
+    const t=(now-startT)/1000;
+    cur.tx=W*(.5+.32*Math.sin(.35*t));
+    cur.ty=H*(.45+.25*Math.sin(.5*t+1.2));
+  }
+  cur.x+=(cur.tx-cur.x)*.1; cur.y+=(cur.ty-cur.y)*.1;
+  ctx.clearRect(0,0,W,H);
+  ctx.drawImage(bg,0,0,W,H);
+  ctx.save();
+  ctx.globalCompositeOperation='destination-out';
+  ctx.fillStyle='#000'; ctx.beginPath(); ctx.arc(cur.x,cur.y,RADIUS,0,6.2832); ctx.fill();
+  ctx.restore();
+  for(let i=0;i<dots.length;i+=2){
+    const x=dots[i],y=dots[i+1],dx=x-cur.x,dy=y-cur.y;
+    if(dx>RADIUS||dx<-RADIUS||dy>RADIUS||dy<-RADIUS)continue;
+    const d=Math.hypot(dx,dy); if(d>=RADIUS)continue;
+    const e=(1-d/RADIUS)**2, push=d>0?14*e/d:0;
+    ctx.beginPath();
+    ctx.fillStyle='rgba('+accRgb+','+(.12+.8*e).toFixed(3)+')';
+    ctx.arc(x+dx*push,y+dy*push,.7+1.9*e,0,6.2832);
+    ctx.fill();
+  }
+}
+```
+
+### Source
+- `assets/js/main.js:1177-1289`
+- `assets/css/style.css:678`
+
+---
+
+## Skill: motion-like-count-roll
+
+When a count changes, the old value animates up-out and the new value up-in, both `.3s`, using two stacked spans.
+
+### When to use
+- Like counts, follower totals, live scores.
+- Any number that changes in place.
+
+### Recipe
+- Container `position:relative; overflow:hidden`; `font-variant-numeric:tabular-nums`.
+- On change: tag current span `.roll-old`, append new span `.roll-new`.
+- `.roll-old{animation:rollOut .3s ease forwards}` (to `translateY(-100%); opacity:0`).
+- `.roll-new{animation:rollIn .3s ease}` (from `translateY(100%); opacity:0`).
+- Remove old + clear classes after ~320ms.
+- Reduced motion / same value: set text directly.
+
+### Code
+```css
+.like-num{position:relative;display:inline-block;overflow:hidden;font-variant-numeric:tabular-nums}
+.like-num span{display:block;will-change:transform,opacity}
+.like-num .roll-old{position:absolute;inset:0;animation:rollOut .3s ease forwards}
+.like-num .roll-new{animation:rollIn .3s ease}
+@keyframes rollOut{to{transform:translateY(-100%);opacity:0}}
+@keyframes rollIn{from{transform:translateY(100%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.like-num span{animation:none!important}}
+```
+```js
+function rollTotal(wrap,id,to){
+  const cur=wrap.querySelector('span'); if(!cur)return;
+  const from=parseInt(cur.textContent||'0',10)||0;
+  if(from===to){cur.textContent=to;return}
+  const nxt=document.createElement('span'); nxt.id=id; nxt.textContent=to; nxt.className='roll-new';
+  cur.removeAttribute('id'); cur.className='roll-old'; wrap.append(nxt);
+  setTimeout(()=>{cur.remove();nxt.className=''},320);
+}
+```
+
+### Source
+- `assets/css/style.css:384-388`
+- `assets/js/main.js:849-863`
+
+---
+
+## Skill: motion-like-heart-spring
+
+Toggling like re-triggers a springy scale keyframe on the heart and switches it to a filled accent state; a burst of canvas confetti can accompany it.
+
+### When to use
+- Like / favorite / bookmark toggles.
+- Any icon that should "bounce" on activation.
+
+### Recipe
+- Keyframe `heartSpring .5s cubic-bezier(.22,1,.36,1)`: `0% scale(.4)`, `55% 1.18`, `75% .94`, `100% 1`.
+- Retrigger: remove class, force reflow (`void el.offsetWidth`), add class, remove after ~550ms.
+- Liked state: border/background accent tinted, icon `fill`/`stroke` accent.
+- Optional confetti from the button center (`motion-confetti-canvas`).
+- Reduced motion: skip the scale animation (state still changes).
+
+### Code
+```css
+.pill.like.pop svg{animation:heartSpring .5s cubic-bezier(.22,1,.36,1)}
+@keyframes heartSpring{0%{transform:scale(.4)}55%{transform:scale(1.18)}75%{transform:scale(.94)}100%{transform:scale(1)}}
+.pill.like.liked{border-color:color-mix(in srgb,var(--acc) 40%,transparent);
+  background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc)}
+.pill.like.liked svg{fill:var(--acc);stroke:var(--acc)}
+@media(prefers-reduced-motion:reduce){.pill.like.pop svg{animation:none}}
+```
+```js
+function heartSpring(){
+  ['likePillTop','likePillGb','likePillFoot'].forEach(id=>{
+    const b=document.getElementById(id); if(!b)return;
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    setTimeout(()=>b.classList.remove('pop'),550);
+  });
+}
+```
+
+### Source
+- `assets/css/style.css:381-382,488,556-557`
+- `assets/js/main.js:864-871` (retrigger), `:911-935` (like flow)
+
+---
+
+## Skill: motion-reaction-button-in
+
+When the reaction panel opens, its emoji buttons rise+scale in with a stagger; each has hover `scale(1.25) translateY(-4px)` and tap `scale(.9)`.
+
+### When to use
+- Emoji reaction bars, quick-feedback pickers.
+- Any row of options that should reveal with rhythm.
+
+### Recipe
+- Container `.open` triggers button `animation:react-btn-in .25s cubic-bezier(.22,1,.36,1) backwards`.
+- Stagger via `animation-delay: calc(var(--i) * .04s)` on each button.
+- Keyframe from `opacity:0; translateY(10px) scale(.7)` → `1,0,1`.
+- Hover `scale(1.25) translateY(-4px)`, active `scale(.9)`.
+- Reduced motion: `animation:none`, no hover transform.
+
+### Code
+```css
+.react-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+  border:0;border-radius:12px;background:none;cursor:pointer;
+  transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.react-panel.open .react-btn{animation:react-btn-in .25s cubic-bezier(.22,1,.36,1) backwards;
+  animation-delay:calc(var(--i,0)*.04s)}
+.react-panel.open .react-btn:hover{transform:scale(1.25) translateY(-4px)}
+.react-panel.open .react-btn:active{transform:scale(.9)}
+@keyframes react-btn-in{from{opacity:0;transform:translateY(10px) scale(.7)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .react-panel.open .react-btn{animation:none}
+  .react-panel.open .react-btn:hover,.react-panel.open .react-btn:active{transform:none}
+}
+```
+```html
+<button class="react-btn" style="--i:0">🙂<span class="react-btn-label">Smile</span></button>
+<button class="react-btn" style="--i:1">🔥<span class="react-btn-label">Fire</span></button>
+```
+
+### Source
+- `assets/css/style.css:1082-1092`
+
+---
+
+## Skill: motion-reaction-float
+
+A sent emoji floats up from the bar: starts small/opaque, rises ~130px, scales to 1.4, drifts sideways, rotates, and fades. Random `--x/--x2/--r/--r2` make each unique.
+
+### When to use
+- Live reaction bars, "hearts" that float up on tap.
+- Replaying remote events.
+
+### Recipe
+- Container: fixed, `pointer-events:none`, tall enough for the float path.
+- Spawn an `<img class="react-float">` at bottom-center.
+- Random start `x` (±70), target `x2` (±20 more), rotation `r` (±20°) → `r2 = 2r`.
+- `animation:react-float 1.8s cubic-bezier(.16,1,.3,1) forwards`.
+- Keyframe `0%`: `translateX(--x) translateY(0) scale(.5) rotate(--r)`; `100%`: `translateX(--x2) translateY(-130px) scale(1.4) rotate(--r2)`, `opacity 1→0`.
+- Remove after ~2s. Reduced motion: don't spawn.
+
+### Code
+```css
+.react-floats{position:relative;width:14rem;height:10rem;pointer-events:none}
+.react-float{position:absolute;bottom:0;left:50%;width:32px;height:32px;margin-left:-16px;
+  pointer-events:none;animation:react-float 1.8s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes react-float{
+  0%{opacity:1;transform:translateX(var(--x,0px)) translateY(0) scale(.5) rotate(var(--r,0deg))}
+  100%{opacity:0;transform:translateX(var(--x2,0px)) translateY(-130px) scale(1.4) rotate(var(--r2,0deg))}
+}
+@media(prefers-reduced-motion:reduce){.react-float{display:none}}
+```
+```js
+function spawn(src){
+  if(reduced)return;
+  const x=(Math.random()-.5)*140, r=(Math.random()-.5)*40;
+  const el=document.createElement('img');
+  el.className='react-float'; el.src=src;
+  el.style.setProperty('--x',x+'px');
+  el.style.setProperty('--x2',(x+(Math.random()-.5)*40)+'px');
+  el.style.setProperty('--r',r+'deg');
+  el.style.setProperty('--r2',(2*r)+'deg');
+  floats.appendChild(el); setTimeout(()=>el.remove(),2000);
+}
+```
+
+### Source
+- `assets/css/style.css:1070-1075`
+- `assets/js/main.js:1723-1737`
+
+---
+
+## Skill: motion-reaction-panel
+
+The emoji tray unfolds above the toggle (`react-panel-in`), and on close plays the reverse (`react-panel-out`) before hiding. The chevron flips to indicate state.
+
+### When to use
+- Reaction trays that expand/collapse from a toggle.
+- Any anchored drawer needing symmetric open/close.
+
+### Recipe
+- Open: `.open{display:flex; animation:react-panel-in .25s cubic-bezier(.22,1,.36,1) backwards}` from `opacity:0; translateY(12px) scale(.9)`.
+- Close: add `.closing{display:flex; animation:react-panel-out .2s cubic-bezier(.22,1,.36,1) forwards}` to the same end state; remove after 200ms.
+- Toggle chevron `rotate(180deg)` `.2s`.
+- Guard against double-close (only when `.open`).
+- Reduced motion: very quick/functional.
+
+### Code
+```css
+.react-panel{display:none}
+.react-panel.open{display:flex;animation:react-panel-in .25s cubic-bezier(.22,1,.36,1) backwards}
+.react-panel.closing{display:flex;animation:react-panel-out .2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes react-panel-in{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes react-panel-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.9)}}
+.react-chev{display:inline-flex;transition:transform .2s}
+.react-bar.open .react-chev{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.react-chev{transition:none}}
+```
+```js
+function openPanel(){ panel.classList.remove('closing'); panel.classList.add('open'); bar.classList.add('open'); }
+function closePanel(){
+  if(!panel.classList.contains('open'))return;
+  bar.classList.remove('open'); panel.classList.remove('open');
+  if(reduced)return;
+  panel.classList.add('closing'); setTimeout(()=>panel.classList.remove('closing'),200);
+}
+```
+
+### Source
+- `assets/css/style.css:1077-1081,1100-1102`
+- `assets/js/main.js:1768-1787`
+
+---
+
+## Skill: motion-reaction-ring
+
+Each reaction tap spawns a short-lived `<span class="react-ring">` on the button that expands and fades — cheap, self-removing tap feedback.
+
+### When to use
+- Tap/click feedback on reaction or icon buttons.
+- Any quick "press ripple".
+
+### Recipe
+- Ring: absolute inset, `border-radius:9999px`, accent at 40% alpha, `pointer-events:none`.
+- `animation:react-ring .5s ease-out forwards` from `scale(.8); opacity:.8` → `scale(1.8); opacity:0`.
+- JS spawns the span on click and removes it after ~500ms.
+- Also toggle the button box "on" state for 300ms.
+- Reduced motion: hide ring (`display:none`).
+
+### Code
+```css
+.react-ring{position:absolute;inset:0;border-radius:9999px;
+  background:color-mix(in srgb,var(--acc) 40%,transparent);
+  animation:react-ring .5s ease-out forwards;pointer-events:none}
+@keyframes react-ring{from{transform:scale(.8);opacity:.8}to{transform:scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.react-ring{display:none}}
+```
+```js
+function ring(btn){
+  const s=document.createElement('span'); s.className='react-ring';
+  btn.appendChild(s); setTimeout(()=>s.remove(),500);
+}
+btn.addEventListener('click',()=>{ ring(btn); sendEmoji(btn.dataset.emoji); });
+```
+
+### Source
+- `assets/css/style.css:1093-1094,1109`
+- `assets/js/main.js:1738-1744,1788-1795`
+
+---
+
+## Skill: motion-rotating-word
+
+A word inside a heading cycles on a timer. Outgoing word moves up (`-110%`) and blurs; incoming word starts `110%` down with blur and slides to place. An overflow mask hides the travel.
+
+### When to use
+- Hero headline with one swapping word.
+- Any "rotating value" that must stay inline with text.
+
+### Recipe
+- `.rot-holder{position:relative;display:inline-block}`; a hidden `.rot-ghost` reserves width for the longest word.
+- Mask `.rot-view` extends `-.2em` top / `-.25em` bottom with `overflow:hidden`.
+- Word `.rot-word`: `translateY(110%); opacity:0; filter:blur(6px)`; `.in` → `translateY(0); opacity:1; blur(0)`; `.out` → `translateY(-110%); opacity:0; blur(6px)`.
+- Transition `.7s cubic-bezier(.22,1,.36,1)` on transform/opacity/filter.
+- New word: create span, force reflow, add `.in`; remove old after ~740ms.
+- Timing: first swap 2200ms, then 2600ms.
+- Reduced motion: swap text instantly.
+
+### Code
+```css
+.rot-holder{position:relative;display:inline-block;color:var(--acc)}
+.rot-ghost{visibility:hidden;white-space:nowrap}
+.rot-view{position:absolute;left:0;right:0;top:-.2em;bottom:-.25em;overflow:hidden}
+.rot-word{position:absolute;left:0;top:.2em;white-space:nowrap;transform:translateY(110%);opacity:0;filter:blur(6px);
+  transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1)}
+.rot-word.in{transform:translateY(0);opacity:1;filter:blur(0)}
+.rot-word.out{transform:translateY(-110%);opacity:0;filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){.rot-word{transition:none;transform:none;opacity:1;filter:none}}
+```
+```js
+const old=cur; old.classList.remove('in'); old.classList.add('out');
+const nw=document.createElement('span'); nw.className='rot-word'; nw.textContent=next;
+view.appendChild(nw); void nw.offsetWidth; nw.classList.add('in'); cur=nw;
+setTimeout(()=>old.remove(),740);
+```
+
+### Source
+- `assets/css/style.css:546-555`
+- `assets/js/main.js:1140-1176`
+
+---
+
+## Skill: motion-skill-accordion
+
+Rows expand one at a time via `max-height` transition (no JS height measuring), and the `+` toggle rotates into an `×` with accent styling when open.
+
+### When to use
+- FAQ / skills / settings accordions.
+- "Only one open" disclosure groups.
+
+### Recipe
+- `.sk-body{max-height:0; overflow:hidden; transition:max-height .4s cubic-bezier(.22,1,.36,1)}`.
+- `.open .sk-body{max-height:<fixed ceiling>}` (e.g. `440px`; keep generous).
+- On click: remove `.open` from all rows, then add to the clicked one (unless it was already open → collapse). Update `aria-expanded`.
+- Toggle `+`: `.open .sk-toggle{transform:rotate(45deg); background:acc; color:#101010}`.
+- Reduced motion: `transition:none`.
+
+### Code
+```css
+.sk-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1)}
+.sk-row.open .sk-body{max-height:440px}
+.sk-toggle{transition:transform .3s,background-color .3s,border-color .3s,color .3s}
+.sk-row.open .sk-toggle{transform:rotate(45deg);
+  background:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:#101010}
+@media(prefers-reduced-motion:reduce){.sk-body{transition:none}}
+```
+```js
+rows.forEach(r=>{
+  const b=r.querySelector('.sk-head-btn'); if(!b)return;
+  b.addEventListener('click',()=>{
+    const was=r.classList.contains('open');
+    rows.forEach(o=>{ o.classList.remove('open');
+      o.querySelector('.sk-head-btn')?.setAttribute('aria-expanded','false'); });
+    if(!was){ r.classList.add('open'); b.setAttribute('aria-expanded','true'); }
+  });
+});
+```
+
+### Source
+- `assets/css/style.css:952-975`
+- `assets/js/main.js:228-240`
+
+---
+
+## Skill: motion-skill-card-open
+
+The preview card is portalled to `<body>` (so `overflow:hidden` ancestors can't clip it) and animates open (`skIn`) / closed (`skOut`) with scale + rotation, keeping `.closing` displayed ~230ms.
+
+### When to use
+- Hover preview card near a clipping accordion/list.
+- Any floating card that must animate in/out cleanly.
+
+### Recipe
+- Base: `position:fixed; display:none; opacity:0; scale:.92; rotate:-2deg; transform-origin:top left`.
+- `.open,.closing{display:block}`; `.open{animation:skIn .22s ... forwards}`; `.closing{animation:skOut .22s ... forwards}`.
+- `skIn`: `opacity 0→1`, `scale .92→1`, `rotate -2deg→0`.
+- `skOut`: `opacity 1→0`, `scale 1→.92`, `rotate 0→2deg`.
+- Close: remove `.open`, add `.closing`; remove `.closing` after ~230ms (cancel if reopened).
+- Move with `translate` (spring) — do not animate `translate` in these keyframes.
+- Reduced motion: toggle instantly.
+
+### Code
+```css
+.sk-card{position:fixed;z-index:99;display:none;opacity:0;scale:.92;rotate:-2deg;
+  transform-origin:top left;will-change:translate,scale,rotate,opacity}
+.sk-card.open,.sk-card.closing{display:block}
+.sk-card.open{animation:skIn .22s cubic-bezier(.22,1,.36,1) forwards}
+.sk-card.closing{animation:skOut .22s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes skIn{from{opacity:0;scale:.92;rotate:-2deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes skOut{from{opacity:1;scale:1;rotate:0deg}to{opacity:0;scale:.92;rotate:2deg}}
+```
+```js
+function openCard(){ if(closeT){clearTimeout(closeT);closeT=0}
+  card.classList.remove('closing'); card.classList.add('open'); }
+function closeCard(){ if(closeT){clearTimeout(closeT);closeT=0}
+  card.classList.remove('open'); card.classList.add('closing');
+  if(reduce){card.classList.remove('closing');return}
+  closeT=setTimeout(()=>{closeT=0;
+    if(!card.classList.contains('open'))card.classList.remove('closing')},230);
+}
+```
+
+### Source
+- `assets/css/style.css:997-1002`
+- `assets/js/main.js:316-331`
+
+---
+
+## Skill: motion-status-line-fade
+
+A status sentence (e.g. "It's late — probably asleep") changes by hour: fade the line out, swap the text at the midpoint, fade back in.
+
+### When to use
+- "Currently" lines keyed to time of day.
+- Any slow-changing text that shouldn't hard-cut.
+
+### Recipe
+- On change: set `transition:opacity .3s`, `opacity=0`; after 300ms set `textContent`, `opacity=1`.
+- Only run when the text actually differs.
+- Re-evaluate every 60s (and once on load).
+- Skip the fade (instant swap) if reduced motion.
+- Pick copy by `Math.floor(hour/6) % lines.length`.
+
+### Code
+```js
+const sl=document.getElementById('statusLine');
+const paintSL=()=>{
+  const h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23'}).format(new Date());
+  const t=L[Math.floor(h/6)%L.length];
+  if(sl.textContent===t)return;
+  if(reduced){ sl.textContent=t; return; }
+  sl.style.transition='opacity .3s'; sl.style.opacity=0;
+  setTimeout(()=>{ sl.textContent=t; sl.style.opacity=1; },300);
+};
+paintSL(); setInterval(paintSL,60000);
+```
+```html
+<p id="statusLine" data-lines='["Morning: coffee in hand.","Midday: deep in code.","Evening: still shipping.","Late: probably asleep."]'></p>
+```
+
+### Source
+- `assets/js/main.js:936-954`
+
+---
+
+## Skill: motion-status-ping
+
+A solid accent dot with a `::before` ring that scales to 2× and fades, repeating every second — the classic "live" pulse.
+
+### When to use
+- Availability/online badges.
+- Recording/live indicators.
+
+### Recipe
+- Core (`.dot`): solid accent, 8px, relative, `will-change:transform`.
+- Ring (`::before`): absolute inset 0, same accent, `opacity:.6`, `animation:ping 1s cubic-bezier(0,0,.2,1) infinite`.
+- `@keyframes ping{75%,100%{transform:scale(2);opacity:0}}`.
+- Disable the ring on low-end (`html[data-low-end] .dot::before{animation:none}`).
+- Reduced motion: `animation:none`.
+
+### Code
+```css
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--acc);
+  transition:background .3s ease;will-change:transform}
+.dot::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--acc);
+  opacity:.6;animation:ping 1s cubic-bezier(0,0,.2,1) infinite;pointer-events:none}
+@keyframes ping{75%,100%{transform:scale(2);opacity:0}}
+html[data-low-end="true"] .dot::before{animation:none}
+@media(prefers-reduced-motion:reduce){.dot::before{animation:none}}
+```
+
+### Source
+- `assets/css/style.css:489-492,1118`
+
+---
+
+## Skill: motion-tool-chip-in
+
+Each chip pops in with `opacity 0→1` and `scale .9→1`, staggered via `--i * .02s`, then participates in drag/hover.
+
+### When to use
+- "Toolkit" chip clouds, tag groups, filter pills.
+- Any group that should arrive with a cascade.
+
+### Recipe
+- `animation:toolIn .3s cubic-bezier(.22,1,.36,1) backwards`.
+- `animation-delay: calc(var(--i) * .02s)`.
+- Keyframe `from{opacity:0; scale:.9}` → `to{opacity:1; scale:1}`.
+- Combining with drag vars (`translate/scale/transform`): the animation only touches `scale`, so drag offsets still work.
+- Reduced motion: show instantly.
+
+### Code
+```css
+.tool{position:relative;display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+  background:#181818;padding:6px 12px;cursor:grab;
+  translate:var(--tx,0px) var(--ty,0px);scale:var(--scale,1);
+  animation:toolIn .3s cubic-bezier(.22,1,.36,1) backwards;
+  animation-delay:calc(var(--i,0)*.02s)}
+@keyframes toolIn{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){.tool{animation:none}}
+```
+```html
+<li class="tool" style="--i:0">Figma</li>
+<li class="tool" style="--i:1">React</li>
+<li class="tool" style="--i:2">PHP</li>
+```
+
+### Source
+- `assets/css/style.css:1027-1031`
+
+---
+
+## Skill: motion-typing-dots
+
+Three dots inside a chat bubble indicate the reply is loading, bouncing in sequence.
+
+### When to use
+- AI/chat "typing…" states.
+- Any async indicator in a bubble.
+
+### Recipe
+- Three `.typing-dot` spans in a flex row, `gap:4px`.
+- `animation:typingDot 1.2s ease-in-out infinite`; delays `0/.15/.3s`.
+- Keyframe: `0%,60%,100%{translateY(0); opacity:.45}`, `30%{translateY(-4px); opacity:1}`.
+- Swap the dots for the real message on arrival (fresh node → `motion-ai-message-in`).
+- Reduced motion: keep dots static (`animation:none`, opacity 1).
+
+### Code
+```css
+.ai-dots{display:inline-flex;align-items:center;gap:4px}
+.typing-dot{width:8px;height:8px;border-radius:50%;background:#a8a29e;
+  animation:typingDot 1.2s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:.15s}
+.typing-dot:nth-child(3){animation-delay:.3s}
+@keyframes typingDot{
+  0%,60%,100%{transform:translateY(0);opacity:.45}
+  30%{transform:translateY(-4px);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.typing-dot{animation:none;opacity:1}}
+```
+```js
+const DOTS='<span class="ai-dots">'+
+  '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>'+
+'</span>';
+```
+
+### Source
+- `assets/css/style.css:631-637`
+- `assets/js/main.js:1542-1550`
+
+---
+
+## Skill: motion-wordmark-tickle
+
+Each letter of a big wordmark reacts to pointerenter/pointerdown: it flicks up ~28%, rotates a random ±12°, and does a `scaleY` squash. Poking every letter triggers a confetti burst and a hidden achievement.
+
+### When to use
+- An easter-egg wordmark/logo.
+- Any playful per-letter interaction.
+
+### Recipe
+- Split the word into `<span>` letters.
+- On poke: track poked letters in a `Set`; add `.poked`.
+- Animate with WAAPI: build ~30 keyframes sampled from `y:[0,-28%,0]`, `rotate:[0,±12r,0]`, `scaleY:[1,1.08,.94,1]` using a `cubic-bezier(.22,1,.36,1)` sampler; `duration 600ms`, `easing:'linear'` (curve is baked in).
+- All poked → confetti (`count 140`) + `secret('wordmark')` once.
+- Reduced motion: skip the animation but still track pokes/unlock.
+
+### Code
+```js
+const EASE=bezier(.22,1,.36,1);                 // standard cubic-bezier solver
+const sample=(k,t)=>{const p=t*(k.length-1),i=Math.min(k.length-2,Math.floor(p));
+  return k[i]+(k[i+1]-k[i])*(p-i)};
+function poke(el){
+  poked.add(el.index); el.classList.add('poked');
+  if(!announced&&poked.size>=letters.length){ announced=true; confetti({count:140}); secret('wordmark'); }
+  if(reduced||!el.animate)return;
+  const tilt=(Math.random()-.5)*24, kf=[];
+  for(let i=0;i<=30;i++){
+    const t=EASE(i/30);
+    const y=sample([0,-28,0],t), r=sample([0,tilt,0],t), s=sample([1,1.08,.94,1],t);
+    kf.push({transform:'translate3d(0,'+y.toFixed(3)+'%,0) rotate('+r.toFixed(3)+'deg) scaleY('+s.toFixed(4)+')'});
+  }
+  el.animate(kf,{duration:600,easing:'linear'});
+}
+```
+
+### Source
+- `assets/js/main.js:1371-1476`
+
+### Validation gate
+
+Before reporting the task done, check each line against the actual work:
+
+- [ ] Canvas effects DPR-capped at 2, paused offscreen/tab-hidden; static or skipped under reduced motion
+- [ ] Transient DOM (confetti, floats, rings) self-cleans with timers + `animationend`
+- [ ] Interactions stay additive — mouse/keyboard paths never broken
+- [ ] Chasing/settling reuses the spring recipe in `motion-hover`
+- [ ] `z-index` layers are explicit (overlays, toasts, confetti, cursors)
+
+### Examples
+
+**Do:** a like toggle that re-triggers a `.5s` heart spring, switches to the filled accent state, and fires a canvas confetti burst from the button center — with the state change kept under reduced motion.
+
+**Do not:** spawning confetti `<span>` nodes with no removal timer, or a canvas effect that keeps its rAF loop running while its tab is hidden.
+
+### Sources
+
+- Distilled from the portfolio site's own code — `assets/js/main.js` and `assets/css/style.css` (plus `assets/js/hand-tracking.js` and `partials/footer.php` for the hand-tracking recipe). Every recipe cites its `file:line` source inline.
+- [MediaPipe Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker/index) — the hand-tracking library behind the `motion-hand-tracking` recipe (landmark detection, pinch click, hold-scroll).
+- The Web Animations API (WAAPI) and canvas 2D APIs — web platform APIs named in the recipes; no external docs cited.
+- Confetti palettes and timing values — general practice (derived from the portfolio's own accent color and durations).
+
+### Changelog
+
+- 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
+- 1.0.0 — 2026-12-13 — Initial version (grouped widget skills, 22 recipes).
+
 ## Skill: frontend-performance
 
 ### Purpose

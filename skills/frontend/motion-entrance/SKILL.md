@@ -1,12 +1,27 @@
 ---
 name: motion-entrance
 description: Use when elements need to enter: modals, lightboxes, command palettes, toasts, page fade-in, hero line reveals, photo-card entrance, spinning badges, SVG draw-on, hover hints, or ambient background orbs.
-version: 1.0.0
+version: 1.0.1
 ---
 
 ## Skill: motion-entrance
 
 One-shot entrances and small overlays, grouped. Most are CSS keyframes with a `.open`/`.closing` class pattern.
+
+### Purpose
+
+One-shot entrance motion for elements that arrive: modals, lightboxes, palettes, toasts, hero lines, and photo cards.
+It prevents entrances that flash in unstyled, fight a resting transform, or trap the user behind an overlay with no exit path.
+
+### When to use
+
+| Trigger | Example |
+| --- | --- |
+| An element must appear: modal, lightbox, palette, toast | "Open the certificate modal with a rise + backdrop fade" |
+| A page or hero needs a first-paint entrance | "Stagger the hero lines in on load" |
+| A transient message must arrive and leave | "Slide the copied toast up, then hide it" |
+
+Do NOT use when: the motion is driven by the pointer — `motion-hover` owns that; the motion is driven by scrolling — `motion-scroll` owns that; the job is the animation principles themselves (easing, stagger, performance) — `motion-design` owns those.
 
 ## References
 
@@ -487,3 +502,30 @@ Large, heavily-blurred radial-gradient circles float slowly behind content, givi
 
 ### Source
 - `assets/css/style.css` (hero/background `orb` rules, ~`320-340`)
+
+### Validation gate
+
+Before reporting the task done, check each line against the actual work:
+
+- [ ] Keyframes define `from` only; the element's natural state is the end state
+- [ ] Exits use `.closing` and play before `display:none` (timer or `animationend`)
+- [ ] The entrance transform does not fight a resting transform (wrapper used where needed)
+- [ ] Overlays sit above content (`z-index`) and lock body scroll while open
+- [ ] A `prefers-reduced-motion` branch shows/hides instantly
+
+### Examples
+
+**Do:** a modal that rises with `certIn .3s cubic-bezier(.22,1,.36,1)` from `opacity:0; translateY(12px) scale(.985)`, backdrop fading in, body scroll locked, instant show under reduced motion.
+
+**Do not:** an entrance keyframe that defines both `from` and `to` with a hardcoded end state that overwrites the element's resting tilt — or an overlay with no `.closing` path that vanishes mid-animation.
+
+### Sources
+
+- Distilled from the portfolio site's own code — `assets/css/style.css` and `assets/js/main.js` (plus `assets/js/case-study.js` for the lightbox handlers). Every recipe cites its `file:line` source inline.
+- CSS View Transitions API (web platform) — the `motion-case-page-in` recipe's cross-document crossfade; named in the recipe, no external docs cited.
+- Easing and `from`-only keyframe conventions — general practice (the overshoot curve `cubic-bezier(.3,1.4,.5,1)` and the `.open`/`.closing` class pattern are the file's own conventions).
+
+### Changelog
+
+- 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
+- 1.0.0 — 2026-12-13 — Initial version (grouped entrance skills, 13 recipes).

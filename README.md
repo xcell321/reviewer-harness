@@ -253,14 +253,14 @@ npx reviewer-harness skills add no-hallucination
 A skill is a playbook: a short, checkable set of rules for one job (safe editing, API security, UI taste, debugging, and so on), distilled from real, reputable sources — not generic advice. Every rule cites its source.
 
 ```bash
-reviewer skills list            # see all 38 bundled skills, grouped by category (+ which are enabled)
+reviewer skills list            # see all 42 bundled skills, grouped by category (+ which are enabled)
 reviewer skills add <name>      # install into the project and enable it in the config
 reviewer skills remove <name>   # disable it in the config and remove it
 ```
 
-The skills are organized into **8 categories** — in the harness and, mirrored, in your project's `skills/` folder: `workflow` (6), `frontend` (9), `quality` (5), `backend` (2), `security` (2), `ai-engineering` (2), `architecture` (2), `database` (8). Every skill lives in its own folder as `skills/<category>/<name>/SKILL.md`, the layout used by iging/sauron.
+The skills are organized into **8 categories** — in the harness and, mirrored, in your project's `skills/` folder: `workflow` (7), `frontend` (13), `quality` (6), `backend` (2), `security` (2), `ai-engineering` (2), `architecture` (2), `database` (8). Every skill lives in its own folder as `skills/<category>/<name>/SKILL.md`, the layout used by iging/sauron.
 
-All 38 bundled skills:
+All 42 bundled skills:
 
 | Skill | What it does |
 |---|---|
@@ -274,6 +274,10 @@ All 38 bundled skills:
 | `ux-edge-states` | 10 UX states beyond the happy path — empty, loading, error, offline, success. |
 | `owasp-top10` | OWASP Top 10 web security risks — the industry standard check before shipping. |
 | `motion-design` | Animation principles from GSAP (GreenSock) — easing, sequencing, stagger, performance. |
+| `motion-entrance` | One-shot entrances and small overlays — modals, toasts, page fade-in, hero line reveals, photo-card entrances (13 recipes). |
+| `motion-hover` | Pointer and hover motion — spring physics, 3D card tilt, cursor spotlight, drag-with-spring, hover micro-interactions (7 recipes). |
+| `motion-scroll` | Scroll-driven motion — Lenis smooth scroll, reveals, hero parallax, scrollytelling, marquees, floating nav pill (10 recipes). |
+| `motion-widgets` | Interactive widget motion — AI chat, confetti, copy-icon swap, like counts, reactions, rotating headlines (22 recipes). |
 | `frontend-performance` | Frontend performance rules from the Front-End Checklist — animations, resource hints, budgets, lazy loading. |
 | `flutter-principles` | Flutter apps with widget composition, Riverpod or Bloc state, and platform channel discipline (cloned from iging/sauron). |
 | `nextjs-principles` | Next.js App Router and React 19 architecture — Server Components by default, explicit caching, Server Actions security, Turbopack optimization (cloned from iging/sauron). |
@@ -451,7 +455,7 @@ Requires Node.js 18+ (no dependencies). Run these inside your project — every 
 
 | Command | What it does |
 |---|---|
-| `reviewer skills list` | List all 38 bundled skills, grouped by category (+ which are enabled) |
+| `reviewer skills list` | List all 42 bundled skills, grouped by category (+ which are enabled) |
 | `reviewer skills add <name>` | Install a skill into the project and enable it in the config |
 | `reviewer skills remove <name>` | Disable a skill and remove it |
 | `reviewer agents list` | List the bundled sub-agents |

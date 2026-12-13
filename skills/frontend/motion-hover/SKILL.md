@@ -1,12 +1,27 @@
 ---
 name: motion-hover
 description: Use when building pointer/hover motion: spring physics, 3D card tilt, cursor spotlight, floating hover-preview cards, drag-with-spring chips and notes, or a consistent set of CSS hover micro-interactions.
-version: 1.0.0
+version: 1.0.1
 ---
 
 ## Skill: motion-hover
 
 Pointer- and hover-driven motion, grouped. Start with the spring reference if you need smooth chasing or settling; the others build on it.
+
+### Purpose
+
+Pointer- and hover-driven motion: spring chasing, 3D tilt, cursor spotlights, pointer-following preview cards, and drag-with-spring interactions.
+It prevents hover motion that lags the pointer, animates layout properties, or keeps running after the pointer leaves.
+
+### When to use
+
+| Trigger | Example |
+| --- | --- |
+| An element must chase the pointer or settle after release | "Tilt the photo card toward the cursor with a spring" |
+| A card needs a cursor-following glow or preview | "Spotlight follows the mouse across feature cards" |
+| Chips or notes must be draggable and settle | "Drag toolkit chips freely, spring back on release" |
+
+Do NOT use when: the motion is a one-shot entrance — `motion-entrance` owns that; the motion is scroll-driven — `motion-scroll` owns that; the job is a ready-made animated component — `vengeance-ui` owns those.
 
 ## References
 
@@ -376,3 +391,30 @@ Small, fast, compositor-friendly hovers done in pure CSS `transition` + `:hover`
 
 ### Source
 - `assets/css/style.css:36-143,200-208,306-315,378-389,712-715,728-738`
+
+### Validation gate
+
+Before reporting the task done, check each line against the actual work:
+
+- [ ] Expensive hover effects gated to `@media(hover:hover) and (pointer:fine)`
+- [ ] Pointer position written to CSS vars or `translate`, never `top`/`left`
+- [ ] The rAF loop is cancelled/owned: stops on settle and on `pointerleave`
+- [ ] `prefers-reduced-motion` respected (no tilt/drag animation, state changes kept)
+- [ ] Spring tuning comes from the one tuning table in the spring recipe
+
+### Examples
+
+**Do:** a photo card tilting ±7° on a spring (`k=150, c=18, m=1`) with a radial glow lerping toward the cursor, rAF stopped on settle, no tilt under reduced motion.
+
+**Do not:** writing the pointer position into `top`/`left` every frame, or leaving a rAF loop running after `pointerleave`.
+
+### Sources
+
+- Distilled from the portfolio site's own code — `assets/js/main.js` and `assets/css/style.css`. Every recipe cites its `file:line` source inline.
+- The spring integrator (`assets/js/main.js:1-32`) is the file's own implementation; semi-implicit Euler integration is general practice (a standard numerical method, not a cited source).
+- Hover micro-interaction timings (150–300ms, ease-out) — general practice.
+
+### Changelog
+
+- 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
+- 1.0.0 — 2026-12-13 — Initial version (grouped hover skills, 7 recipes).
