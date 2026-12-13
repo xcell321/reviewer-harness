@@ -1,12 +1,27 @@
 ---
 name: motion-widgets
 description: Use when building interactive widget motion: AI chat FAB/messages/typing dots, confetti (canvas and DOM), copy-icon swap, CTA arrow nudge, webcam hand-tracking cursor, hero dot grid, like count/heart, emoji reactions, rotating headline word, skill accordion and hover card, status ping/line, tool chips, and ticklish wordmark.
-version: 1.0.0
+version: 1.0.1
 ---
 
 ## Skill: motion-widgets
 
 Widget and feedback motion, grouped. These are the playful, app-like effects.
+
+### Purpose
+
+Interactive widget and feedback motion: chat FABs, confetti, copy confirmations, hand tracking, dot grids, like/reaction feedback, rotating words, accordions, and status indicators.
+It prevents feedback that leaves transient DOM behind, breaks mouse/keyboard paths, or keeps canvas effects running offscreen.
+
+### When to use
+
+| Trigger | Example |
+| --- | --- |
+| A widget needs playful app-like motion | "Confetti burst when a like milestone is hit" |
+| Chat or feedback needs arrival/typing states | "Messages fade in, three dots bounce while waiting" |
+| A status or count must update in place | "Roll the like count old-out/new-in" |
+
+Do NOT use when: the motion is a one-shot page entrance — `motion-entrance` owns that; the motion follows the pointer — `motion-hover` owns that; the job is the animation principles themselves (easing, stagger, performance) — `motion-design` owns those.
 
 ## References
 
@@ -960,3 +975,31 @@ function poke(el){
 
 ### Source
 - `assets/js/main.js:1371-1476`
+
+### Validation gate
+
+Before reporting the task done, check each line against the actual work:
+
+- [ ] Canvas effects DPR-capped at 2, paused offscreen/tab-hidden; static or skipped under reduced motion
+- [ ] Transient DOM (confetti, floats, rings) self-cleans with timers + `animationend`
+- [ ] Interactions stay additive — mouse/keyboard paths never broken
+- [ ] Chasing/settling reuses the spring recipe in `motion-hover`
+- [ ] `z-index` layers are explicit (overlays, toasts, confetti, cursors)
+
+### Examples
+
+**Do:** a like toggle that re-triggers a `.5s` heart spring, switches to the filled accent state, and fires a canvas confetti burst from the button center — with the state change kept under reduced motion.
+
+**Do not:** spawning confetti `<span>` nodes with no removal timer, or a canvas effect that keeps its rAF loop running while its tab is hidden.
+
+### Sources
+
+- Distilled from the portfolio site's own code — `assets/js/main.js` and `assets/css/style.css` (plus `assets/js/hand-tracking.js` and `partials/footer.php` for the hand-tracking recipe). Every recipe cites its `file:line` source inline.
+- [MediaPipe Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker/index) — the hand-tracking library behind the `motion-hand-tracking` recipe (landmark detection, pinch click, hold-scroll).
+- The Web Animations API (WAAPI) and canvas 2D APIs — web platform APIs named in the recipes; no external docs cited.
+- Confetti palettes and timing values — general practice (derived from the portfolio's own accent color and durations).
+
+### Changelog
+
+- 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
+- 1.0.0 — 2026-12-13 — Initial version (grouped widget skills, 22 recipes).

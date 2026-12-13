@@ -1,12 +1,27 @@
 ---
 name: motion-scroll
 description: Use when building scroll-driven motion: Lenis smooth scroll, IntersectionObserver reveals, hero parallax, sticky scrollytelling, timeline progress rails and year swaps, marquees, screenshot auto-pan, or a floating nav with an active-link pill.
-version: 1.0.0
+version: 1.0.1
 ---
 
 ## Skill: motion-scroll
 
 Scroll and navigation motion, grouped. Each recipe is a self-contained reference with code and `file:line` sources. Open the reference that matches the effect you need.
+
+### Purpose
+
+Scroll-driven motion: smooth scrolling, reveals, parallax, scrollytelling, progress rails, marquees, and scroll-aware navigation.
+It prevents scroll handlers that jank, layout-thrashing scroll animations, and motion with no reduced-motion path.
+
+### When to use
+
+| Trigger | Example |
+| --- | --- |
+| The page needs inertial smooth scrolling | "Wire Lenis with a .7s ease-out cubic and a rAF loop" |
+| Content must reveal or parallax as it scrolls | "Fade sections up with IntersectionObserver" |
+| A section must pin while its steps advance | "Sticky work preview that swaps shots on scroll" |
+
+Do NOT use when: the motion is a one-shot entrance — `motion-entrance` owns that; the motion follows the pointer — `motion-hover` owns that; the job is the animation principles themselves (easing, stagger, performance) — `motion-design` owns those.
 
 ## References
 
@@ -531,3 +546,31 @@ Object.keys(byId).forEach(id=>{const el=document.getElementById(id); if(el)io.ob
 ### Source
 - `assets/css/style.css:23-43`
 - `assets/js/main.js:110-124,170-223`
+
+### Validation gate
+
+Before reporting the task done, check each line against the actual work:
+
+- [ ] Only `transform`/`opacity` are animated — no layout properties
+- [ ] Scroll handlers throttled with rAF and `passive:true`
+- [ ] A `prefers-reduced-motion` path exists (instant state, no loop)
+- [ ] Spring tuning comes from the spring recipe in `motion-hover` (one source of truth)
+- [ ] Lenis is skipped on touch pointers, low-end devices, and reduced motion
+
+### Examples
+
+**Do:** a `.rv` element fading up with `opacity .7s` + `transform .7s cubic-bezier(.22,1,.36,1)`, fired once by IntersectionObserver, instantly visible under reduced motion.
+
+**Do not:** animating `top` in a scroll handler without rAF throttling, or enabling Lenis on a touch pointer with no reduced-motion escape.
+
+### Sources
+
+- Distilled from the portfolio site's own code — `assets/js/main.js` and `assets/css/style.css`. Every recipe cites its `file:line` source inline.
+- [Lenis](https://github.com/darkroomengineering/lenis) — the smooth-scroll library behind the `motion-lenis-smooth-scroll` recipe (settings, rAF loop, and `scrollTo` usage follow the library's API).
+- IntersectionObserver and the Web Animations API (WAAPI) — web platform APIs named in the recipes; no external docs cited.
+- The GSAP ScrollTrigger comparison in the parallax recipe is an analogy only, not a source.
+
+### Changelog
+
+- 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
+- 1.0.0 — 2026-12-13 — Initial version (grouped scroll skills, 10 recipes).
