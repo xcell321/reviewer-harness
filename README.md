@@ -16,7 +16,7 @@ One sync to bind them all,
 and in your codebase, protect them.
 ```
 
-![version](https://img.shields.io/badge/version-1.23.0-blue)
+![version](https://img.shields.io/badge/version-1.24.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellowgreen)
 ![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -143,7 +143,7 @@ reviewer status
 Expected output (version number varies):
 
 ```
-Harness : reviewer-harness v1.23.0
+Harness : reviewer-harness v1.24.0
 Target  : /path/to/your/project
 Runtimes:
   - opencode → .opencode/instructions.md
@@ -535,6 +535,7 @@ Check that you edited the config in the same folder you are syncing (`--target` 
 17. ✅ v1.21.0 — client-trust edition: api-security grows from 14 to 17 rules (skill v1.1.0) with a "Never trust the client" section — public env-prefix secrets (`VITE_` / `NEXT_PUBLIC_`), mass assignment + server-side checkout pricing, and Row Level Security as the authorization layer — every rule source-cited (OWASP API3:2023/API8:2023, Vite, Supabase and PostgreSQL docs) and effect-tested baseline-vs-new against a seeded vulnerable sample
 18. ✅ v1.22.0 — short-command edition: the CLI answers to `reviewer` (a second bin name; `reviewer-harness` keeps working), and the long subcommands gain short forms — `check` for `validate`, `cmd` for `commands`, `ls` for `list`, `rm` for `remove` — so `reviewer memory init` replaces `reviewer-harness memory init`
 19. ✅ v1.23.0 — second-brain edition: the memory grows Graphify/ICM wings — frontmatter + EXTRACTED tags + REPORT.md audit (Phase 1), agent-proposed INFERRED edges with confidence, communities and surprising connections via the new `memory-inferred-edges` skill (Phase 2), a `reviewer context "<question>"` retrieval command that walks the graph within a token budget so the AI reads ~5 notes instead of the whole memory (Phase 3), ICM-lite stage folders (00-inbox → 01-active → 02-decisions → 03-archive) with CONTEXT.md contracts (Phase 4), and a read-only Obsidian bridge via config `vaultPath` (Phase 5). Plus the new `refactor` skill (36 bundled skills): a Fowler-grounded, approval-gated reorganization pass whose report is a folder tree + moves table
+20. ✅ v1.24.0 — code-first edition: the new `bug-hunt` skill (43 bundled skills) hunts bugs with 4 category Hunters in parallel, merge/dedupe, an adversarial Skeptic, and a final Referee (adapted from danpeg/bug-hunt, MIT; effect-tested on a real project: 108 raw findings → 77 confirmed bugs); every skill's output is trimmed to Edsiel's rule — work maximized, text minimized, silent execution, code shown only when something was actually fixed or added, and from the moment work starts the output is code, not talk (coding skills must output code; findings/artifact skills output the findings/artifact); branding names reviewer-harness as Edsiel's own harness with upstream kept as reference
 
 ## Contributing & Security
 
