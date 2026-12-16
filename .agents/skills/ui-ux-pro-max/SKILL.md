@@ -92,12 +92,13 @@ Pre-delivery checklist: process (relevant searches only; re-read quick-reference
 - Picture-first: show a mockup before asking approval on visual changes.
 - Triage principle: "ayaw ayoha ang dili guba" — present what's real, what's polish, what's not worth fixing; let him pick (he rejected a full 15-fix plan and trusted the 3-fix subset).
 - First full DevPilotAI audit scored 8.4/10 (history, not a source rule).
+- Output discipline: work silently, no step-by-step narration. The chat report is direct to the point — counts per category plus CRITICAL/HIGH failures named by guideline ID; the full failed-guideline list goes in a report file, shown in chat only on request. Show code only when something was actually fixed or added.
 
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
 
-- [ ] Categories were audited in priority order 1→10, and every failed guideline is named by its ID
+- [ ] Categories were audited in priority order 1→10; every failed guideline is recorded by its ID (full list in the report file/on request, CRITICAL/HIGH named in chat); execution silent except blockers and the final summary
 - [ ] For new pages/projects, the design system was generated (Step 2) before building
 - [ ] The stack was detected from project files, never assumed
 - [ ] Before delivering app UI, the pro-rules Pre-Delivery Checklist was run
@@ -105,7 +106,7 @@ Before reporting the task done, check each line against the actual work:
 
 ### Examples
 
-**Do:** audit category 1 (Accessibility) first and name each finding by its guideline ID — a 3.2:1 text pair fails color-contrast.
+**Do:** audit category 1 (Accessibility) first; name CRITICAL/HIGH findings by guideline ID in chat — a 3.2:1 text pair fails color-contrast — and record the full failed list in the report file.
 
 **Do not:** start with charts and data (category 10) while contrast and touch targets (categories 1–2) still fail.
 
@@ -120,6 +121,7 @@ Distilled from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlev
 
 ### Changelog
 
+- 1.1.0 — 2026-12-16 — Output trim only: chat report is counts per category + CRITICAL/HIGH failures by ID (full failed list in the report file), and execution is silent. The 222 guidelines and audit order are unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
 Apply this playbook to the following: $ARGUMENTS

@@ -1,7 +1,7 @@
 ---
 name: writing-plans
 description: Turn an approved spec or design doc into an implementation plan for an engineer who hasn't seen the codebase — bite-sized TDD tasks, each ending in a testable deliverable and a commit.
-version: 1.0.0
+version: 1.1.0
 ---
 
 ## Skill: writing-plans
@@ -12,7 +12,7 @@ Turn an approved spec or design doc into an implementation plan an engineer who 
 
 ### When to use
 
-When to use: when you have a spec or requirements (usually an approved design doc from brainstorming) for a multi-step task, before touching code. Announce at the start: "I'm using the writing-plans skill to create the implementation plan."
+When to use: when you have a spec or requirements (usually an approved design doc from brainstorming) for a multi-step task, before touching code. Do not announce the skill or narrate progress: work silently, and speak only at the execution handoff (rules 17–18), when a blocker or error needs attention, and in the final direct-to-the-point summary. Show code only when something was actually fixed or added; full detail only on explicit request.
 
 | Trigger | Example |
 | --- | --- |
@@ -135,6 +135,7 @@ Before reporting the task done, check each line against the actual work:
 - [ ] Every task ends with an independently testable deliverable and a commit (rules 5–6)
 - [ ] The self-review ran: spec coverage, step scan, type consistency, Review Focus, proportion — gaps fixed inline (rule 16)
 - [ ] The plan was linked for Edsiel to read and an execution method offered, with a recommendation, before implementation (rules 17–18)
+- [ ] Execution stayed silent (no announcement or progress narration); code shown only for actual fixes/additions, full detail on request
 
 ### Examples
 
@@ -148,4 +149,5 @@ Before reporting the task done, check each line against the actual work:
 
 ### Changelog
 
+- 1.1.0 — 2026-12-16 — Output trim only: the "Announce at the start" line is deleted; execution is silent until the handoff. Plan format and anti-transcript rules unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

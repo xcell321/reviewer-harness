@@ -36,7 +36,7 @@ Do NOT use when: the work is backend API design (out of scope for this skill, pe
 | --- | ---------------- | ---------------------------------------------------------------------------------------------- |
 | 1   | Task             | Produce Flutter features with composed widgets, bounded state, and tested platform bridges.     |
 | 2   | Target Tool      | Any agent runtime: Claude Code, Cursor, Copilot, Windsurf, Kiro, Cline, raw API.                |
-| 3   | Output Format    | Feature plan with widget tree, state map, and channel contracts.                               |
+| 3   | Output Format    | Feature plan: 3-bullet summary (widgets, state, channels); widget tree only for new screens or on request. |
 | 4   | Constraints      | Const widgets where static. State scoped per feature. Zero em dashes. Channels typed.          |
 | 5   | Input            | Screen specs, shared state list, native capability needs, API contracts.                        |
 | 6   | Context          | Prevents rebuild storms and untyped channel calls in cross-platform apps.                       |
@@ -61,7 +61,7 @@ Do NOT use when: the work is backend API design (out of scope for this skill, pe
 - **Action:** Break screens into small const widgets with keys only where identity matters. Choose Riverpod for new apps with Notifier and AsyncNotifier patterns.
 - **Input:** Screen specs.
 - **Stop Condition:** Halt and ask when a mega-widget carries unrelated duties.
-- **Validation:** Tree reviewed with const notes per widget.
+- **Validation:** Widget composition reviewed for const-correctness; tree shown only for new screens or on request.
 
 ### Step 2: Bound State per Feature
 
@@ -89,14 +89,16 @@ Do NOT use when: the work is backend API design (out of scope for this skill, pe
 ```markdown
 # Flutter Plan
 
-- **Widgets:** [Tree with const notes]
+- **Widgets:** [Summary line; tree with const notes only for new screens or on request]
 - **State:** [Scoped map with rebuild notes]
 - **Channels:** [Typed contracts with fallbacks]
 ```
 
+Output discipline: work silently, no step-by-step narration. The plan is the 3-bullet summary above; show code only when something was actually fixed or added; full detail (widget tree, state map, channel contracts) only for new screens or on explicit request.
+
 ## 5. Validation Gate
 
-- [ ] Widgets small with const notes.
+- [ ] Widgets small and const-correct; tree shown only for new screens or on request; execution silent except blockers and the final summary.
 - [ ] State scoped per feature.
 - [ ] Channels typed with error mapping.
 - [ ] Zero em dashes in deliverable.
@@ -141,13 +143,13 @@ Upstream sauron matrix, kept as written in the source; it describes the sauron r
 ## 10. Examples
 
 **Input:** "Build an offline-first inventory screen in Flutter."
-**Output:** Plan with const widget tree, scoped stock state, and typed sync channel with fallback.
+**Output:** 3-bullet plan summary: widgets (tree only if new screen or asked), scoped stock state, typed sync channel with fallback.
 
 ## Validation gate
 
 Before reporting the task done, check each line against the actual work:
 
-- [ ] Widgets small with const notes.
+- [ ] Widgets small and const-correct; tree shown only for new screens or on request; execution silent except blockers and the final summary.
 - [ ] State scoped per feature.
 - [ ] Channels typed with error mapping.
 - [ ] Zero em dashes in deliverable.
@@ -155,7 +157,7 @@ Before reporting the task done, check each line against the actual work:
 
 ## Examples
 
-**Do:** "Build an offline-first inventory screen in Flutter." - produce a plan with const widget tree, scoped stock state, and typed sync channel with fallback (the skill's own Section 10 example, kept verbatim in Rules).
+**Do:** "Build an offline-first inventory screen in Flutter." - produce a 3-bullet plan summary (widgets, scoped stock state, typed sync channel with fallback), widget tree only for a new screen or on request (the skill's own Section 10 example, kept in step with Rules).
 
 **Do not:** build screens without state scoping, or publish store releases unprompted (the under- and over-execution thresholds in Section 6 of Rules).
 
@@ -166,6 +168,7 @@ Before reporting the task done, check each line against the actual work:
 
 ## Changelog
 
+- 1.1.0 - 2026-12-16 - Output trim only (localization, same class as 1.0.1/1.0.2): the plan is a 3-bullet summary (widgets, state, channels) and the widget tree is shown only for new screens or on request; execution is silent and code is shown only when something was actually fixed or added; full detail on explicit request. No widget, state, or channel rule was weakened. Reason: repeated execution text and verbose reports cost too many tokens. Version note: the reviewer-harness version of this skill is the frontmatter version (1.1.0); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
 - 1.0.2 - 2026-11-24 - Localized the Section 2 trigger matrix: the "Publish to both app stores now" row now reads "Not covered; no bundled skill." instead of naming a release flow as the owner, a flow that is not bundled in reviewer-harness and contradicted the When to use note localized in 1.0.1 (app store publishing is out of scope and no bundled skill covers it). Also updated the Sources pointer above to cite this entry alongside 1.0.1. No other body content changed. Version note: the reviewer-harness version of this skill is the frontmatter version (1.0.2); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
 - 1.0.1 - 2026-11-24 - Truthfulness pass on the sauron clone. Localized Section 0: the normative base now states that the sauron-internal references it cites (`core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and the `skills/_template/skill-name/SKILL.md` role source) are not bundled in reviewer-harness, and that Sections 1-10 of this skill are the operative rules here. Aligned the frontmatter antiPatternsPrevented list with the IDs the body actually invokes (AP-1, AP-18, AP-26, AP-28, AP-45): removed AP-6, which the body never invokes, and added AP-45 from the Section 7 table. Annotated Section 9 as the upstream sauron portability matrix and named reviewer-harness's 8 bundled runtimes as the actual portability surface. Reworded the When to use note so app store publishing is plainly out of scope with no bundled skill covering it, instead of naming a release flow that is not bundled. Replaced the em dashes in the house sections with hyphens. Version note: the reviewer-harness version of this skill is the frontmatter version (1.0.1); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
 - 1.0.0 - 2026-11-23 - Template retrofit; rules unchanged.

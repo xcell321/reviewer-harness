@@ -6,7 +6,7 @@ description: 'After each task, explain the changes in simple Bisaya (Cebuano).'
 
 ### Purpose
 
-Explain, after every task and before declaring it done, what changed, in which files, and why — in simple Bisaya (Cebuano) the user can follow at a glance. It prevents finished work from being a black box: jargon is defined, changed files are listed, and anything unfinished or uncertain is said plainly.
+Explain, after every task and before declaring it done, what changed, in which files, and why — in simple Bisaya (Cebuano) the user can follow at a glance. It prevents finished work from being a black box: jargon is defined, changed files are summarized, and anything unfinished or uncertain is said plainly.
 
 ### When to use
 
@@ -24,7 +24,8 @@ Do NOT use when: no task has been done yet, so there is nothing to explain — o
 
 - Explain in **simple Bisaya (Cebuano)** what changed, in which files, and why.
 - Avoid heavy jargon; if you use an English technical term, define it in one sentence.
-- List the files that changed and, if any, what the user should check themselves.
+- Name the changed files only when there are five or fewer, or when he asks; otherwise give the file count and the areas touched. Always say what the user should check themselves, if anything.
+- Direct to the point: summary lines only, no per-file/per-function listing; show code only when something was actually fixed or added; full detail only on explicit request.
 - If something is unfinished or uncertain, say so plainly — never cover it up.
 
 ### Say it like this (examples)
@@ -50,7 +51,7 @@ Before reporting the task done, check each line against the actual work:
 - [ ] The explanation is in simple Bisaya (Cebuano), not English
 - [ ] What changed, in which files, and why are all stated
 - [ ] Every English technical term used is defined in one sentence
-- [ ] The files that changed are listed, plus anything the user should check themselves
+- [ ] Changed files are named (five or fewer, or on request) or summarized as count + areas, plus anything the user should check themselves; summary lines only, code only for actual fixes/additions
 - [ ] Anything unfinished or uncertain is said plainly, never covered up
 
 ### Examples
@@ -65,6 +66,7 @@ No external source is cited in this skill; the rules stand as written (general p
 
 ### Changelog
 
+- 1.1.0 — 2026-12-16 — Output trim only: changed files are named only when five or fewer or on request (otherwise count + areas), summary lines only. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
 Apply this playbook to the following: $ARGUMENTS

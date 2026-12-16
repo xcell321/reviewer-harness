@@ -41,7 +41,7 @@ Parse the invocation arguments as follows:
 
 #### Execution
 
-Follow these steps in exact order. Every Hunter, Skeptic, and Referee runs as a separate isolated subagent. No agent edits, fixes, commits, or pushes anything.
+Follow these steps in exact order. Every Hunter, Skeptic, and Referee runs as a separate isolated subagent. No agent edits, fixes, commits, or pushes anything. Work silently: no step-by-step narration while the Hunters, Skeptics, and Referee run; speak only on a blocker/error and in the final summary.
 
 1. **Resolve the target** using the usage rules above.
 2. **Launch four Hunters in parallel.** Give each Hunter the embedded Hunter prompt, the same scan target, and exactly one scope:
@@ -54,7 +54,7 @@ Follow these steps in exact order. Every Hunter, Skeptic, and Referee runs as a 
 3. **Merge and dedupe.** Combine the four structured lists. The same file, line, and claim reported by two or more Hunters becomes one entry tagged `Found by: H<n>, H<m>`; independent agreement is a confidence signal. Renumber BUG IDs sequentially. Preserve severity, points, category, claim, and evidence. Promote an "Also noticed" item only when it is a concrete, evidenced bug claim; otherwise drop it. If the merged list is empty, skip verification and present a clean report.
 4. **Run the Skeptic.** Give the Skeptic the embedded Skeptic prompt and only the merged structured findings — no Hunter narrative or methodology. The Skeptic independently reads the cited code and applies the scoring and expected-value rules in its prompt. If the merged list contains more than 30 findings, shard it across two or more Skeptics by category or contiguous ID ranges; each shard receives only its structured findings, and the coordinator recombines the decisions without changing them.
 5. **Run one Referee.** Give the Referee the embedded Referee prompt, the merged bug report, and the complete Skeptic challenge report. The Referee independently reads the code, decides REAL BUG or NOT A BUG for every finding, re-grades severity where needed, and suggests a fix direction for confirmed bugs.
-6. **Present the verified report.** Include per-Hunter raw counts, the merged count, confirmed and dismissed counts, confirmed bugs sorted by severity, low-confidence items flagged for manual review, and dismissed bugs with the reason they were rejected. If zero bugs are confirmed, say so clearly. Stop after the report; the user picks what to fix.
+6. **Present the verified report.** The chat report is direct to the point: per-Hunter raw counts, the merged count, confirmed and dismissed counts, and a Critical/Medium summary, one line each. Low-severity bugs, low-confidence items, and dismissed bugs with their rejection reasons go in the report file, shown in chat only on request. If zero bugs are confirmed, say so clearly. Stop after the report; the user picks what to fix.
 
 #### Embedded Hunter prompt
 
@@ -253,7 +253,7 @@ Before reporting the bug hunt done, check each line against the actual run:
 - [ ] Each Skeptic received structured findings only, independently read the cited code, and showed its risk calculation
 - [ ] Skeptic sharding was used when the merged list exceeded 30 findings
 - [ ] One Referee independently read the code and verdicted every merged finding
-- [ ] The final report separates confirmed, low-confidence, and dismissed findings with counts
+- [ ] The report file separates confirmed, low-confidence, and dismissed findings with counts; chat shows counts + Critical/Medium summary only; execution silent except blockers and the final summary
 - [ ] No code was edited, fixed, committed, or pushed during the hunt
 
 ### Examples
@@ -270,6 +270,7 @@ Before reporting the bug hunt done, check each line against the actual run:
 
 ### Changelog
 
+- 1.1.0 — 2026-12-16 — Output trim only: chat report is counts + Critical/Medium summary (Low, low-confidence, and dismissed findings in the report file), and execution is silent while agents run. Embedded Hunter/Skeptic/Referee prompts and their internal formats are unchanged — they are the verification mechanism. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-12-16 — Initial reviewer-harness version. Adapted danpeg/bug-hunt (MIT) from one Hunter to four category-scoped Hunters in parallel; added merge/dedupe, Skeptic sharding above 30 findings, house-template sections, and embedded Hunter/Skeptic/Referee prompts so every synced runtime receives the complete workflow.
 
 Apply this playbook to the following: $ARGUMENTS
