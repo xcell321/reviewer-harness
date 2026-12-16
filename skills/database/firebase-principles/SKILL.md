@@ -1,7 +1,7 @@
 ---
 name: firebase-principles
 description: Firebase production rules covering Firestore modeling, cheap security rules, triple-layer security, cost-aware reads, and Cloud Function boundaries. Excludes native mobile builds.
-version: 1.0.0
+version: 1.1.0
 department: database
 ownerAgent: gimli
 triggerCommand: /firebase-principles
@@ -97,6 +97,8 @@ Do NOT use when: the work is building native mobile screens or running custom au
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Firebase Blueprint
 
@@ -105,6 +107,10 @@ Do NOT use when: the work is building native mobile screens or running custom au
 - **Security:** [App Check plus service accounts]
 - **Cost:** [Read and write model per screen]
 ```
+
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -173,5 +179,7 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its own normative-base references.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

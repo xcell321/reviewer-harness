@@ -1,7 +1,7 @@
 ---
 name: flutter-principles
 description: Builds Flutter apps with widget composition, Riverpod or Bloc state, and platform channel discipline. Excludes backend API design.
-version: 1.1.0
+version: 1.2.0
 department: frontend
 ownerAgent: legolas
 triggerCommand: /flutter-principles
@@ -97,6 +97,8 @@ Do NOT use when: the work is backend API design (out of scope for this skill, pe
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Flutter Plan
 
@@ -106,6 +108,10 @@ Do NOT use when: the work is backend API design (out of scope for this skill, pe
 ```
 
 Output discipline: work silently, no step-by-step narration. The plan is the 3-bullet summary above; show code only when something was actually fixed or added; full detail (widget tree, state map, channel contracts) only for new screens or on explicit request.
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -178,6 +184,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill itself names Flutter Riverpod 3 practice in its normative base (see Section 0 in Rules); no separate distillation from Flutter documentation is claimed here.
 
 ## Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 - 2026-12-16 - Output trim only (localization, same class as 1.0.1/1.0.2): the plan is a 3-bullet summary (widgets, state, channels) and the widget tree is shown only for new screens or on request; execution is silent and code is shown only when something was actually fixed or added; full detail on explicit request. No widget, state, or channel rule was weakened. Reason: repeated execution text and verbose reports cost too many tokens. Version note: the reviewer-harness version of this skill is the frontmatter version (1.1.0); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
 - 1.0.2 - 2026-11-24 - Localized the Section 2 trigger matrix: the "Publish to both app stores now" row now reads "Not covered; no bundled skill." instead of naming a release flow as the owner, a flow that is not bundled in reviewer-harness and contradicted the When to use note localized in 1.0.1 (app store publishing is out of scope and no bundled skill covers it). Also updated the Sources pointer above to cite this entry alongside 1.0.1. No other body content changed. Version note: the reviewer-harness version of this skill is the frontmatter version (1.0.2); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
