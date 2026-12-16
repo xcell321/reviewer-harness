@@ -17,7 +17,7 @@ Builds Flutter apps with widget composition, Riverpod or Bloc state, and platfor
 | "Fix rebuild jank and channel crashes" | Core trigger. |
 | "/flutter-principles" | Slash command trigger. |
 
-Do NOT use when: the work is backend API design — out of scope for this skill (its own trigger matrix); publishing to both app stores — the release flow owns it; Next.js web work belongs to `nextjs-principles`.
+Do NOT use when: the work is backend API design (out of scope for this skill, per its own trigger matrix); publishing to both app stores (out of scope; no bundled skill covers app store publishing); Next.js web work belongs to `nextjs-principles`.
 
 ## Rules
 
@@ -28,7 +28,7 @@ Do NOT use when: the work is backend API design — out of scope for this skill 
 - **Seniority bar:** Staff (Appendix B). Records why Riverpod beats Provider for new apps (compile-time safety with testable containers, rejected context-coupled trees), why leaf watching beats screen watching (rebuild scope decides frame rates, rejected whole-tree rebuilds), and why immutable reassignment beats in-place mutation.
 - **Authority:** Tier-5 normative skill for `skills/frontend/flutter-principles/`. Owns widget and state guidance.
 - **Must not define:** Backend APIs; app store release administration as default path.
-- **Normative base:** `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and Flutter Riverpod 3 practice.
+- **Normative base:** Flutter Riverpod 3 practice. (Upstream sauron also cites `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and the `skills/_template/skill-name/SKILL.md` role source above; those are sauron-internal files, not bundled in reviewer-harness, so Sections 1-10 of this skill are the operative rules here.)
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-18 (stale state), AP-26 (no scope boundary), and AP-28 (no stop condition).
 
 ## 1. Intent (9 Dimensions)
@@ -53,7 +53,7 @@ Do NOT use when: the work is backend API design — out of scope for this skill 
 | "Fix rebuild jank and channel crashes"       | YES   | Core trigger.                      |
 | "/flutter-principles"                        | YES   | Slash command trigger.             |
 | "Design our backend API"                     | NO    | Out of scope for this skill.       |
-| "Publish to both app stores now"             | NO    | Release flow owns it.              |
+| "Publish to both app stores now"             | NO    | Not covered; no bundled skill.     |
 
 ## 3. Execution Workflow
 
@@ -127,6 +127,8 @@ Do NOT use when: the work is backend API design — out of scope for this skill 
 
 ## 9. Portability Matrix
 
+Upstream sauron matrix, kept as written in the source; it describes the sauron repo, not reviewer-harness. Reviewer-harness bundles and syncs this skill to its 8 runtimes: claude, opencode, gemini, cline, freebuff, copilot, antigravity, qoder.
+
 | Runtime     | Status   | Notes                           |
 | ----------- | -------- | ------------------------------- |
 | Claude Code | verified | Direct slash command execution. |
@@ -154,17 +156,19 @@ Before reporting the task done, check each line against the actual work:
 
 ## Examples
 
-**Do:** "Build an offline-first inventory screen in Flutter." — produce a plan with const widget tree, scoped stock state, and typed sync channel with fallback (the skill's own Section 10 example, kept verbatim in Rules).
+**Do:** "Build an offline-first inventory screen in Flutter." - produce a plan with const widget tree, scoped stock state, and typed sync channel with fallback (the skill's own Section 10 example, kept verbatim in Rules).
 
 **Do not:** build screens without state scoping, or publish store releases unprompted (the under- and over-execution thresholds in Section 6 of Rules).
 
 ## Sources
 
-- Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its section headings, trigger matrices, validation gates, portability matrices, and anti-pattern ids.
+- Cloned from iging/sauron (MIT) - the Rules body above is the sauron skill text, including its section headings, trigger matrices, validation gates, portability matrices, and anti-pattern ids, with only the minimal localizations listed in the Changelog (1.0.1, 1.0.2).
 - The skill itself names Flutter Riverpod 3 practice in its normative base (see Section 0 in Rules); no separate distillation from Flutter documentation is claimed here.
 
 ## Changelog
 
-- 1.0.0 — 2026-11-23 — Template retrofit; rules unchanged.
+- 1.0.2 - 2026-11-24 - Localized the Section 2 trigger matrix: the "Publish to both app stores now" row now reads "Not covered; no bundled skill." instead of naming a release flow as the owner, a flow that is not bundled in reviewer-harness and contradicted the When to use note localized in 1.0.1 (app store publishing is out of scope and no bundled skill covers it). Also updated the Sources pointer above to cite this entry alongside 1.0.1. No other body content changed. Version note: the reviewer-harness version of this skill is the frontmatter version (1.0.2); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
+- 1.0.1 - 2026-11-24 - Truthfulness pass on the sauron clone. Localized Section 0: the normative base now states that the sauron-internal references it cites (`core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and the `skills/_template/skill-name/SKILL.md` role source) are not bundled in reviewer-harness, and that Sections 1-10 of this skill are the operative rules here. Aligned the frontmatter antiPatternsPrevented list with the IDs the body actually invokes (AP-1, AP-18, AP-26, AP-28, AP-45): removed AP-6, which the body never invokes, and added AP-45 from the Section 7 table. Annotated Section 9 as the upstream sauron portability matrix and named reviewer-harness's 8 bundled runtimes as the actual portability surface. Reworded the When to use note so app store publishing is plainly out of scope with no bundled skill covering it, instead of naming a release flow that is not bundled. Replaced the em dashes in the house sections with hyphens. Version note: the reviewer-harness version of this skill is the frontmatter version (1.0.1); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
+- 1.0.0 - 2026-11-23 - Template retrofit; rules unchanged.
 
 Apply this playbook to the following: $ARGUMENTS

@@ -49,6 +49,49 @@ after(() => {
   for (const dir of madeDirs) rmSync(dir, { recursive: true, force: true });
 });
 
+test("install.ps1 checks $LASTEXITCODE before reporting success", () => {
+  // W-26: $ErrorActionPreference="Stop" does not fire for native-command
+  // exit codes under PowerShell 5.1, so install.ps1 must check
+  // $LASTEXITCODE explicitly after each `npm install -g` — and the check
+  // must sit BEFORE the unconditional "Done." success text, or a failed
+  // install (offline, EPERM, registry outage) still reports success.
+  // Static assertion, same trade-off as the SIGTERM test in
+  // tests/cli.test.js: PowerShell is not available in every environment
+  // this suite runs in, so the source shape is what can be pinned here.
+  const ps1 = readFileSync(join(repoRoot, "bin", "install.ps1"), "utf8");
+  const checks = [...ps1.matchAll(/\$LASTEXITCODE -ne 0/g)];
+  assert.ok(
+    checks.length >= 2,
+    "install.ps1 must check $LASTEXITCODE after BOTH npm install branches (pinned + fallback)",
+  );
+  const doneAt = ps1.indexOf("Done. Try it in any project:");
+  assert.ok(doneAt > 0, "install.ps1 must keep its success message for the passing path");
+  for (const check of checks) {
+    assert.ok(
+      check.index < doneAt,
+      "every $LASTEXITCODE check in install.ps1 must come before the success message",
+    );
+  }
+  // The failure path must throw (not `exit`): the documented usage is
+  // `irm ... | iex`, where `exit` would close the user's shell.
+  assert.match(
+    ps1,
+    /\$LASTEXITCODE -ne 0\) \{\s*\n\s*throw "Install failed:/,
+    "install.ps1 must throw a clear 'Install failed:' error naming the failed npm command",
+  );
+});
+
+test("CI exercises both installers end-to-end", () => {
+  // Suggestion 2: the installers were never exercised by CI, which is
+  // how W-26 survived. The workflow must run install.sh and
+  // install.ps1 and smoke-test the installed `reviewer` binary.
+  const ci = readFileSync(join(repoRoot, ".github", "workflows", "ci.yml"), "utf8");
+  assert.ok(ci.includes("bin/install.sh"), "ci.yml must run bin/install.sh");
+  assert.ok(ci.includes("bin/install.ps1"), "ci.yml must run bin/install.ps1");
+  assert.ok(ci.includes("reviewer --help"), "ci.yml must smoke-test the installed reviewer binary (--help)");
+  assert.ok(ci.includes("reviewer --version"), "ci.yml must smoke-test the installed reviewer binary (--version)");
+});
+
 test("init stamps the real version", () => {
   const dir = mkdtempSync(join(tmpdir(), "init-test-"));
   madeDirs.push(dir);

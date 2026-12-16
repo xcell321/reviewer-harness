@@ -151,6 +151,87 @@ test("hero overflow measurement recorded (F-W24)", () => {
   }
 });
 
+// ---- Audit 2026-11-24 (B-3, W-20, N-6, N-7) ----
+
+test("skills grid matches the harness.config.json roster exactly (W-20)", () => {
+  const config = JSON.parse(
+    readFileSync(new URL("../harness.config.json", import.meta.url), "utf8"),
+  );
+  const cards = [...html.matchAll(/<div class="sname">([^<]+)<\/div>/g)].map((m) => m[1]);
+  assert.deepEqual(
+    cards,
+    config.skills,
+    "skills grid cards must equal the config skill roster, in order",
+  );
+  // The merged-away skills must not come back as cards.
+  assert.ok(!cards.includes("backend-performance"), "backend-performance card is back (merged into nodejs-quality 2026-11-13)");
+  assert.ok(!cards.includes("devops-basics"), "devops-basics card is back (merged into nodejs-quality 2026-11-13)");
+  // Every on-page skill count agrees with the roster size.
+  const n = config.skills.length;
+  assert.ok(html.includes(`<div class="num">${n}</div><div class="lbl">Bundled skills</div>`), "metrics strip does not show the roster size");
+  assert.ok(html.includes(`<h2>${n} playbooks your agent follows.</h2>`), "skills heading does not show the roster size");
+  assert.ok(html.includes(`all ${n} skills`), "FAQ does not show the roster size");
+  // Rule counts pinned to the skill files' own description fields
+  // (api-security: "17 API security rules"; nodejs-quality: "93 Node.js
+  // backend rules" = 62 + 19 backend-performance + 12 devops-basics).
+  assert.ok(html.includes("17 rules for securing APIs"), "api-security card does not say 17 rules");
+  assert.ok(html.includes("93 rules from Node Best Practices"), "nodejs-quality card does not say 93 rules");
+});
+
+test("problem grid can shrink below min-content; code scrolls inside the card (B-3)", () => {
+  // Grid tracks carry a 0 minimum, on desktop and in the <=900px collapse,
+  // and the card itself may shrink — otherwise .fail-ex's pre content
+  // forces the card (and the page) wider than the viewport.
+  assert.ok(
+    html.includes(".problem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))"),
+    "problem-grid desktop tracks lack minmax(0,1fr)",
+  );
+  const idx900 = html.indexOf("@media (max-width:900px)");
+  assert.ok(idx900 !== -1, "900px media query not found");
+  assert.ok(
+    html.indexOf(".problem-grid{grid-template-columns:minmax(0,1fr)}", idx900) !== -1,
+    "problem-grid single-column collapse lacks minmax(0,1fr)",
+  );
+  assert.ok(html.includes("flex-direction:column;min-width:0}"), ".fail-card lacks min-width:0");
+  // The code block keeps its internal horizontal scroll (the .tree pattern).
+  const failEx = html.match(/\.fail-ex\{[^}]+\}/);
+  assert.ok(failEx, ".fail-ex rule not found");
+  assert.ok(failEx[0].includes("overflow-x:auto"), ".fail-ex lost overflow-x:auto");
+  assert.ok(failEx[0].includes("white-space:pre"), ".fail-ex lost white-space:pre");
+  // Measured in headless Chromium (2026-11-24 fix round): before —
+  // scrollWidth 481 at 390px and 320px, .fail-card right edge 480.6;
+  // after — scrollWidth == viewport at both widths, right edge 366 / 296.
+});
+
+test("mobile nav fits the pill at small widths (N-6)", () => {
+  // At <=680px the pill holds brand + Menu only: .nav-right (login + the
+  // Install CTA, which duplicates the Menu's own Install link) is hidden,
+  // the gap tightens, and the Menu summary may not shrink. Measured item
+  // min-content before the fix: brand 138.6 + CTA 116.8 + summary 65.3 =
+  // 320.7px against 246px available inside the pill at a 320px viewport —
+  // the summary sat at left 334.4 (off-screen). After: summary spans
+  // 291.8–357 at 390px and 221.8–287 at 320px, fully inside.
+  const idx680 = html.indexOf("@media (max-width:680px)");
+  assert.ok(idx680 !== -1, "680px media query not found");
+  const inMq = (needle) => html.indexOf(needle, idx680) !== -1;
+  assert.ok(inMq(".nav-right{display:none}"), ".nav-right is not hidden inside the 680px media query");
+  assert.ok(inMq(".mobile-nav{flex:none}"), ".mobile-nav may shrink inside the 680px media query");
+  assert.ok(inMq("gap:12px"), "pill-nav gap is not tightened inside the 680px media query");
+});
+
+test("no-JS demo state explains itself (N-7)", () => {
+  // The demo terminal is JS-injected; without JS the panel must say so and
+  // point at the plain-text commands instead of sitting blank and silent.
+  const demo = html.match(/<div class="demo">[\s\S]*?<\/div>\s*<\/div>\s*<div class="cmd-cards">/);
+  assert.ok(demo, "demo panel block not found");
+  assert.ok(demo[0].includes("<noscript>"), "no <noscript> inside the demo panel");
+  assert.ok(demo[0].includes("needs JavaScript"), "noscript does not explain the JS requirement");
+  assert.ok(demo[0].includes("/audit-team"), "noscript does not point at the plain-text commands");
+  // Verified live (CDP, script execution disabled): the noscript paragraph
+  // is in the parsed DOM and #demoTerm has no box model (display:none via
+  // the noscript <style>), so no unexplained blank box remains.
+});
+
 // F-W24 MEASUREMENT: 1440x900, hero bottom = 1048px, cmdbar bottom = 904px
 // Measured 2026-11-11 in headless Chrome for Testing 156.0.8078.4
 // (~/.cache/ms-playwright/chromium-1248, --window-size=1440,987 so that

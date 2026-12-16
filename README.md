@@ -253,14 +253,14 @@ npx reviewer-harness skills add no-hallucination
 A skill is a playbook: a short, checkable set of rules for one job (safe editing, API security, UI taste, debugging, and so on), distilled from real, reputable sources — not generic advice. Every rule cites its source.
 
 ```bash
-reviewer skills list            # see all 42 bundled skills, grouped by category (+ which are enabled)
+reviewer skills list            # see all 43 bundled skills, grouped by category (+ which are enabled)
 reviewer skills add <name>      # install into the project and enable it in the config
 reviewer skills remove <name>   # disable it in the config and remove it
 ```
 
-The skills are organized into **8 categories** — in the harness and, mirrored, in your project's `skills/` folder: `workflow` (7), `frontend` (13), `quality` (6), `backend` (2), `security` (2), `ai-engineering` (2), `architecture` (2), `database` (8). Every skill lives in its own folder as `skills/<category>/<name>/SKILL.md`, the layout used by iging/sauron.
+The skills are organized into **8 categories** — in the harness and, mirrored, in your project's `skills/` folder: `workflow` (8), `frontend` (13), `quality` (6), `backend` (2), `security` (2), `ai-engineering` (2), `architecture` (2), `database` (8). Every skill lives in its own folder as `skills/<category>/<name>/SKILL.md`, the layout used by iging/sauron.
 
-All 42 bundled skills:
+All 43 bundled skills:
 
 | Skill | What it does |
 |---|---|
@@ -286,6 +286,7 @@ All 42 bundled skills:
 | `nodejs-quality` | 93 Node.js backend rules from nodebestpractices — errors, structure, testing, production, security, plus the merged backend-performance (19) and devops-basics (12) rule sets. |
 | `php-principles` | Modern PHP 8.x engineering rules — strict typing, PSR architecture, security hardening, error discipline, static analysis gates. |
 | `audit-team` | Run an 8-agent parallel audit — 5 skill specialists plus 3 area agents — report-only, no edits. |
+| `bug-hunt` | Adversarial bug hunting — 4 category Hunters in parallel, merge/dedupe, then Skeptic and Referee verification. Report-only. |
 | `ub-mode` | Uncle Bob mode — Clean Code discipline from Robert C. Martin: TDD first, CRAP < 10. |
 | `refactor` | Dedicated reorganization pass — split oversized files, separate mixed concerns, arrange folders by feature, behavior unchanged. Fowler-grounded, approval-gated, report = folder tree + moves table. |
 | `design-taste-frontend` | Anti-slop design taste from Leonxlnx/taste-skill — layout, palettes, type, heroes, copy ban lists. Includes a 3-tier design-token architecture (rules 60–65, merged from iging/sauron). |
@@ -346,9 +347,9 @@ Four guardrails run before any file is written:
 
 ### Scale limit — instruction files grow linearly with skills
 
-Every enabled skill is inlined in full into every instruction file, bundle, and slash command. Measured today (38 skills, full init): **522,324 bytes** of skill source → **5,216,318 bytes** of generated output across 257 files (**10×** amplification); `CLAUDE.md` alone is **512,151 bytes**. Growth is linear: at 2× the skills (76), each instruction file would be ≈ 1 MB.. The binding constraint is the AI runtime's context window, not disk.
+Every enabled skill is inlined in full into every instruction file, bundle, and slash command. Measured today (43 skills, full init): **653,606 bytes** of skill source → **6,516,091 bytes** of generated output across 282 files (**10×** amplification); `CLAUDE.md` alone is **641,877 bytes**. Growth is linear: at 2× the skills (86), each instruction file would be ≈ 1.28 MB. The binding constraint is the AI runtime's context window, not disk.
 
-**Target ceiling the project accepts: total generated output ≤ 10 MB, and no single instruction file larger than 1 MB** — at today's skill sizes, the 1 MB per-file ceiling binds first, at roughly 2× today's skills (≈ 72 skills). Two cheap wins already reduce the amplification: shared bundle directories are written once (Freebuff + Antigravity share `.agents/skills`), and each skill's content is built once per `sync` run instead of once per runtime.
+**Target ceiling the project accepts: total generated output ≤ 10 MB, and no single instruction file larger than 1 MB** — at today's skill sizes, the 1 MB per-file ceiling binds first, at roughly 1.6× today's skills (≈ 67 skills). Two cheap wins already reduce the amplification: shared bundle directories are written once (Freebuff + Antigravity share `.agents/skills`), and each skill's content is built once per `sync` run instead of once per runtime.
 
 Beyond that ceiling, the fix is a re-architecture (summaries + lazy-loading skills on demand) — that is **out of scope** for this fix; nothing here shrinks the files, it only documents the limit and the ceiling.
 
@@ -455,7 +456,7 @@ Requires Node.js 18+ (no dependencies). Run these inside your project — every 
 
 | Command | What it does |
 |---|---|
-| `reviewer skills list` | List all 42 bundled skills, grouped by category (+ which are enabled) |
+| `reviewer skills list` | List all 43 bundled skills, grouped by category (+ which are enabled) |
 | `reviewer skills add <name>` | Install a skill into the project and enable it in the config |
 | `reviewer skills remove <name>` | Disable a skill and remove it |
 | `reviewer agents list` | List the bundled sub-agents |

@@ -277,6 +277,125 @@ test("graph: metrics — hub fan-in, isolated orphan, directory index resolution
   }
 });
 
+// --- B-2: paren-unbalanced files must not hang the symbol regexes ---
+// The parameter-list spans in the arrow/Java/C regexes are capped at 500
+// chars; before the cap, a ~330 KB unbalanced fixture took 9.3 s (JS),
+// 20.0 s (Java), and 12.7 s (C) — after, each finishes in ~0.1-0.2 s.
+// The 10 s budget below is generous headroom over the measured time, not
+// an aspiration.
+
+test("graph: paren-unbalanced JS file completes within budget (B-2)", () => {
+  const dir = tempDir("rh-graph-unbalanced-js-");
+  try {
+    write(dir, "src/bad.js", "const x = (".repeat(30000)); // ~330 KB, no closing paren
+    const start = Date.now();
+    const result = buildCodebaseGraph(dir, { outputDir: join(dir, "out") });
+    const elapsed = Date.now() - start;
+    assert.equal(result.nodes.length, 1, "unbalanced file still yields its node");
+    assert.ok(elapsed < 10000, `build took ${elapsed}ms, expected < 10000ms`);
+  } finally {
+    cleanup(dir);
+  }
+});
+
+test("graph: paren-unbalanced Java file completes within budget (B-2)", () => {
+  const dir = tempDir("rh-graph-unbalanced-java-");
+  try {
+    write(dir, "src/Bad.java", "public static void m (".repeat(15000)); // ~330 KB, no closing paren
+    const start = Date.now();
+    const result = buildCodebaseGraph(dir, { outputDir: join(dir, "out") });
+    const elapsed = Date.now() - start;
+    assert.equal(result.nodes.length, 1, "unbalanced file still yields its node");
+    assert.ok(elapsed < 10000, `build took ${elapsed}ms, expected < 10000ms`);
+  } finally {
+    cleanup(dir);
+  }
+});
+
+test("graph: paren-unbalanced C file completes within budget (B-2)", () => {
+  const dir = tempDir("rh-graph-unbalanced-c-");
+  try {
+    write(dir, "src/bad.c", "int foo (\n".repeat(33000)); // ~330 KB, no closing paren
+    const start = Date.now();
+    const result = buildCodebaseGraph(dir, { outputDir: join(dir, "out") });
+    const elapsed = Date.now() - start;
+    assert.equal(result.nodes.length, 1, "unbalanced file still yields its node");
+    assert.ok(elapsed < 10000, `build took ${elapsed}ms, expected < 10000ms`);
+  } finally {
+    cleanup(dir);
+  }
+});
+
+test("graph: real signatures still extract after the regex caps (B-2)", () => {
+  const dir = tempDir("rh-graph-signatures-");
+  try {
+    write(dir, "src/math.js", `export const add = (a, b) => a + b;
+export const double = async (value) => value * 2;
+export const inc = (n) => n + 1;
+`);
+    write(dir, "src/Math.java", `public class Math {
+  public static int add(int a, int b) {
+    return a + b;
+  }
+}
+`);
+    write(dir, "src/math.c", `int add(int a, int b) {
+  return a + b;
+}
+`);
+    const result = buildCodebaseGraph(dir, { outputDir: join(dir, "out") });
+
+    const js = result.nodes.find((n) => n.id.includes("math.js"));
+    assert.ok(js, "math.js node must exist");
+    assert.ok(js.functions.includes("add"), "arrow function with params must extract");
+    assert.ok(js.functions.includes("double"), "async arrow function must extract");
+    assert.ok(js.functions.includes("inc"), "single-param arrow function must extract");
+
+    const java = result.nodes.find((n) => n.id.includes("Math.java"));
+    assert.ok(java, "Math.java node must exist");
+    assert.ok(java.functions.includes("add"), "Java method must extract");
+
+    const c = result.nodes.find((n) => n.id.includes("math.c"));
+    assert.ok(c, "math.c node must exist");
+    assert.ok(c.functions.includes("add"), "C function must extract");
+  } finally {
+    cleanup(dir);
+  }
+});
+
+// --- N-8: scan caps are enforced during the walk, not after it ---
+
+test("graph: scanner throws Project too large during the walk when the file cap is exceeded (N-8)", () => {
+  const dir = tempDir("rh-graph-walk-cap-");
+  try {
+    for (let i = 0; i < 6; i++) write(dir, `src/f${i}.ts`, "export const x = 1;\n");
+    // Under the (test-shrunk) cap the walk behaves exactly as before.
+    assert.equal(scanSourceFiles(dir, dir, [], { maxFiles: 6 }).length, 6);
+    // One file over the cap aborts the walk itself with the named-limit error.
+    assert.throws(
+      () => scanSourceFiles(dir, dir, [], { maxFiles: 5 }),
+      /Project too large: .* exceeds the MAX_TOTAL_FILES limit of 5/,
+    );
+  } finally {
+    cleanup(dir);
+  }
+});
+
+test("graph: scanner does not descend past the depth cap (N-8)", () => {
+  const dir = tempDir("rh-graph-depth-cap-");
+  try {
+    write(dir, "a.ts", "export const a = 1;\n");
+    write(dir, "d1/b.ts", "export const b = 1;\n");
+    write(dir, "d1/d2/c.ts", "export const c = 1;\n");
+    write(dir, "d1/d2/d3/e.ts", "export const e = 1;\n");
+    const files = scanSourceFiles(dir, dir, [], { maxDepth: 2 });
+    assert.equal(files.length, 3, "files deeper than the cap are not collected");
+    assert.ok(!files.some((f) => f.endsWith("e.ts")), "depth-3 file must be skipped");
+  } finally {
+    cleanup(dir);
+  }
+});
+
 // --- CLI workflow (from sauron's graph-workflow e2e test) ---
 
 test("graph: CLI generates all 3 artifacts into .reviewer-harness/graph", () => {
