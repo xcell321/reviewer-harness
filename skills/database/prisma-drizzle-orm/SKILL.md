@@ -1,7 +1,7 @@
 ---
 name: prisma-drizzle-orm
 description: Models type-safe data access with Prisma or Drizzle schemas, migrations, and query patterns. Excludes raw database administration.
-version: 1.0.0
+version: 1.1.0
 department: database
 ownerAgent: gimli
 triggerCommand: /prisma-drizzle-orm
@@ -97,6 +97,8 @@ Do NOT use when: the work is database server administration (out of scope in the
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # ORM Blueprint
 
@@ -105,6 +107,10 @@ Do NOT use when: the work is database server administration (out of scope in the
 - **Queries:** [Hot path samples with batching notes]
 - **Migrations:** [Reviewable diff plan]
 ```
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -175,5 +181,7 @@ Before reporting the task done, check each line against the actual work:
 - The skill itself names TypeScript ORM practice in its normative base (see Section 0 in Rules); no separate distillation from Prisma or Drizzle documentation is claimed here.
 
 ## Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

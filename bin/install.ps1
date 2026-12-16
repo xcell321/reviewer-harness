@@ -39,9 +39,19 @@ try {
 if ($version) {
     Write-Host "Installing reviewer-harness@$version from npm (pinned to the latest GitHub release)..."
     npm install -g "reviewer-harness@$version"
+    # W-26: $ErrorActionPreference="Stop" does not fire for native-command
+    # exit codes under PowerShell 5.1, so check $LASTEXITCODE explicitly.
+    # `throw` (not `exit`) is used so a failure under `irm ... | iex` stops
+    # the script with a visible error without closing the user's shell.
+    if ($LASTEXITCODE -ne 0) {
+        throw "Install failed: 'npm install -g reviewer-harness@$version' exited with code $LASTEXITCODE. reviewer-harness was NOT installed - fix the error above (network, permissions, or registry) and re-run the installer."
+    }
 } else {
     Write-Host "Note: could not resolve the latest release version - installing the unpinned latest from npm."
     npm install -g reviewer-harness
+    if ($LASTEXITCODE -ne 0) {
+        throw "Install failed: 'npm install -g reviewer-harness' exited with code $LASTEXITCODE. reviewer-harness was NOT installed - fix the error above (network, permissions, or registry) and re-run the installer."
+    }
 }
 
 Write-Host ""

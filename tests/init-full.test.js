@@ -274,7 +274,9 @@ test("initFull: existing .gitignore gains only the missing harness patterns, onc
   writeFileSync(join(dir, ".gitignore"), "node_modules/\n*.bak.*\n");
 
   const r = initFull(dir);
-  assert.deepEqual(r.gitignore.added, [".reviewer-harness/graph/"]);
+  // N-1: "*.bak" itself was missing from the patterns (only "*.bak.*"
+  // was appended), so it is among the added patterns now.
+  assert.deepEqual(r.gitignore.added, ["*.bak", ".reviewer-harness/graph/"]);
   const text = readFileSync(join(dir, ".gitignore"), "utf8");
   assert.ok(text.includes("node_modules/"));
   assert.ok(text.includes("# reviewer-harness"));
@@ -296,8 +298,54 @@ test("initFull: no .gitignore — receipt suggests the patterns, creates nothing
 
   const r = initFull(dir);
   assert.equal(existsSync(join(dir, ".gitignore")), false);
-  assert.deepEqual(r.gitignore.suggested, ["*.bak.*", ".reviewer-harness/graph/"]);
+  assert.deepEqual(r.gitignore.suggested, ["*.bak", "*.bak.*", ".reviewer-harness/graph/"]);
   assert.match(r.gitignore.suggestion, /\*\.bak\.\*/);
+});
+
+test("initFull: .gitignore guidance covers plain *.bak — git itself ignores CLAUDE.md.bak (N-1)", () => {
+  const dir = tempDir();
+  initProject(dir);
+  const config = readConfig(dir);
+  config.skills = [];
+  writeFileSync(join(dir, "harness.config.json"), JSON.stringify(config, null, 2) + "\n");
+  writeFileSync(join(dir, ".gitignore"), "node_modules/\n");
+
+  const r = initFull(dir);
+  assert.ok(r.gitignore.added.includes("*.bak"), "plain *.bak is among the appended patterns");
+  const lines = readFileSync(join(dir, ".gitignore"), "utf8")
+    .split(/\r?\n/)
+    .map((line) => line.trim());
+  assert.ok(lines.includes("*.bak"), "the generated .gitignore has a plain *.bak line");
+
+  // Proof with git itself (the audit's check): the first-generation
+  // backup of an instruction file must actually be ignored — before
+  // the fix, git check-ignore reported CLAUDE.md.bak NOT-IGNORED.
+  const gitInit = spawnSync("git", ["init", "-q"], { cwd: dir, encoding: "utf8" });
+  assert.equal(gitInit.status, 0, gitInit.stderr);
+  const check = spawnSync("git", ["check-ignore", "CLAUDE.md.bak"], {
+    cwd: dir,
+    encoding: "utf8",
+  });
+  assert.equal(check.status, 0, `CLAUDE.md.bak should be ignored (got ${check.status})`);
+  assert.match(check.stdout, /CLAUDE\.md\.bak/);
+});
+
+test("initFull: malformed existing config surfaces the friendly parse error, not a raw SyntaxError (Suggestion 17)", () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "harness.config.json"), "{ not json");
+  assert.throws(() => initFull(dir), /Config is not valid JSON/);
+});
+
+test("initFull: the shouldAbort hook reaches the final sync — a signal abort propagates with its marker (Suggestion 4)", () => {
+  const dir = tempDir();
+  let err;
+  try {
+    initFull(dir, { shouldAbort: () => true });
+  } catch (e) {
+    err = e;
+  }
+  assert.ok(err, "initFull throws when the abort hook fires during its sync step");
+  assert.equal(err.signalAbort, true, "the abort is marked as a signal abort for the CLI's exit-code mapping");
 });
 
 test("initFull: --goal overrides the detected goal", () => {

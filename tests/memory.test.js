@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildIndex, parseFrontmatter, validateInferred, detectCommunities, queryContext, tokenizeQuery, initMemory, readNotes, readVaultNotes } from "../lib/memory.js";
+import { buildIndex, buildGraph, parseFrontmatter, validateInferred, detectCommunities, queryContext, tokenizeQuery, initMemory, readNotes, readVaultNotes } from "../lib/memory.js";
 
 // S-30: every temp dir created here is registered and removed by
 // the after() hook — no leaks.
@@ -325,6 +325,375 @@ test("readVaultNotes walks nested folders, skips dot-folders, first basename win
   assert.equal(notes.find((n) => n.id === "auth-vault").file, "Projects/auth-vault.md");
   assert.equal(notes.find((n) => n.id === "auth-vault").source, "vault");
   assert.deepEqual(readVaultNotes(join(vault, "does-not-exist")), []);
+});
+
+// Capture the stderr warnings lib/memory.js emits (its warning
+// channel) while fn runs, restoring console.error afterwards.
+function captureWarnings(fn) {
+  const original = console.error;
+  const messages = [];
+  console.error = (...args) => messages.push(args.join(" "));
+  try {
+    return { result: fn(), messages };
+  } finally {
+    console.error = original;
+  }
+}
+
+const PLANTED_KEY = "sk-ABCDEFGHIJKLMNOPQRSTUVWX";
+
+test("W-2: secrets in note titles, summaries and bodies never reach generated files or context", () => {
+  const dir = tempDir();
+  const mem = join(dir, "memory");
+  mkdirSync(mem, { recursive: true });
+  writeFileSync(join(mem, "titled.md"), `# Leaky ${PLANTED_KEY}\n\nClean body text.\n`);
+  writeFileSync(
+    join(mem, "summarized.md"),
+    `---\nsummary: Setup uses ${PLANTED_KEY} for access\n---\n# Summarized\n\nClean body too.\n`
+  );
+  writeFileSync(join(mem, "bodied.md"), `# Bodied\n\nalpha body carrying ${PLANTED_KEY} inside.\n`);
+
+  const built = captureWarnings(() => buildIndex(dir));
+  const joined = built.messages.join("\n");
+  assert.ok(joined.includes('"titled"') && joined.includes("title"), "warning names the titled note + field");
+  assert.ok(joined.includes('"summarized"') && joined.includes("summary"), "warning names the summarized note + field");
+  assert.ok(joined.includes("sk-A••••"), "warning shows only the redacted first-4 form");
+  assert.ok(!joined.includes(PLANTED_KEY), "warning never prints the secret itself");
+
+  for (const file of ["graph.json", "INDEX.md", "REPORT.md"]) {
+    assert.ok(
+      !readFileSync(join(mem, file), "utf8").includes(PLANTED_KEY),
+      `${file} must not contain the verbatim key`
+    );
+  }
+  const graph = JSON.parse(readFileSync(join(mem, "graph.json"), "utf8"));
+  assert.equal(graph.nodes.find((n) => n.id === "titled").title, "titled", "tripping title falls back to the note id");
+  assert.equal("summary" in graph.nodes.find((n) => n.id === "summarized"), false, "tripping summary is omitted");
+
+  const ctx = captureWarnings(() => queryContext(dir, "alpha body"));
+  assert.ok(ctx.result.notes.length >= 1, "the matching note is still returned, body withheld");
+  assert.ok(
+    !JSON.stringify(ctx.result.notes.map((n) => n.text)).includes(PLANTED_KEY),
+    "context output must not contain the verbatim key"
+  );
+  assert.ok(
+    ctx.messages.join("\n").includes('"bodied"'),
+    "context warning names the note whose body tripped the scanner"
+  );
+  assert.match(ctx.result.notes[0].text, /withheld/);
+});
+
+const STRIPE_KEY = "sk_live_ABCDEFGHIJKLMNOP1234";
+
+test("NEW-1: secrets in frontmatter tags and type never reach generated files; clean tags stay", () => {
+  const dir = tempDir();
+  const mem = join(dir, "memory");
+  mkdirSync(mem, { recursive: true });
+  writeFileSync(
+    join(mem, "tagged.md"),
+    `---\ntags: [clean, ${STRIPE_KEY}]\ntype: ${STRIPE_KEY}\ndate: 2026-01-02\n---\n# Tagged\n\nClean body text.\n`
+  );
+
+  const built = captureWarnings(() => buildIndex(dir));
+  const joined = built.messages.join("\n");
+  assert.ok(joined.includes('"tagged"') && joined.includes("tag"), "warning names the note + the tag field");
+  assert.ok(joined.includes('"tagged"') && joined.includes("type"), "warning names the note + the type field");
+  assert.ok(joined.includes("sk_l••••"), "warnings show only the redacted first-4 form");
+  assert.ok(!joined.includes(STRIPE_KEY), "warnings never print the secret itself");
+
+  for (const file of ["graph.json", "REPORT.md"]) {
+    assert.ok(
+      !readFileSync(join(mem, file), "utf8").includes(STRIPE_KEY),
+      `${file} must not contain the verbatim key from tags/type`
+    );
+  }
+  const graph = JSON.parse(readFileSync(join(mem, "graph.json"), "utf8"));
+  const node = graph.nodes.find((n) => n.id === "tagged");
+  assert.deepEqual(node.tags, ["clean"], "the tripping tag is dropped, clean tags are kept");
+  assert.equal("type" in node, false, "a tripping type is omitted from the graph node");
+  // date is exempt by design: it is carried on the note object but
+  // never copied into graph.json, INDEX.md, REPORT.md or context
+  // output, so it is left unscanned and untouched.
+  assert.equal(readNotes(dir).find((n) => n.id === "tagged").date, "2026-01-02");
+});
+
+test("NEW-2: secrets in vault note titles and summaries are withheld like project notes", () => {
+  const dir = tempDir();
+  initMemory(dir);
+  const vault = tempDir();
+  writeFileSync(
+    join(vault, "vnote.md"),
+    `---\nsummary: vault summary ${PLANTED_KEY}\n---\n# Vault ${PLANTED_KEY}\n\nalpha vault body.\n`
+  );
+
+  const read = captureWarnings(() => readVaultNotes(vault));
+  assert.equal(read.result.length, 1);
+  assert.equal(read.result[0].title, "vnote", "a tripping vault title falls back to the note id");
+  assert.equal("summary" in read.result[0], false, "a tripping vault summary is omitted");
+  const joined = read.messages.join("\n");
+  assert.ok(joined.includes('"vnote"') && joined.includes("title"), "warning names the vault note + title field");
+  assert.ok(joined.includes('"vnote"') && joined.includes("summary"), "warning names the vault note + summary field");
+  assert.ok(!joined.includes(PLANTED_KEY), "warnings never print the secret itself");
+
+  // Query by the fallback title (the id): the note's body is
+  // withheld by the W-2 body scan — its heading carries the key —
+  // so body terms score against the placeholder, not the raw body.
+  const ctx = captureWarnings(() => queryContext(dir, "vnote", { vaultDir: vault }));
+  const emitted = ctx.result.notes.find((n) => n.id === "vnote");
+  assert.ok(emitted, "the vault note is still returned");
+  assert.equal(emitted.title, "vnote", "context output carries the fallback title, not the key");
+  assert.ok(
+    !JSON.stringify(ctx.result.notes).includes(PLANTED_KEY),
+    "no part of the context output contains the verbatim key"
+  );
+});
+
+// Case-variant duplicate fixture (NEW-3): Auth.md + auth.md share
+// one lowercase id; a linker spells the target both ways. Path
+// order decides the winner — derived from readNotes, not assumed.
+function seedCaseVariants(dir) {
+  const mem = join(dir, "memory");
+  mkdirSync(mem, { recursive: true });
+  writeFileSync(join(mem, "Auth.md"), "# Auth Upper\n\nalpha upperbody unique\n");
+  writeFileSync(join(mem, "auth.md"), "# Auth Lower\n\nalpha lowerbody unique\n");
+  writeFileSync(join(mem, "linker.md"), "# Linker\n\nSee [[auth]] and [[Auth]].\n");
+  const { result: notes, messages } = captureWarnings(() => readNotes(dir));
+  const winner = notes.find((n) => n.id.toLowerCase() === "auth");
+  return { notes, winner, messages };
+}
+
+test("NEW-3a: queryContext emits exactly one body for a case-variant pair — the documented winner", () => {
+  const dir = tempDir();
+  const { winner } = seedCaseVariants(dir);
+  const winnerBody = winner.file === "auth.md" ? "lowerbody" : "upperbody";
+  const loserBody = winner.file === "auth.md" ? "upperbody" : "lowerbody";
+
+  const { result } = captureWarnings(() => queryContext(dir, "alpha"));
+  const variants = result.notes.filter((n) => n.id.toLowerCase() === "auth");
+  assert.equal(variants.length, 1, "exactly one note is emitted for the case-variant pair");
+  assert.equal(variants[0].id, winner.id, "the emitted note is the first in path order");
+  assert.match(variants[0].text, new RegExp(winnerBody), "the winner's body is emitted");
+  assert.ok(
+    !result.notes.some((n) => n.text.includes(loserBody)),
+    "the loser's body never reaches the context output"
+  );
+});
+
+test("NEW-3b/c: inferred edges resolve first-wins like extracted ones, and case-variant links dedupe", () => {
+  const dir = tempDir();
+  const { notes, winner } = seedCaseVariants(dir);
+
+  const graph = buildGraph(notes);
+  const linkerEdges = graph.edges.filter((e) => e.from === "linker");
+  assert.equal(linkerEdges.length, 1, "[[auth]] + [[Auth]] from one linker emit ONE edge, not two");
+  assert.equal(linkerEdges[0].to, winner.id, "the extracted edge resolves to the first-wins note");
+
+  const { edges } = validateInferred(
+    notes,
+    [{ from: "linker", to: "AUTH", confidence: 0.5, rationale: "Same target, other spelling." }],
+    []
+  );
+  assert.equal(edges.length, 1);
+  assert.equal(edges[0].to, winner.id, "the inferred edge resolves to the SAME note as the extracted edge");
+  assert.equal(edges[0].to, linkerEdges[0].to);
+});
+
+// F-1 fixture: like seedCaseVariants, but the LOSING variant links
+// outward ([[linker]]) — the shape NEW-3a missed, because its
+// variants carried no outgoing links. buildGraph legitimately keeps
+// both variants as nodes, so the loser's edge enters the graph;
+// queryContext must still emit the winner exactly once. Winner and
+// loser are derived from readNotes path order, not assumed: both
+// files are written generically first, then the loser's file is
+// rewritten with its outgoing link once path order is known.
+function seedLinkingCaseVariants(dir, { crossLink = false, omitLoser = false } = {}) {
+  const mem = join(dir, "memory");
+  mkdirSync(mem, { recursive: true });
+  writeFileSync(join(mem, "Auth.md"), "# Auth Capital\n\nzebra capitalbody.\n");
+  writeFileSync(join(mem, "auth.md"), "# Auth Small\n\nzebra smallbody.\n");
+  writeFileSync(join(mem, "linker.md"), "# Linker\n\nzebra linkerbody. See [[auth]].\n");
+  const { result: notes } = captureWarnings(() => readNotes(dir));
+  const winner = notes.find((n) => n.id.toLowerCase() === "auth");
+  const loserFile = winner.file === "auth.md" ? "Auth.md" : "auth.md";
+  const loserTitle = loserFile === "Auth.md" ? "Auth Capital" : "Auth Small";
+  const loserBody = winner.file === "auth.md" ? "capitalbody" : "smallbody";
+  const winnerBody = winner.file === "auth.md" ? "smallbody" : "capitalbody";
+  if (omitLoser) {
+    // Control fixture: both variants are written first so path order
+    // picks the SAME winner as the full fixture, then the loser's
+    // file is removed — leaving exactly the winner (whose file the
+    // full fixture never rewrites) plus the identical linker.
+    rmSync(join(mem, loserFile));
+    return { winner, winnerBody, loserBody };
+  }
+  const links = crossLink ? "See [[linker]] and [[auth]]." : "See [[linker]].";
+  writeFileSync(join(mem, loserFile), `# ${loserTitle}\n\nzebra ${loserBody}. ${links}\n`);
+  return { winner, winnerBody, loserBody };
+}
+
+test("F-1a: a LINKING case-variant loser does not re-emit the winner's body via BFS", () => {
+  const dir = tempDir();
+  const { winner, winnerBody, loserBody } = seedLinkingCaseVariants(dir);
+
+  const { result } = captureWarnings(() => queryContext(dir, "zebra"));
+  const variants = result.notes.filter((n) => n.id.toLowerCase() === "auth");
+  assert.equal(variants.length, 1, "the winner is emitted exactly once even though the loser links outward");
+  assert.equal(variants[0].id, winner.id, "the emitted note is the first in path order");
+  assert.match(variants[0].text, new RegExp(winnerBody), "the winner's body is emitted");
+  assert.equal(
+    result.notes.filter((n) => n.id === "linker").length,
+    1,
+    "the linker is emitted exactly once"
+  );
+  assert.ok(
+    !result.notes.some((n) => n.text.includes(loserBody)),
+    "the loser's body never reaches the context output"
+  );
+  // Budget discrimination: totalTokens must equal a control run over
+  // the same winner + linker with NO losing variant. Pre-fix, the
+  // duplicate emission also double-charged totalTokens (75 vs the
+  // control's 51 on the original repro), so this fails pre-fix even
+  // though "totalTokens == sum of emitted estTokens" would not.
+  const controlDir = tempDir();
+  seedLinkingCaseVariants(controlDir, { omitLoser: true });
+  const { result: control } = captureWarnings(() => queryContext(controlDir, "zebra"));
+  assert.deepEqual(
+    result.notes.map((n) => n.id),
+    control.notes.map((n) => n.id),
+    "the emitted ids match the no-loser control exactly"
+  );
+  assert.equal(
+    result.totalTokens,
+    control.totalTokens,
+    "totalTokens is not double-charged by the losing variant"
+  );
+});
+
+test("F-1b: case variants linking to each other still emit the winner exactly once", () => {
+  const dir = tempDir();
+  const { winner, winnerBody, loserBody } = seedLinkingCaseVariants(dir, { crossLink: true });
+
+  // The graph itself is NOT shrunk by the fix: both case variants
+  // stay as nodes (intended, confirmed by two audits) — the
+  // exactly-one-body rule is queryContext's job alone.
+  const { result: notes } = captureWarnings(() => readNotes(dir));
+  const graph = buildGraph(notes);
+  assert.equal(
+    graph.nodes.filter((n) => n.id.toLowerCase() === "auth").length,
+    2,
+    "buildGraph still keeps both case-variant notes as nodes"
+  );
+
+  const { result } = captureWarnings(() => queryContext(dir, "zebra"));
+  const variants = result.notes.filter((n) => n.id.toLowerCase() === "auth");
+  assert.equal(variants.length, 1, "the winner is emitted exactly once even when the variants link to each other");
+  assert.equal(variants[0].id, winner.id, "the emitted note is the first in path order");
+  assert.match(variants[0].text, new RegExp(winnerBody), "the winner's body is emitted");
+  assert.equal(
+    result.notes.filter((n) => n.id === "linker").length,
+    1,
+    "the linker is emitted exactly once"
+  );
+  assert.ok(
+    !result.notes.some((n) => n.text.includes(loserBody)),
+    "the loser's body never reaches the context output"
+  );
+  // Same budget discrimination as F-1a: totalTokens must equal the
+  // no-loser control's — a double emission double-charges it.
+  const controlDir = tempDir();
+  seedLinkingCaseVariants(controlDir, { crossLink: true, omitLoser: true });
+  const { result: control } = captureWarnings(() => queryContext(controlDir, "zebra"));
+  assert.deepEqual(
+    result.notes.map((n) => n.id),
+    control.notes.map((n) => n.id),
+    "the emitted ids match the no-loser control exactly"
+  );
+  assert.equal(
+    result.totalTokens,
+    control.totalTokens,
+    "totalTokens is not double-charged by the losing variant"
+  );
+});
+
+test("W-3: duplicate note ids warn naming both paths; first in path order wins in context", () => {
+  const dir = tempDir();
+  const mem = join(dir, "memory");
+  mkdirSync(join(mem, "01-active"), { recursive: true });
+  writeFileSync(join(mem, "auth.md"), "# Auth Root\n\nrootbody unique\n");
+  writeFileSync(join(mem, "01-active", "auth.md"), "# Auth Staged\n\nstagedbody unique\n");
+  writeFileSync(join(mem, "linker.md"), "# Linker\n\nSee [[auth]].\n");
+
+  const { result, messages } = captureWarnings(() => queryContext(dir, "auth"));
+  const joined = messages.join("\n");
+  assert.match(joined, /duplicate memory note id "auth"/);
+  assert.ok(joined.includes('"auth.md"') && joined.includes('"01-active/auth.md"'), "warning names BOTH paths");
+  // Documented resolution: first in path order (01-active/auth.md
+  // sorts before auth.md) supplies the body — matching vault dedupe.
+  const auth = result.notes.find((n) => n.id === "auth");
+  assert.match(auth.text, /stagedbody unique/);
+});
+
+test("W-5: a directory named *.md inside a stage folder is not a note and does not crash", () => {
+  const dir = tempDir();
+  const mem = join(dir, "memory");
+  mkdirSync(join(mem, "01-active", "trap.md"), { recursive: true });
+  writeFileSync(join(mem, "real.md"), "# Real\n\nA real root note.\n");
+  writeFileSync(join(mem, "01-active", "staged.md"), "# Staged\n\nA real staged note.\n");
+
+  // Path order: 01-active/staged.md sorts before real.md.
+  assert.deepEqual(readNotes(dir).map((n) => n.id), ["staged", "real"]);
+  const stats = buildIndex(dir);
+  assert.equal(stats.notes, 2);
+  const r = queryContext(dir, "real staged");
+  assert.deepEqual(r.notes.map((n) => n.id).sort(), ["real", "staged"]);
+});
+
+test("W-6: a vault path that is a regular file falls back to project-only context", () => {
+  const dir = tempDir();
+  initMemory(dir);
+  const vaultFile = join(dir, "vaultfile.txt");
+  writeFileSync(vaultFile, "not a directory\n");
+
+  const direct = captureWarnings(() => readVaultNotes(vaultFile));
+  assert.deepEqual(direct.result, []);
+  assert.match(direct.messages.join("\n"), /not a directory/);
+
+  const ctx = captureWarnings(() => queryContext(dir, "project", { vaultDir: vaultFile }));
+  assert.ok(ctx.result.notes.length >= 1, "project notes still returned");
+  assert.ok(ctx.result.notes.every((n) => n.source !== "vault"), "no vault notes in the result");
+});
+
+test("N-2: an oversized best note is truncated to the context budget, with a visible marker", () => {
+  const dir = tempDir();
+  const mem = join(dir, "memory");
+  mkdirSync(mem, { recursive: true });
+  writeFileSync(join(mem, "big.md"), "# Big\n\nalpha " + "x".repeat(205_000) + "\n");
+  const r = queryContext(dir, "alpha", { budget: 100 });
+  assert.equal(r.notes.length, 1, "the best note is still emitted");
+  assert.equal(r.notes[0].truncated, true);
+  assert.match(r.notes[0].text, /\[…truncated to fit the context budget\]/);
+  // Budget + a small allowance for the marker/header overhead only.
+  assert.ok(r.totalTokens <= 100 + 30, `totalTokens ${r.totalTokens} must stay at the budget, not ~51k`);
+});
+
+test("N-3: returned seeds are capped while the total match count is preserved", () => {
+  const dir = tempDir();
+  const mem = join(dir, "memory");
+  mkdirSync(mem, { recursive: true });
+  for (let k = 0; k < 60; k++)
+    writeFileSync(join(mem, `note-${String(k).padStart(2, "0")}.md`), `# Note ${k}\n\nalpha match\n`);
+  const r = queryContext(dir, "alpha", { budget: 2000 });
+  assert.ok(r.seeds.length <= 20, `seeds capped, got ${r.seeds.length}`);
+  assert.equal(r.totalSeeds, 60, "totalSeeds reports every match");
+});
+
+test("Suggestion 8: dot-folders inside memory/ are not stages — .trash notes stay deleted", () => {
+  const dir = tempDir();
+  const mem = join(dir, "memory");
+  mkdirSync(join(mem, ".trash"), { recursive: true });
+  writeFileSync(join(mem, ".trash", "old.md"), "# Old\n\nDeleted note.\n");
+  writeFileSync(join(mem, "keep.md"), "# Keep\n\nKept note.\n");
+  assert.deepEqual(readNotes(dir).map((n) => n.id), ["keep"]);
 });
 
 test("queryContext bridges into the vault read-only; project notes shadow vault notes", () => {

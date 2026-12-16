@@ -59,6 +59,10 @@ Apply these 17 rules to every endpoint. If a rule doesn't apply, say why.
 17. **If the browser talks to the database, the database is the authorization layer.** When clients query Supabase or Firebase directly there is no API layer left to check ownership (rule 2) — the database policies are the only check. Enable Row Level Security on every client-exposed table (enabled with no policies = deny-all, the safe default), scope policies to the caller (`auth.uid() = user_id`), and include WITH CHECK on INSERT/UPDATE policies so a user cannot write rows under someone else's ID. A table with RLS off, or a per-user table with a `using (true)` policy, is a launch blocker. The anon key is public by design — the policy is the lock — and the service_role key bypasses RLS entirely, so it never reaches a client (rule 15).
 *Source: Supabase documentation, "Row Level Security"; PostgreSQL documentation, "Row Security Policies".*
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -90,6 +94,8 @@ Before reporting the task done, check each line against the actual work:
 - Prevent committing secrets: https://github.com/awslabs/git-secrets
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 — 2026-11-13 — Added rules 15–17 ("Never trust the client"): public env-prefix secrets, mass assignment + server-side checkout pricing, RLS as the authorization layer. Effect-tested against a seeded vulnerable sample (baseline vs new audit).
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

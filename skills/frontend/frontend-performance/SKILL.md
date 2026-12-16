@@ -1,7 +1,7 @@
 ---
 name: frontend-performance
 description: Frontend performance rules distilled from Front-End Checklist (thedaviddias/Front-End-Checklist) — GPU-composited animations, layout-thrashing prevention, resource hints, performance budgets, script loading, lazy loading, and image dimensions. Makes laggy sites smooth without breaking design.
-version: 1.0.0
+version: 1.1.0
 ---
 
 ## Skill: frontend-performance
@@ -187,6 +187,10 @@ document.querySelector('#chat-button').addEventListener('click', async () => {
 - Run Lighthouse before and after — LCP, CLS, and INP should improve or stay green.
 - General practice: test on a mid-range Android device, not just desktop Chrome.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -208,5 +212,7 @@ Before reporting the task done, check each line against the actual work:
 Distilled from [Front-End Checklist](https://github.com/thedaviddias/Front-End-Checklist) (`thedaviddias/Front-End-Checklist`) — the open-source frontend quality system with 385 quality-gated rules. Every rule below cites its source rule.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

@@ -30,6 +30,10 @@ Do NOT use when: the change needed is not yet known — `debug-first` owns repro
 - If another file truly must change too, say why before doing it.
 - Afterwards, show the diff and describe in one sentence what changed.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -52,6 +56,8 @@ Before reporting the task done, check each line against the actual work:
 - No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -88,6 +94,10 @@ Do NOT use when: the work is reporting a finished change as done — `verify_bef
 - **Check config is alive (general practice).** Every config value, env var, flag, and setting the code reads must actually exist and be used. A setting nothing reads is dead config — flag it, don't assume it works.
 - **Record what you could not verify (general practice).** If a claim can't be checked (no access, no docs, no run), write it down as UNKNOWN with the reason. Never upgrade an unknown into a fact by rephrasing it.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -108,6 +118,8 @@ Before reporting the task done, check each line against the actual work:
 - No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 

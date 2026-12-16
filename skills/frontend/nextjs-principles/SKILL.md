@@ -1,17 +1,15 @@
 ---
 name: nextjs-principles
 description: Next.js App Router and React 19 architecture constraints, Server Components default, caching, Server Actions security, and Turbopack optimization.
-version: 1.0.0
+version: 1.1.1
 department: frontend
 ownerAgent: legolas
 triggerCommand: /nextjs-principles
 antiPatternsPrevented:
-  - AP-1
   - AP-4
-  - AP-6
   - AP-9
   - AP-26
-  - AP-28
+  - AP-45
 ---
 
 # Next.js Principles
@@ -28,7 +26,7 @@ Next.js App Router and React 19 architecture constraints, Server Components defa
 | "Fix client bloat and waterfalls" | Core trigger. |
 | "/nextjs-principles" | Slash command trigger. |
 
-Do NOT use when: the work is a React Native screen — native mobile builds are outside this skill's scope (its own trigger matrix routes them away); tuning Postgres queries — out of scope; backend database internals belong to the `database` category skills.
+Do NOT use when: the work is a React Native screen (native mobile builds are outside this skill's scope; its own trigger matrix routes them away); tuning Postgres queries (out of scope); backend database internals belong to the `database` category skills.
 
 ## Rules
 
@@ -39,8 +37,8 @@ Do NOT use when: the work is a React Native screen — native mobile builds are 
 - **Seniority bar:** Staff (Appendix B). Records why Server Components default beats client fetching (no waterfalls, rejected useEffect data loads), why explicit cache directives beat implicit caching (predictable freshness, rejected stale surprises), and why server-only guards beat leaked secrets.
 - **Authority:** Tier-5 normative skill for `skills/frontend/nextjs-principles/`. Owns App Router and rendering guidance.
 - **Must not define:** Backend database internals; native mobile builds.
-- **Normative base:** `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`.
-- **Anti-pattern gate:** Blocks AP-4 (over-permissive client), AP-9 (unvalidated actions), and AP-26 (leaking secrets).
+- **Normative base:** The references upstream sauron cites here (`core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, and the `skills/_template/skill-name/SKILL.md` role source above) are sauron-internal files, not bundled in reviewer-harness; Sections 1-10 of this skill are the operative rules here.
+- **Anti-pattern gate:** Blocks AP-4 (over-permissive client), AP-9 (unvalidated actions), and AP-26 (no scope).
 
 ## 1. Intent (9 Dimensions)
 
@@ -63,7 +61,7 @@ Do NOT use when: the work is a React Native screen — native mobile builds are 
 | "Build this route in Next.js"                | YES   | Core trigger.                      |
 | "Fix client bloat and waterfalls"            | YES   | Core trigger.                      |
 | "/nextjs-principles"                         | YES   | Slash command trigger.             |
-| "Build a React Native screen"                | NO    | Route to `react-native-principles`.|
+| "Build a React Native screen"                | NO    | Not covered; no bundled skill.     |
 | "Tune our Postgres queries"                  | NO    | Out of scope for this skill.       |
 
 ## 3. Execution Workflow
@@ -98,6 +96,8 @@ Do NOT use when: the work is a React Native screen — native mobile builds are 
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Next.js Plan
 
@@ -106,6 +106,10 @@ Do NOT use when: the work is a React Native screen — native mobile builds are 
 - **Actions:** [Authorized contracts]
 - **Assets:** [Optimization notes]
 ```
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -139,6 +143,8 @@ Do NOT use when: the work is a React Native screen — native mobile builds are 
 
 ## 9. Portability Matrix
 
+Upstream sauron matrix, kept as written in the source; it describes the sauron repo, not reviewer-harness. Reviewer-harness bundles and syncs this skill to its 8 runtimes: claude, opencode, gemini, cline, freebuff, copilot, antigravity, qoder.
+
 | Runtime     | Status   | Notes                           |
 | ----------- | -------- | ------------------------------- |
 | Claude Code | verified | Direct slash command execution. |
@@ -166,15 +172,18 @@ Before reporting the task done, check each line against the actual work:
 
 ## Examples
 
-**Do:** "Our Next.js app fetches in effects and leaks secrets." — produce a plan with server-first boundaries, explicit cache rules, and authorized actions with server-only guards (the skill's own Section 10 example, kept verbatim in Rules).
+**Do:** "Our Next.js app fetches in effects and leaks secrets." - produce a plan with server-first boundaries, explicit cache rules, and authorized actions with server-only guards (the skill's own Section 10 example, kept verbatim in Rules).
 
 **Do not:** render client-first without boundary maps, or build backends unprompted (the under- and over-execution thresholds in Section 6 of Rules).
 
 ## Sources
 
-- Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its section headings, trigger matrices, validation gates, portability matrices, and anti-pattern ids.
+- Cloned from iging/sauron (MIT) - the Rules body above is the sauron skill text, including its section headings, trigger matrices, validation gates, portability matrices, and anti-pattern ids, with only the minimal localizations listed in the Changelog (1.0.1).
 - The skill's own normative base is sauron-internal (see Section 0 in Rules); no separate distillation from Next.js documentation is claimed here.
 
 ## Changelog
 
-- 1.0.0 — 2026-11-23 — Template retrofit; rules unchanged.
+- 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
+
+- 1.0.1 - 2026-11-24 - Truthfulness pass on the sauron clone. Localized Section 0: the normative base now states that the references upstream sauron cites (`core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, and the `skills/_template/skill-name/SKILL.md` role source) are sauron-internal files, not bundled in reviewer-harness, and that Sections 1-10 of this skill are the operative rules here. Aligned Section 0's gloss of AP-26 with this file's own Section 7 table ("no scope"), replacing the conflicting "leaking secrets" gloss. Aligned the frontmatter antiPatternsPrevented list with the IDs the body actually invokes (AP-4, AP-9, AP-26, AP-45): removed AP-1, AP-6, and AP-28, which the body never invokes, and added AP-45 from the Section 7 table. Reworded the Section 2 trigger matrix so a React Native screen is marked not covered with no bundled skill, instead of routing to `react-native-principles`, which is not in the reviewer-harness roster. Annotated Section 9 as the upstream sauron portability matrix and named reviewer-harness's 8 bundled runtimes as the actual portability surface. Replaced the em dashes in the house sections with hyphens. Version note: the reviewer-harness version of this skill is the frontmatter version (1.0.1); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
+- 1.0.0 - 2026-11-23 - Template retrofit; rules unchanged.

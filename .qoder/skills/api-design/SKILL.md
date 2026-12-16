@@ -187,6 +187,10 @@ export async function GET(req: NextRequest) {
 }
 ```
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ## 6. Validation Gate
 
 Run before approving API endpoint pull requests:
@@ -235,6 +239,8 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron — the entire body is preserved unchanged inside Rules above, including its headings.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 

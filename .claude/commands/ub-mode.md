@@ -97,8 +97,8 @@ The principle: every change follows **First Make it Work → Then Make it Right 
 
 ### Phase 3 — Practice
 
-21. **Keep a Log — keep a log of every action and the reason; report that log upon completion.**
-*Source: SKILL.md, "Keep a Log"*
+21. **Keep a Log — keep a log of every action and the reason in working notes; report summary lines only.** The log is internal: it is never dumped into chat on completion. The completion report gives what changed, the verification result, and anything pending — and shows code only when something was actually fixed or added. The full log is shown only when the user explicitly asks for it.
+*Source: SKILL.md, "Keep a Log"; reporting format adapted to the user's direct-to-the-point output rule (2026-12-16)*
 
 22. **Guard the Context Window — keep the main thread small; send the bulk elsewhere and keep the summary.**
 *Source: SKILL.md, "Guard the Context Window"*
@@ -108,6 +108,9 @@ The principle: every change follows **First Make it Work → Then Make it Right 
 
 24. **Commit and Push — commit often, in small ordered commits; each commit says why, what changed, and how you proved it; push to the main line at the end.**
 *Source: SKILL.md, "Commit and Push"*
+
+25. **Work silently; do not narrate execution.** During the work, give no step-by-step narration and no per-file progress text. Speak only when a blocker or error needs attention and in the final direct-to-the-point summary. A blocker/error message states only the blocker, its impact, and the decision or fix needed.
+*Source: project rule — the user's direct-to-the-point output requirement (2026-12-16); repeated execution text costs tokens*
 
 ### Thresholds — the only numbers the source gives
 - **CRAP < 10 per function** (rule 17).
@@ -121,6 +124,10 @@ The source names three quality-gate tools: **crapper**, **dryer**, **mutator** (
 
 Backend team = `ub-mode` + `safe-editing` (+ `api-security` for endpoints, `owasp-top10` for audits, `debug-first` for bugs).
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -130,7 +137,7 @@ Before reporting the task done, check each line against the actual work:
 - [ ] Duplication at similarity ≥ 0.8 is eliminated (rule 18)
 - [ ] Mutation survivors are killed and dead code is deleted (rule 19)
 - [ ] The fix addresses the root cause — no guard that only hides the crash (rule 14)
-- [ ] A log of actions and reasons is kept and reported on completion (rule 21)
+- [ ] A log of actions and reasons is kept in working notes; the completion report is summary lines only, code shown only for actual fixes/additions, execution silent except blockers and the final summary (rules 21, 25)
 
 ### Examples
 
@@ -147,6 +154,9 @@ Distilled from [unclebob/ub-mode](https://github.com/unclebob/ub-mode) — by Ro
 
 ### Changelog
 
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
+
+- 1.1.0 — 2026-12-16 — Output trim only: rule 21's log is now internal working notes with a summary-lines completion report (full log on request), and rule 25 adds silent execution. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
 Apply this playbook to the following: $ARGUMENTS

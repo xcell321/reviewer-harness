@@ -1,7 +1,7 @@
 ---
 name: mysql-principles
 description: Designs MySQL schemas, indexes, and transactions with InnoDB discipline for read-heavy workloads. Excludes PostgreSQL-specific tuning.
-version: 1.0.0
+version: 1.1.0
 department: database
 ownerAgent: gimli
 triggerCommand: /mysql-principles
@@ -97,6 +97,8 @@ Do NOT use when: the work is PostgreSQL query-planner tuning — `supabase-princ
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # MySQL Blueprint
 
@@ -105,6 +107,10 @@ Do NOT use when: the work is PostgreSQL query-planner tuning — `supabase-princ
 - **Transactions:** [Isolation levels with reasons]
 - **Migrations:** [Online alter plan with lock impact]
 ```
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -175,5 +181,7 @@ Before reporting the task done, check each line against the actual work:
 - The skill itself names MySQL 8.4 practice in its normative base (see Section 0 in Rules); no separate distillation from MySQL documentation is claimed here.
 
 ## Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

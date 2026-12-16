@@ -1,7 +1,7 @@
 ---
 name: brainstorming
 description: Find out what Edsiel actually wants — and why — before anything gets built. Ask before you build, lay out the approaches, write a design doc, and get his approval first. Nothing is built until he approves it.
-version: 1.0.0
+version: 1.2.0
 ---
 
 ## Skill: brainstorming
@@ -25,6 +25,8 @@ Do NOT use when: the task is a quick, clear change where everything that matters
 ### Rules
 
 Every rule below is distilled from obra/superpowers — `skills/brainstorming/SKILL.md` (cited per rule). Nothing here is invented — anything the source doesn't cover is labeled "general practice". Rules marked [Edsiel] are adaptations from his standing preferences, not from the source.
+
+**Output discipline [Edsiel]:** direct to the point — no process narration, no echo-back when his meaning is already clear, and code shown only when something was actually fixed or added (nothing is built in this skill, so normally no code at all); full detail only on explicit request.
 
 ### The hard gate — nothing gets built until he approves the design doc
 
@@ -50,8 +52,8 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 
 ### Your first message
 
-7. **Move the work forward in the first message, in about 200 words.** Echo his request back in your own words — what he wants, who it's for, why — so he can see whether you got its shape. Add what you found: how the relevant parts work today, what the change would touch, and anything he may not have considered (a constraint, a conflict, a cheaper path), said plainly. End with one line inviting corrections.
-*Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "Your First Message"*
+7. **Move the work forward in the first message, in about 100 words.** If his request is already clear, skip the echo-back and go straight to what you found and the open question. Echo his request back in your own words — what he wants, who it's for, why — only when your understanding is uncertain, so he can see whether you got its shape. Add what you found: how the relevant parts work today, what the change would touch, and anything he may not have considered (a constraint, a conflict, a cheaper path), said plainly. End with one line inviting corrections.
+*Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "Your First Message"; word budget and conditional echo-back adapted to the user's direct-to-the-point output rule (2026-12-16) [Edsiel]*
 
 8. **If he hasn't told you why, ask about that** — one open question in his own terms, with nothing to pick from. If he has told you why, and the request leaves open something whose answer would change what gets built, ask about the one that would change it most; when its choices can be named, sketch each concretely with what it trades off and which you'd pick.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "Your First Message"*
@@ -109,10 +111,10 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 
 ### Play it back
 
-24. **Play back as you go.** As soon as you understand one part well enough to describe it, describe that part back in about 200–300 words, then return to questions about the next part. Playback and questions alternate through the whole conversation; the last chunk covers whatever is left.
-*Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "Play It Back"*
+24. **Play back only when understanding is uncertain.** When a part is ambiguous or your reading of it could be wrong, describe that part back in about 100 words, then return to questions about the next part. When his meaning is already clear, skip the playback and move forward — no echo-back for its own sake.
+*Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "Play It Back"; conditional playback adapted to the user's direct-to-the-point output rule (2026-12-16) [Edsiel]*
 
-25. **Only what he said goes in as his.** Anything you filled in goes in as your proposal, with your reason. End each chunk by asking what's wrong or missing.
+25. **Only what he said goes in as his.** Anything you filled in goes in as your proposal, with your reason. End each playback chunk by asking what's wrong or missing.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "Play It Back"*
 
 26. **Before you send a chunk, check it:** does it describe something he'll look at — a page, a screen, a schedule, a printout? If so, put a text sketch next to the description. If the look itself is his to decide and he hasn't seen the visual companion offer yet, send the offer instead and hold the chunk for the next message. Once he's accepted, put a mockup next to the description.
@@ -162,6 +164,10 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 38. **"The spike works, I'll keep building on it"** — keeping it is a new request. Back through the gate.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "Red Flags"*
 
+### Output — artifact first
+
+**Artifact first.** From the moment work starts, output is the design/plan artifact itself, not talk about it. Text is only for questions that need the user's decision and for the approval gate; no narration, no process talk.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -175,7 +181,7 @@ Before reporting the task done, check each line against the actual work:
 
 ### Examples
 
-**Do:** echo the request back in your own words in about 200 words, add what you found in the project and what the change would touch, and end with one line inviting corrections.
+**Do:** when understanding is uncertain, echo the request back in about 100 words; add what you found in the project and what the change would touch, and end with one line inviting corrections. When the request is already clear, skip the echo and move forward.
 
 **Do not:** offer a menu of what he might want, or fill in sensible defaults without saying them out loud — a default he never heard is one he could not reject.
 
@@ -185,4 +191,7 @@ Before reporting the task done, check each line against the actual work:
 
 ### Changelog
 
+- 1.2.0 (2026-12-16) — Artifact-first output rule: from the moment work starts, output is the design/plan artifact itself, not talk about it; text only for decision questions and the approval gate. Work rules unchanged.
+
+- 1.1.0 — 2026-12-16 — Output trim only: first message about 100 words with echo-back only when understanding is uncertain (rule 7), playback only when understanding is uncertain at about 100 words (rule 24), and an output-discipline note (no process narration; code only on actual fix/add). Q&A and design-approval discipline unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
