@@ -974,6 +974,10 @@ function poke(el){
 ### Source
 - `assets/js/main.js:1371-1476`
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -998,6 +1002,8 @@ Before reporting the task done, check each line against the actual work:
 - Confetti palettes and timing values — general practice (derived from the portfolio's own accent color and durations).
 
 ### Changelog
+
+- 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
 - 1.0.0 — 2026-12-13 — Initial version (grouped widget skills, 22 recipes).

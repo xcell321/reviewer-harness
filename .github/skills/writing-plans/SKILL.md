@@ -123,6 +123,10 @@ Every rule below is distilled from obra/superpowers — `skills/writing-plans/SK
 19. **[Edsiel] The plan is written in English; the conversation around it is in Bisaya.** Keep the chat short and simple.
 *Source: general practice — Edsiel's standing preference (chat in Bisaya, technical content in English)*
 
+### Output — artifact first
+
+**Artifact first.** From the moment work starts, output is the design/plan artifact itself, not talk about it. Text is only for questions that need the user's decision and for the approval gate; no narration, no process talk.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -147,6 +151,8 @@ Before reporting the task done, check each line against the actual work:
 - Distilled from obra/superpowers — `skills/writing-plans/SKILL.md` (cited per rule in the Rules section). Rules marked [Edsiel] are adaptations from his standing preferences, not from the source.
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Artifact-first output rule: from the moment work starts, output is the design/plan artifact itself, not talk about it; text only for decision questions and the approval gate. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: the "Announce at the start" line is deleted; execution is silent until the handoff. Plan format and anti-transcript rules unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

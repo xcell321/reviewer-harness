@@ -124,6 +124,10 @@ The source names three quality-gate tools: **crapper**, **dryer**, **mutator** (
 
 Backend team = `ub-mode` + `safe-editing` (+ `api-security` for endpoints, `owasp-top10` for audits, `debug-first` for bugs).
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -149,6 +153,8 @@ Distilled from [unclebob/ub-mode](https://github.com/unclebob/ub-mode) — by Ro
 - Clean Code (Robert C. Martin): the book behind the discipline
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: rule 21's log is now internal working notes with a summary-lines completion report (full log on request), and rule 25 adds silent execution. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

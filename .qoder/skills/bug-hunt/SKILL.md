@@ -243,6 +243,10 @@ Low-confidence items (flagged for manual review):
 [List any bugs where your confidence was Medium or Low]
 ```
 
+### Output — findings first
+
+**Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
+
 ### Validation gate
 
 Before reporting the bug hunt done, check each line against the actual run:
@@ -269,6 +273,8 @@ Before reporting the bug hunt done, check each line against the actual run:
 - Reviewer-harness adaptation: four category-scoped Hunters in parallel, merge/dedupe with Found-by tags, and Skeptic sharding above 30 merged findings. The adapted workflow was tested on Agent HQ on 2026-12-16: 108 raw findings merged to 91, 14 disproved, and 77 confirmed (3 Critical, 30 Medium, 44 Low).
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Findings-first output rule: from the moment work starts, output is the findings themselves (counts first, then severity, file:line, evidence) with no narration or process talk around them. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: chat report is counts + Critical/Medium summary (Low, low-confidence, and dismissed findings in the report file), and execution is silent while agents run. Embedded Hunter/Skeptic/Referee prompts and their internal formats are unchanged — they are the verification mechanism. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-12-16 — Initial reviewer-harness version. Adapted danpeg/bug-hunt (MIT) from one Hunter to four category-scoped Hunters in parallel; added merge/dedupe, Skeptic sharding above 30 findings, house-template sections, and embedded Hunter/Skeptic/Referee prompts so every synced runtime receives the complete workflow.

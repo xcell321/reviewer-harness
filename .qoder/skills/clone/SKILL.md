@@ -34,6 +34,10 @@ Do NOT use when: the job is original design taste for a new page — `design-tas
 - Work silently; do not narrate execution. No step-by-step or per-section progress text — speak only when blocked (for example, the target cannot be fetched), on an error, and in the final summary.
 - If no browser or screenshot tooling is available in this environment, degrade honestly: run every check that does not need a rendered comparison (the measurement audit against the fetched styles and markup, the breakpoint check, the replaced-content audit) and state plainly in the report that the visual side-by-side was skipped — never imply it was done, and never report a visual match you did not actually see.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -56,6 +60,8 @@ Before reporting the task done, check each line against the actual work:
 No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: the measurement inventory goes to a file (never dumped into chat), the chat report stays the bounded cloned/replaced/unverified summary, and execution is silent. Measurement and validation requirements unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
