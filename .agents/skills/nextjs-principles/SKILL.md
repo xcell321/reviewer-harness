@@ -87,6 +87,8 @@ Do NOT use when: the work is a React Native screen (native mobile builds are out
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Next.js Plan
 
@@ -95,6 +97,10 @@ Do NOT use when: the work is a React Native screen (native mobile builds are out
 - **Actions:** [Authorized contracts]
 - **Assets:** [Optimization notes]
 ```
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -167,6 +173,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill's own normative base is sauron-internal (see Section 0 in Rules); no separate distillation from Next.js documentation is claimed here.
 
 ## Changelog
+
+- 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.1 - 2026-11-24 - Truthfulness pass on the sauron clone. Localized Section 0: the normative base now states that the references upstream sauron cites (`core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, and the `skills/_template/skill-name/SKILL.md` role source) are sauron-internal files, not bundled in reviewer-harness, and that Sections 1-10 of this skill are the operative rules here. Aligned Section 0's gloss of AP-26 with this file's own Section 7 table ("no scope"), replacing the conflicting "leaking secrets" gloss. Aligned the frontmatter antiPatternsPrevented list with the IDs the body actually invokes (AP-4, AP-9, AP-26, AP-45): removed AP-1, AP-6, and AP-28, which the body never invokes, and added AP-45 from the Section 7 table. Reworded the Section 2 trigger matrix so a React Native screen is marked not covered with no bundled skill, instead of routing to `react-native-principles`, which is not in the reviewer-harness roster. Annotated Section 9 as the upstream sauron portability matrix and named reviewer-harness's 8 bundled runtimes as the actual portability surface. Replaced the em dashes in the house sections with hyphens. Version note: the reviewer-harness version of this skill is the frontmatter version (1.0.1); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
 - 1.0.0 - 2026-11-23 - Template retrofit; rules unchanged.

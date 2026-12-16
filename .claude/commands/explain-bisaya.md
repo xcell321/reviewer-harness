@@ -44,6 +44,10 @@ Use everyday comparisons the user already knows:
 ### Quick glossary (English term → simple Bisaya)
 - bug = sayop sa code; deploy = i-live ang app; database = tipiganan sa data; API = paagi nga mag-storya ang duha ka app; cache = temporary nga kopya para paspas; migration = pagbalhin/pag-update sa database structure; test = pagsulay kung mo-gana ba gyud.
 
+### Output — summary only
+
+**Summary only.** This skill's output is the Bisaya summary itself — summary lines only, no narration around the work. Code/diff for anything fixed or added is shown by the working skill; this explanation never replaces it with a description.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -65,6 +69,8 @@ Before reporting the task done, check each line against the actual work:
 No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Summary-only output rule strengthened: the Bisaya summary never replaces shown code/diff with a description, and carries no narration around the work. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: changed files are named only when five or fewer or on request (otherwise count + areas), summary lines only. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

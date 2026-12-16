@@ -163,6 +163,10 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 38. **"The spike works, I'll keep building on it"** — keeping it is a new request. Back through the gate.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "Red Flags"*
 
+### Output — artifact first
+
+**Artifact first.** From the moment work starts, output is the design/plan artifact itself, not talk about it. Text is only for questions that need the user's decision and for the approval gate; no narration, no process talk.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -185,6 +189,8 @@ Before reporting the task done, check each line against the actual work:
 - Distilled from obra/superpowers — `skills/brainstorming/SKILL.md` (cited per rule in the Rules section). Rules marked [Edsiel] are adaptations from his standing preferences, not from the source.
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Artifact-first output rule: from the moment work starts, output is the design/plan artifact itself, not talk about it; text only for decision questions and the approval gate. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: first message about 100 words with echo-back only when understanding is uncertain (rule 7), playback only when understanding is uncertain at about 100 words (rule 24), and an output-discipline note (no process narration; code only on actual fix/add). Q&A and design-approval discipline unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

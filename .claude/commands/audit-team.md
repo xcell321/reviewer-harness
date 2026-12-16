@@ -90,6 +90,10 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 
 **8 — devops area agent brief:** "Audit the live shipping path of <repo> at <commit>. Read this skill first and apply it genuinely, not as a label: nodejs-quality — in particular the CI guidance in the 'Also apply' part of its DevOps Basics section. Check: CI is green on this exact commit (read the Actions/runs page, not the workflow file — a workflow file is not proof); tests really pass (pass count AND exit code AND the 'Errors' line); build, lint, and typecheck clean; migrations are idempotent and re-runnable (every CREATE has DROP IF EXISTS / IF NOT EXISTS / CREATE OR REPLACE); deploy config matches the live target; no secrets in the repo. Report-only — do not edit anything. Every finding: severity (Blocker/Warning/Suggestion), file:line or run URL, evidence, and what breaks in real use."
 
+### Output — findings first
+
+**Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -119,6 +123,8 @@ Before reporting the task done, check each line against the actual work:
 - Clean Code (safe-editing, ub-mode): Robert Martin — *Clean Code*
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Findings-first output rule: from the moment work starts, output is the findings themselves (counts first, then severity, file:line, evidence) with no narration or process talk around them. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: chat report is counts + Blockers/Warnings one line each (Suggestions and full evidence in the report file, no per-agent grouping in chat), and rule 9 adds silent execution. Findings evidence standard unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
