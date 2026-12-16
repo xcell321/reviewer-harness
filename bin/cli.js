@@ -415,7 +415,7 @@ function cmdValidate() {
   const { errors, warnings, ok } = validateConfig(config, {
     knownRuntimes: supportedRuntimes,
   });
-  // Bundled-store template gate (sauron-grade roadmap, Phase 2): the
+  // Bundled-store template gate (reviewer-harness roadmap, Phase 2): the
   // skills the harness ships must follow the house template, independent
   // of the project config being validated.
   const bundled = loadBundledSkills();
@@ -635,9 +635,9 @@ function cmdCommands() {
   }
 }
 
-// Mirrors sauron's `graph` wiring: a dynamic import keeps the engine
+// reviewer-harness `graph` wiring: a dynamic import keeps the engine
 // out of every other command's startup path. The target is the
-// positional path when given (`graph [path]`, sauron-style), else the
+// positional path when given (`graph [path]`), else the
 // --target directory (which defaults to the current directory).
 async function cmdGraph() {
   const graphTarget = sub ? resolve(process.cwd(), sub) : targetDir;
