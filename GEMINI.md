@@ -44,6 +44,10 @@ Do NOT use when: the change needed is not yet known — `debug-first` owns repro
 - If another file truly must change too, say why before doing it.
 - Afterwards, show the diff and describe in one sentence what changed.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -66,6 +70,8 @@ Before reporting the task done, check each line against the actual work:
 - No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -98,6 +104,10 @@ Do NOT use when: the work is reporting a finished change as done — `verify_bef
 - **Check config is alive (general practice).** Every config value, env var, flag, and setting the code reads must actually exist and be used. A setting nothing reads is dead config — flag it, don't assume it works.
 - **Record what you could not verify (general practice).** If a claim can't be checked (no access, no docs, no run), write it down as UNKNOWN with the reason. Never upgrade an unknown into a fact by rephrasing it.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -118,6 +128,8 @@ Before reporting the task done, check each line against the actual work:
 - No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -146,6 +158,10 @@ Do NOT use when: writing new features or planned refactors — `ub-mode` owns ch
 - Fix the **cause**, not the symptom — never hide it under a silent try/catch.
 - Verify afterwards: re-run the reproduction and confirm the error is gone.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -167,6 +183,8 @@ Before reporting the task done, check each line against the actual work:
 - No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -212,6 +230,10 @@ Use everyday comparisons the user already knows:
 ### Quick glossary (English term → simple Bisaya)
 - bug = sayop sa code; deploy = i-live ang app; database = tipiganan sa data; API = paagi nga mag-storya ang duha ka app; cache = temporary nga kopya para paspas; migration = pagbalhin/pag-update sa database structure; test = pagsulay kung mo-gana ba gyud.
 
+### Output — summary only
+
+**Summary only.** This skill's output is the Bisaya summary itself — summary lines only, no narration around the work. Code/diff for anything fixed or added is shown by the working skill; this explanation never replaces it with a description.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -233,6 +255,8 @@ Before reporting the task done, check each line against the actual work:
 No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Summary-only output rule strengthened: the Bisaya summary never replaces shown code/diff with a description, and carries no narration around the work. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: changed files are named only when five or fewer or on request (otherwise count + areas), summary lines only. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -268,6 +292,10 @@ Do NOT use when: the job is original design taste for a new page — `design-tas
 - Work silently; do not narrate execution. No step-by-step or per-section progress text — speak only when blocked (for example, the target cannot be fetched), on an error, and in the final summary.
 - If no browser or screenshot tooling is available in this environment, degrade honestly: run every check that does not need a rendered comparison (the measurement audit against the fetched styles and markup, the breakpoint check, the replaced-content audit) and state plainly in the report that the visual side-by-side was skipped — never imply it was done, and never report a visual match you did not actually see.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -290,6 +318,8 @@ Before reporting the task done, check each line against the actual work:
 No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: the measurement inventory goes to a file (never dumped into chat), the chat report stays the bounded cloned/replaced/unverified summary, and execution is silent. Measurement and validation requirements unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -426,6 +456,10 @@ Do NOT use when: the analysis is of a source repository you already have — use
 - Close an opened native session with `close_binary` when the investigation is complete (export an Evidence bundle first if the ledger must survive it). Report what was answered, what is partial, and what remains unknown — never describe a broad investigation as complete while required questions remain open.
 - Stay current: `rea update` for a global install (updates only the owning npm/Bun global; Bun needs 1.2.17+; metadata probes time out after 10 seconds; source checkouts and package-runner copies update through their own mechanism), or `npx rea-agents@latest setup` to refresh a package-runner registration, then restart the agent. Uninstall with `rea uninstall` (add `--purge-data` only when REA cache/state should also go).
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -450,6 +484,8 @@ Before reporting the task done, check each line against the actual work:
 No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -510,6 +546,10 @@ Apply these 17 rules to every endpoint. If a rule doesn't apply, say why.
 17. **If the browser talks to the database, the database is the authorization layer.** When clients query Supabase or Firebase directly there is no API layer left to check ownership (rule 2) — the database policies are the only check. Enable Row Level Security on every client-exposed table (enabled with no policies = deny-all, the safe default), scope policies to the caller (`auth.uid() = user_id`), and include WITH CHECK on INSERT/UPDATE policies so a user cannot write rows under someone else's ID. A table with RLS off, or a per-user table with a `using (true)` policy, is a launch blocker. The anon key is public by design — the policy is the lock — and the service_role key bypasses RLS entirely, so it never reaches a client (rule 15).
 *Source: Supabase documentation, "Row Level Security"; PostgreSQL documentation, "Row Security Policies".*
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -541,6 +581,8 @@ Before reporting the task done, check each line against the actual work:
 - Prevent committing secrets: https://github.com/awslabs/git-secrets
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 — 2026-11-13 — Added rules 15–17 ("Never trust the client"): public env-prefix secrets, mass assignment + server-side checkout pricing, RLS as the authorization layer. Effect-tested against a seeded vulnerable sample (baseline vs new audit).
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -594,6 +636,10 @@ Your product works when everything goes right. The real test is what it does whe
 - Losing user input on error, expiry, or navigation.
 - Dead-end "no results" with no suggestions.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -618,6 +664,8 @@ Before reporting the task done, check each line against the actual work:
 - The 10-state list: Strategy Fox — "10 UX States" reel. The states above match its list and order; the reel is the list's origin. No citable article or repo publishes the list, so the per-state guidance in this skill is general practice.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -656,6 +704,10 @@ The OWASP Top 10 is the industry-standard list of the most critical web security
 9. **Logging & Monitoring Failures.** Breaches go undetected. Fix: log auth events, input validation failures, and access-control denials; alert on anomalies; retain logs securely. *Source: https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/*
 10. **Server-Side Request Forgery (SSRF).** App fetches attacker-chosen URLs. Fix: validate and whitelist URLs; block internal network access; disable unused URL schemas. *Source: https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/*
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -682,6 +734,8 @@ Before reporting the task done, check each line against the actual work:
 - Practice: https://github.com/juice-shop/juice-shop
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -772,6 +826,10 @@ Source: general practice (GSAP community conventions)
 - Ignoring `prefers-reduced-motion` (accessibility failure).
 - Bounce/elastic easings on serious UI (save for playful contexts only).
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -793,6 +851,8 @@ Before reporting the task done, check each line against the actual work:
 *Distilled from [GSAP (GreenSock Animation Platform)](https://github.com/greensock/GSAP) — the industry-standard JavaScript animation library (90k+ stars, used on 12M+ sites). Every rule below cites its GSAP source.*
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -1295,6 +1355,10 @@ Large, heavily-blurred radial-gradient circles float slowly behind content, givi
 ### Source
 - `assets/css/style.css` (hero/background `orb` rules, ~`320-340`)
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -1318,6 +1382,8 @@ Before reporting the task done, check each line against the actual work:
 - Easing and `from`-only keyframe conventions — general practice (the overshoot curve `cubic-bezier(.3,1.4,.5,1)` and the `.open`/`.closing` class pattern are the file's own conventions).
 
 ### Changelog
+
+- 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
 - 1.0.0 — 2026-12-13 — Initial version (grouped entrance skills, 13 recipes).
@@ -1710,6 +1776,10 @@ Small, fast, compositor-friendly hovers done in pure CSS `transition` + `:hover`
 ### Source
 - `assets/css/style.css:36-143,200-208,306-315,378-389,712-715,728-738`
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -1733,6 +1803,8 @@ Before reporting the task done, check each line against the actual work:
 - Hover micro-interaction timings (150–300ms, ease-out) — general practice.
 
 ### Changelog
+
+- 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
 - 1.0.0 — 2026-12-13 — Initial version (grouped hover skills, 7 recipes).
@@ -2280,6 +2352,10 @@ Object.keys(byId).forEach(id=>{const el=document.getElementById(id); if(el)io.ob
 - `assets/css/style.css:23-43`
 - `assets/js/main.js:110-124,170-223`
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -2304,6 +2380,8 @@ Before reporting the task done, check each line against the actual work:
 - The GSAP ScrollTrigger comparison in the parallax recipe is an analogy only, not a source.
 
 ### Changelog
+
+- 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
 - 1.0.0 — 2026-12-13 — Initial version (grouped scroll skills, 10 recipes).
@@ -3280,6 +3358,10 @@ function poke(el){
 ### Source
 - `assets/js/main.js:1371-1476`
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -3304,6 +3386,8 @@ Before reporting the task done, check each line against the actual work:
 - Confetti palettes and timing values — general practice (derived from the portfolio's own accent color and durations).
 
 ### Changelog
+
+- 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
 - 1.0.0 — 2026-12-13 — Initial version (grouped widget skills, 22 recipes).
@@ -3491,6 +3575,10 @@ document.querySelector('#chat-button').addEventListener('click', async () => {
 - Run Lighthouse before and after — LCP, CLS, and INP should improve or stay green.
 - General practice: test on a mid-range Android device, not just desktop Chrome.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -3512,6 +3600,8 @@ Before reporting the task done, check each line against the actual work:
 Distilled from [Front-End Checklist](https://github.com/thedaviddias/Front-End-Checklist) (`thedaviddias/Front-End-Checklist`) — the open-source frontend quality system with 385 quality-gated rules. Every rule below cites its source rule.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -3599,6 +3689,8 @@ Do NOT use when: the work is backend API design (out of scope for this skill, pe
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Flutter Plan
 
@@ -3608,6 +3700,10 @@ Do NOT use when: the work is backend API design (out of scope for this skill, pe
 ```
 
 Output discipline: work silently, no step-by-step narration. The plan is the 3-bullet summary above; show code only when something was actually fixed or added; full detail (widget tree, state map, channel contracts) only for new screens or on explicit request.
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -3680,6 +3776,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill itself names Flutter Riverpod 3 practice in its normative base (see Section 0 in Rules); no separate distillation from Flutter documentation is claimed here.
 
 ## Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 - 2026-12-16 - Output trim only (localization, same class as 1.0.1/1.0.2): the plan is a 3-bullet summary (widgets, state, channels) and the widget tree is shown only for new screens or on request; execution is silent and code is shown only when something was actually fixed or added; full detail on explicit request. No widget, state, or channel rule was weakened. Reason: repeated execution text and verbose reports cost too many tokens. Version note: the reviewer-harness version of this skill is the frontmatter version (1.1.0); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
 - 1.0.2 - 2026-11-24 - Localized the Section 2 trigger matrix: the "Publish to both app stores now" row now reads "Not covered; no bundled skill." instead of naming a release flow as the owner, a flow that is not bundled in reviewer-harness and contradicted the When to use note localized in 1.0.1 (app store publishing is out of scope and no bundled skill covers it). Also updated the Sources pointer above to cite this entry alongside 1.0.1. No other body content changed. Version note: the reviewer-harness version of this skill is the frontmatter version (1.0.2); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
@@ -3770,6 +3868,8 @@ Do NOT use when: the work is a React Native screen (native mobile builds are out
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Next.js Plan
 
@@ -3778,6 +3878,10 @@ Do NOT use when: the work is a React Native screen (native mobile builds are out
 - **Actions:** [Authorized contracts]
 - **Assets:** [Optimization notes]
 ```
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -3850,6 +3954,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill's own normative base is sauron-internal (see Section 0 in Rules); no separate distillation from Next.js documentation is claimed here.
 
 ## Changelog
+
+- 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.1 - 2026-11-24 - Truthfulness pass on the sauron clone. Localized Section 0: the normative base now states that the references upstream sauron cites (`core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, and the `skills/_template/skill-name/SKILL.md` role source) are sauron-internal files, not bundled in reviewer-harness, and that Sections 1-10 of this skill are the operative rules here. Aligned Section 0's gloss of AP-26 with this file's own Section 7 table ("no scope"), replacing the conflicting "leaking secrets" gloss. Aligned the frontmatter antiPatternsPrevented list with the IDs the body actually invokes (AP-4, AP-9, AP-26, AP-45): removed AP-1, AP-6, and AP-28, which the body never invokes, and added AP-45 from the Section 7 table. Reworded the Section 2 trigger matrix so a React Native screen is marked not covered with no bundled skill, instead of routing to `react-native-principles`, which is not in the reviewer-harness roster. Annotated Section 9 as the upstream sauron portability matrix and named reviewer-harness's 8 bundled runtimes as the actual portability surface. Replaced the em dashes in the house sections with hyphens. Version note: the reviewer-harness version of this skill is the frontmatter version (1.0.1); the Version 2.0.0 declared in Section 8 is the upstream sauron version of the source text.
 - 1.0.0 - 2026-11-23 - Template retrofit; rules unchanged.
@@ -4118,6 +4224,10 @@ Every rule below is distilled from donnemartin/system-design-primer (cited per r
 - CAP theorem revisited: https://robertgreiner.com/cap-theorem-revisited/
 - Node.js best practices (rate limiting, APM): https://github.com/goldbergyoni/nodebestpractices
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -4148,6 +4258,8 @@ Every rule cites its source inline (the *Source:* line under each rule).
 - Node.js best practices (rate limiting, APM): https://github.com/goldbergyoni/nodebestpractices
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -4556,6 +4668,10 @@ Every rule below is distilled from a reputable open-source repo (cited per rule)
 - Graceful shutdown in Node: https://github.com/goldbergyoni/nodebestpractices/tree/master/sections/docker
 - Semantic versioning: https://semver.org/
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -4585,6 +4701,8 @@ Every rule cites its source inline (the *Source:* line under each rule).
 - Semantic versioning: https://semver.org/
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -4676,6 +4794,10 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 
 **8 — devops area agent brief:** "Audit the live shipping path of <repo> at <commit>. Read this skill first and apply it genuinely, not as a label: nodejs-quality — in particular the CI guidance in the 'Also apply' part of its DevOps Basics section. Check: CI is green on this exact commit (read the Actions/runs page, not the workflow file — a workflow file is not proof); tests really pass (pass count AND exit code AND the 'Errors' line); build, lint, and typecheck clean; migrations are idempotent and re-runnable (every CREATE has DROP IF EXISTS / IF NOT EXISTS / CREATE OR REPLACE); deploy config matches the live target; no secrets in the repo. Report-only — do not edit anything. Every finding: severity (Blocker/Warning/Suggestion), file:line or run URL, evidence, and what breaks in real use."
 
+### Output — findings first
+
+**Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -4705,6 +4827,8 @@ Before reporting the task done, check each line against the actual work:
 - Clean Code (safe-editing, ub-mode): Robert Martin — *Clean Code*
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Findings-first output rule: from the moment work starts, output is the findings themselves (counts first, then severity, file:line, evidence) with no narration or process talk around them. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: chat report is counts + Blockers/Warnings one line each (Suggestions and full evidence in the report file, no per-agent grouping in chat), and rule 9 adds silent execution. Findings evidence standard unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -4949,6 +5073,10 @@ Low-confidence items (flagged for manual review):
 [List any bugs where your confidence was Medium or Low]
 ```
 
+### Output — findings first
+
+**Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
+
 ### Validation gate
 
 Before reporting the bug hunt done, check each line against the actual run:
@@ -4975,6 +5103,8 @@ Before reporting the bug hunt done, check each line against the actual run:
 - Reviewer-harness adaptation: four category-scoped Hunters in parallel, merge/dedupe with Found-by tags, and Skeptic sharding above 30 merged findings. The adapted workflow was tested on Agent HQ on 2026-12-16: 108 raw findings merged to 91, 14 disproved, and 77 confirmed (3 Critical, 30 Medium, 44 Low).
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Findings-first output rule: from the moment work starts, output is the findings themselves (counts first, then severity, file:line, evidence) with no narration or process talk around them. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: chat report is counts + Critical/Medium summary (Low, low-confidence, and dismissed findings in the report file), and execution is silent while agents run. Embedded Hunter/Skeptic/Referee prompts and their internal formats are unchanged — they are the verification mechanism. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-12-16 — Initial reviewer-harness version. Adapted danpeg/bug-hunt (MIT) from one Hunter to four category-scoped Hunters in parallel; added merge/dedupe, Skeptic sharding above 30 findings, house-template sections, and embedded Hunter/Skeptic/Referee prompts so every synced runtime receives the complete workflow.
@@ -5101,6 +5231,10 @@ The source names three quality-gate tools: **crapper**, **dryer**, **mutator** (
 
 Backend team = `ub-mode` + `safe-editing` (+ `api-security` for endpoints, `owasp-top10` for audits, `debug-first` for bugs).
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -5126,6 +5260,8 @@ Distilled from [unclebob/ub-mode](https://github.com/unclebob/ub-mode) — by Ro
 - Clean Code (Robert C. Martin): the book behind the discipline
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: rule 21's log is now internal working notes with a summary-lines completion report (full log on request), and rule 25 adds silent execution. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -5225,6 +5361,10 @@ Do NOT use when: the request changes behavior (that is a feature or fix task, be
 13. **Work silently; do not narrate execution.** During baseline, mapping, execution, and verification, give no step-by-step narration and no per-file progress text. Speak only at the Step 3 approval gate, when a blocker or error needs attention, and in the final direct-to-the-point summary. A blocker/error message states only the blocker, its impact, and the decision or fix needed.
 *Source: project rule — the user's direct-to-the-point output requirement; repeated execution text costs tokens*
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting a refactor done, confirm each item:
@@ -5255,6 +5395,8 @@ Final: Done — 1 file split into 4 responsibility modules. Verification: tests 
 - Rules 3, 11 (React/PHP parts) are labeled general practice where they appear; rules 6, 12, and 13 are project rules set by the user.
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 (2026-12-16) — Trimmed output to direct-to-the-point summaries: proposals and final reports now give change counts, verification result, and pending decisions only, with folder trees, moves tables, per-file/per-function listings, and line numbers reserved for an explicitly requested full report. Execution is silent by default — no step-by-step or per-file narration; the agent speaks only at the approval gate, on a blocker/error, and in the final summary. Reason: the previous mandatory report format and repeated execution text cost too many tokens.
 - 1.0.0 (2026-11-17) — Initial release: five-step gated workflow (baseline → map → propose → execute → verify), Fowler smell → move table, per-stack structure targets, and the mandatory report format (folder tree + moves table + verification line). Effect-tested on a seeded mixed-concern sample: baseline 6/6 tests, reorganized into data/pricing/format/receipt modules, 6/6 after, test file byte-identical.
@@ -5393,6 +5535,10 @@ Do NOT use when: the job is component state behaviour — `ux-edge-states` owns 
 - Installed on Edsiel's PC via `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"`; location `~/.claude/skills/design-taste-frontend` (needed manual copy from `~/.agents/skills/`).
 - Paired with ui-ux-pro-max for the anti-slop check in DevPilotAI UI audits (since 2026-10-31).
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -5418,6 +5564,8 @@ The two library files are vendored verbatim in this repo at `skills/frontend/lib
 - Skill file: https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -5512,6 +5660,10 @@ Pre-delivery checklist: process (relevant searches only; re-read quick-reference
 - First full DevPilotAI audit scored 8.4/10 (history, not a source rule).
 - Output discipline: work silently, no step-by-step narration. The chat report is direct to the point — counts per category plus CRITICAL/HIGH failures named by guideline ID; the full failed-guideline list goes in a report file, shown in chat only on request. Show code only when something was actually fixed or added.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -5538,6 +5690,8 @@ Distilled from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlev
 - Pro rules + checklist: https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/.claude/skills/ui-ux-pro-max/references/pro-rules.md
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: chat report is counts per category + CRITICAL/HIGH failures by ID (full failed list in the report file), and execution is silent. The 222 guidelines and audit order are unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -5684,6 +5838,10 @@ Source: [package.json](https://github.com/Ashutoshx7/VengeanceUI/blob/main/packa
 - Before recommending a component, check the project's stack. Recommending `aurora-hero` for a vanilla HTML page without flagging the React requirement is a miss.
 - For Edsiel's React projects (DevPilotAI web app, Next.js work), the components apply directly.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -5705,6 +5863,8 @@ Before reporting the task done, check each line against the actual work:
 *Distilled from [VengeanceUI](https://github.com/Ashutoshx7/VengeanceUI) (Ashutoshx7, MIT licensed, backed by the Vercel Open Source Program) — 79 animated React/Next.js components. Counts re-verified against live `components-catalog.ts` 2026-11-10 (was 77 at clone HEAD `298075b`; Buttons +1, Layout & Cards +1 since). Every rule below cites its repo source.*
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -5868,6 +6028,10 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 38. **"The spike works, I'll keep building on it"** — keeping it is a new request. Back through the gate.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "Red Flags"*
 
+### Output — artifact first
+
+**Artifact first.** From the moment work starts, output is the design/plan artifact itself, not talk about it. Text is only for questions that need the user's decision and for the approval gate; no narration, no process talk.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -5890,6 +6054,8 @@ Before reporting the task done, check each line against the actual work:
 - Distilled from obra/superpowers — `skills/brainstorming/SKILL.md` (cited per rule in the Rules section). Rules marked [Edsiel] are adaptations from his standing preferences, not from the source.
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Artifact-first output rule: from the moment work starts, output is the design/plan artifact itself, not talk about it; text only for decision questions and the approval gate. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: first message about 100 words with echo-back only when understanding is uncertain (rule 7), playback only when understanding is uncertain at about 100 words (rule 24), and an output-discipline note (no process narration; code only on actual fix/add). Q&A and design-approval discipline unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -6014,6 +6180,10 @@ Every rule below is distilled from obra/superpowers — `skills/writing-plans/SK
 19. **[Edsiel] The plan is written in English; the conversation around it is in Bisaya.** Keep the chat short and simple.
 *Source: general practice — Edsiel's standing preference (chat in Bisaya, technical content in English)*
 
+### Output — artifact first
+
+**Artifact first.** From the moment work starts, output is the design/plan artifact itself, not talk about it. Text is only for questions that need the user's decision and for the approval gate; no narration, no process talk.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -6038,6 +6208,8 @@ Before reporting the task done, check each line against the actual work:
 - Distilled from obra/superpowers — `skills/writing-plans/SKILL.md` (cited per rule in the Rules section). Rules marked [Edsiel] are adaptations from his standing preferences, not from the source.
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Artifact-first output rule: from the moment work starts, output is the design/plan artifact itself, not talk about it; text only for decision questions and the approval gate. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: the "Announce at the start" line is deleted; execution is silent until the handoff. Plan format and anti-transcript rules unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -6068,6 +6240,10 @@ Do NOT use when: the user wants the link written *into* a note — that is editi
 6. **One edge per ordered pair.** If two proposals compete, keep the higher-confidence one with the sharper rationale. Source: reviewer-harness `lib/memory.js` (duplicate handling in `validateInferred`).
 7. **After writing the file, run `reviewer memory index` and report back from `memory/REPORT.md`** — how many inferred edges were accepted, which were rejected and why, and which landed under "Surprising connections". Never report proposals as accepted before the index run proves it. Source: general practice (the harness's verification standard: report only what was run and observed).
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -6097,6 +6273,8 @@ Before reporting the task done, check each line against the actual work:
 - Rules 4 and 7 are labeled general practice where they appear — no source publishes them.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-17 — Initial version under the house template (Graphify/ICM Phase 2).
 
@@ -6203,6 +6381,10 @@ The superpowers agent runs FIRST (it writes the fix plan). The nine fixers run i
 
 **11 — verification fixer brief:** "Verify the fixes in <fix run> on <repo> at <commit>, and fix what verification catches. Read these skills first and apply them genuinely, not as labels: verify_before_done (including its merged provider-claims and publish-surface sections), instruction_registers, playwright-cli. Re-check every fix: is the changed code defined AND called (or imported and used)? Re-run every affected suite after every change — do not reuse a passing result from before the change. Treat a mock pass as logic-only evidence. Get remote evidence (a pushed SHA exists on origin) before calling anything pushed. Name the target register (the agent's own workspace vs the reviewer-harness repo) and the action register (plan vs build) before touching anything; ask exactly one clarifying question when they are ambiguous. Where a fix touches a provider claim, check the live source first and quote it; where it touches a published version, check each surface in order (commit/tag, registry, installed file) and name the version on each. Where a fix touches a web UI and the app can be run (dev server or deployed URL), drive the changed flow with playwright-cli: snapshot, perform the flow, screenshot the result, and where practical leave a passing Playwright spec as the evidence; if the app cannot be run, state that and label the UI fix unverified-at-runtime. Fix what verification catches, then re-verify your own fix. Never present a guess as done — label untested work as untested and name what remains. Every result: fix file:line, what you checked, the evidence, and what you fixed if anything."
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -6239,6 +6421,8 @@ Before reporting the task done, check each line against the actual work:
 - verify_before_done (incl. its merged verify_provider_claims and verify_publish_install_surface sections), instruction_registers: reviewer-harness skills, distilled from the user's recurring work (daily skill-review loop) — no external source
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: per-agent action logs are no longer reported (commits are the record), the merged chat report is counts + gate results + pending with per-fix evidence in the report file, and rule 11 adds silent execution. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -6403,6 +6587,10 @@ The standalone `verify_publish_install_surface` skill was merged into this skill
 
 - Batch related changes into one publish when the user must run the full update chain, so one verification round covers all of them.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -6428,6 +6616,8 @@ Before reporting the task done, check each line against the actual work:
 - Merged 2026-11-13 from `verify_publish_install_surface` — its rules are preserved unchanged in the Rules section above.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -6481,6 +6671,10 @@ Do NOT use when: the target and the action are already explicit and unambiguous 
 
 - Confirm the corrected register back and update memory when the user corrects a register, so the next turn starts from the right target.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -6502,6 +6696,8 @@ Before reporting the task done, check each line against the actual work:
 No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -7012,6 +7208,10 @@ See `references/pr-attachments.md` for alt text, inline references, size limits 
 * **Attaching screenshots and videos to pull requests** `references/pr-attachments.md`
 * **Inspecting element attributes** `references/element-attributes.md`
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -7034,6 +7234,8 @@ Before reporting the task done, check each line against the actual work:
 No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -7130,6 +7332,8 @@ Do NOT use when: the work is a read-only SQL query or report, or application bus
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 ## Schema Changes
 
@@ -7144,6 +7348,10 @@ Do NOT use when: the work is a read-only SQL query or report, or application bus
 - Destructive operations: [PENDING APPROVAL | APPROVED | NOT APPLICABLE]
 - Multi-phase plan: [none | phases listed]
 ```
+
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -7258,6 +7466,8 @@ The standalone `zero-downtime-table-partitioning` skill (iging/sauron, MIT) was 
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Partitioning Migration Pack
 
@@ -7355,6 +7565,8 @@ Before reporting the task done, check each line against the actual work:
 
 ### Changelog
 
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
+
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
 # Elasticsearch Patterns
@@ -7441,6 +7653,8 @@ Do NOT use when: the work is administering a logging cluster or log shipping pip
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Elasticsearch Blueprint
 
@@ -7449,6 +7663,10 @@ Do NOT use when: the work is administering a logging cluster or log shipping pip
 - **Queries:** [Bool DSL with filter and boost notes]
 - **Relevance:** [Sample grading results]
 ```
+
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -7518,6 +7736,8 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged. Its own normative base also names Elasticsearch relevance practice, as recorded inside Rules.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -7605,6 +7825,8 @@ Do NOT use when: the work is building native mobile screens or running custom au
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Firebase Blueprint
 
@@ -7613,6 +7835,10 @@ Do NOT use when: the work is building native mobile screens or running custom au
 - **Security:** [App Check plus service accounts]
 - **Cost:** [Read and write model per screen]
 ```
+
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -7681,6 +7907,8 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its own normative-base references.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -7768,6 +7996,8 @@ Do NOT use when: the work is migrating relational tables to MongoDB or other rel
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # MongoDB Blueprint
 
@@ -7776,6 +8006,10 @@ Do NOT use when: the work is migrating relational tables to MongoDB or other rel
 - **Pipelines:** [Stage-ordered aggregations]
 - **Transactions:** [Multi-document notes]
 ```
+
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -7845,6 +8079,8 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged. Its own normative base also names MongoDB data modeling practice, as recorded inside Rules.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -7932,6 +8168,8 @@ Do NOT use when: the work is PostgreSQL query-planner tuning — `supabase-princ
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # MySQL Blueprint
 
@@ -7940,6 +8178,10 @@ Do NOT use when: the work is PostgreSQL query-planner tuning — `supabase-princ
 - **Transactions:** [Isolation levels with reasons]
 - **Migrations:** [Online alter plan with lock impact]
 ```
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -8010,6 +8252,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill itself names MySQL 8.4 practice in its normative base (see Section 0 in Rules); no separate distillation from MySQL documentation is claimed here.
 
 ## Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -8097,6 +8341,8 @@ Do NOT use when: the work is database server administration (out of scope in the
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # ORM Blueprint
 
@@ -8105,6 +8351,10 @@ Do NOT use when: the work is database server administration (out of scope in the
 - **Queries:** [Hot path samples with batching notes]
 - **Migrations:** [Reviewable diff plan]
 ```
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -8175,6 +8425,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill itself names TypeScript ORM practice in its normative base (see Section 0 in Rules); no separate distillation from Prisma or Drizzle documentation is claimed here.
 
 ## Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -8262,6 +8514,8 @@ Do NOT use when: the work needs multi-writer clusters or a Postgres fleet — Po
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # SQLite Plan
 
@@ -8270,6 +8524,10 @@ Do NOT use when: the work needs multi-writer clusters or a Postgres fleet — Po
 - **Replicas:** [Topology with writer funnel]
 - **Exit:** [Postgres graduation triggers]
 ```
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -8338,6 +8596,8 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its section headings, trigger matrices, validation gates, portability matrices, and anti-pattern ids.
 
 ## Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -8426,6 +8686,8 @@ Do NOT use when: the work is a MySQL schema — `mysql-principles` owns that; Mo
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Supabase Blueprint
 
@@ -8434,6 +8696,10 @@ Do NOT use when: the work is a MySQL schema — `mysql-principles` owns that; Mo
 - **Functions:** [Edge boundaries with secret scope]
 - **Storage:** [Bucket policies and realtime rules]
 ```
+
+## Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -8541,6 +8807,8 @@ The standalone `postgres-query-planner-optimization` skill (iging/sauron, MIT) w
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # Planner Optimization Report
 
@@ -8642,6 +8910,8 @@ The last five items restate the merged query-planner section's own validation ga
 
 ## Changelog
 
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
+
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
 # PHP Principles
@@ -8730,6 +9000,8 @@ Do NOT use when: the job is a frontend UI build — use `design-taste-frontend` 
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # PHP Plan
 
@@ -8738,6 +9010,10 @@ Do NOT use when: the job is a frontend UI build — use `design-taste-frontend` 
 - **Security:** [Floors per surface]
 - **Performance:** [Streaming and cache notes]
 ```
+
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -8806,6 +9082,8 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron (the sauron harness by iging); the Rules above are its text, unchanged.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
@@ -8993,6 +9271,10 @@ export async function GET(req: NextRequest) {
 }
 ```
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ## 6. Validation Gate
 
 Run before approving API endpoint pull requests:
@@ -9041,5 +9323,7 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron — the entire body is preserved unchanged inside Rules above, including its headings.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
