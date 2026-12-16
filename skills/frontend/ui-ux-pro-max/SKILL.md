@@ -1,7 +1,7 @@
 ---
 name: ui-ux-pro-max
 description: Full UI/UX audit and fix planning distilled from nextlevelbuilder/ui-ux-pro-max-skill — 222 checkable UX guidelines across 10 priority categories, plus the design-system workflow and pre-delivery checklist. Use when auditing a UI systematically, planning prioritized fixes, or building a new page/project design system.
-version: 1.1.0
+version: 1.2.0
 ---
 
 ## Skill: ui-ux-pro-max
@@ -95,6 +95,10 @@ Pre-delivery checklist: process (relevant searches only; re-read quick-reference
 - First full DevPilotAI audit scored 8.4/10 (history, not a source rule).
 - Output discipline: work silently, no step-by-step narration. The chat report is direct to the point — counts per category plus CRITICAL/HIGH failures named by guideline ID; the full failed-guideline list goes in a report file, shown in chat only on request. Show code only when something was actually fixed or added.
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -121,6 +125,8 @@ Distilled from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlev
 - Pro rules + checklist: https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/.claude/skills/ui-ux-pro-max/references/pro-rules.md
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 — 2026-12-16 — Output trim only: chat report is counts per category + CRITICAL/HIGH failures by ID (full failed list in the report file), and execution is silent. The 222 guidelines and audit order are unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

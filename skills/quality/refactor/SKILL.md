@@ -1,7 +1,7 @@
 ---
 name: refactor
 description: Dedicated reorganization pass over an existing project — split oversized files, separate mixed concerns (UI / logic / data), and arrange files into a clear folder structure WITHOUT changing behavior. Use when the user runs /refactor or asks to reorganize, restructure, or clean up a project's files and folders.
-version: 1.1.0
+version: 1.2.0
 ---
 
 ## Skill: refactor
@@ -99,6 +99,10 @@ Do NOT use when: the request changes behavior (that is a feature or fix task, be
 13. **Work silently; do not narrate execution.** During baseline, mapping, execution, and verification, give no step-by-step narration and no per-file progress text. Speak only at the Step 3 approval gate, when a blocker or error needs attention, and in the final direct-to-the-point summary. A blocker/error message states only the blocker, its impact, and the decision or fix needed.
 *Source: project rule — the user's direct-to-the-point output requirement; repeated execution text costs tokens*
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
 ### Validation gate
 
 Before reporting a refactor done, confirm each item:
@@ -129,6 +133,8 @@ Final: Done — 1 file split into 4 responsibility modules. Verification: tests 
 - Rules 3, 11 (React/PHP parts) are labeled general practice where they appear; rules 6, 12, and 13 are project rules set by the user.
 
 ### Changelog
+
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.1.0 (2026-12-16) — Trimmed output to direct-to-the-point summaries: proposals and final reports now give change counts, verification result, and pending decisions only, with folder trees, moves tables, per-file/per-function listings, and line numbers reserved for an explicitly requested full report. Execution is silent by default — no step-by-step or per-file narration; the agent speaks only at the approval gate, on a blocker/error, and in the final summary. Reason: the previous mandatory report format and repeated execution text cost too many tokens.
 - 1.0.0 (2026-11-17) — Initial release: five-step gated workflow (baseline → map → propose → execute → verify), Fowler smell → move table, per-stack structure targets, and the mandatory report format (folder tree + moves table + verification line). Effect-tested on a seeded mixed-concern sample: baseline 6/6 tests, reorganized into data/pricing/format/receipt modules, 6/6 after, test file byte-identical.
