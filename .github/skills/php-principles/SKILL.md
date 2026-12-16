@@ -89,6 +89,8 @@ Do NOT use when: the job is a frontend UI build — use `design-taste-frontend` 
 
 ## 4. Output Specification
 
+The blueprint below is the approval-gate summary only. Once approved, output is code — the actual code/diff, never a description of it (see Output — code first).
+
 ```markdown
 # PHP Plan
 
@@ -97,6 +99,10 @@ Do NOT use when: the job is a frontend UI build — use `design-taste-frontend` 
 - **Security:** [Floors per surface]
 - **Performance:** [Streaming and cache notes]
 ```
+
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
 ## 5. Validation Gate
 
@@ -165,6 +171,8 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron (the sauron harness by iging); the Rules above are its text, unchanged.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 
