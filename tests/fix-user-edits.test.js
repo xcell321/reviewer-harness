@@ -38,3 +38,12 @@ test("B: newest own refactor.md (v2) is restored on remove, v1 kept", () => {
   assert.equal(readFileSync(cmd, "utf8"), "# Mine v2\n");
   assert.equal(readFileSync(cmd + ".pre-harness.1", "utf8"), "# Mine v1\n");
 });
+
+test("C: line appended, remove with no sync in between, line preserved", () => {
+  const dir = tempDir(); initFull(dir);
+  const cmd = join(dir, ".claude", "commands", "refactor.md");
+  appendFileSync(cmd, "\nMY OWN LINE\n");
+  removeRefactor(dir);
+  assert.equal(existsSync(cmd), true);
+  assert.match(readFileSync(cmd, "utf8"), /MY OWN LINE/);
+});
