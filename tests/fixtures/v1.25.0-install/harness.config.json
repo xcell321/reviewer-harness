@@ -1,0 +1,24 @@
+{
+  "name": "fixture-project",
+  "problem": "Rules keep getting broken.",
+  "rules": [
+    "Never break a rule.",
+    "Verify before claiming done."
+  ],
+  "runtimes": [
+    "opencode",
+    "claude",
+    "gemini",
+    "cline",
+    "freebuff",
+    "copilot",
+    "antigravity",
+    "qoder"
+  ],
+  "skills": [
+    "refactor",
+    "safe-editing",
+    "no-hallucination"
+  ],
+  "version": "1.25.0"
+}
