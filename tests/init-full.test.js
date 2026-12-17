@@ -147,8 +147,9 @@ test("initFull: React project gets EVERYTHING, adapted", () => {
 
   // Skill files on disk — one per bundled skill, organized into the
   // same category folders as the store (fix-team under workflow/).
+  // references/ files travel with their skill but are not skills.
   const skillFiles = readdirSync(join(dir, "skills"), { recursive: true }).filter((f) =>
-    String(f).endsWith(".md")
+    String(f).endsWith(".md") && !String(f).split(/[\\/]/).includes("references")
   );
   assert.equal(skillFiles.length, bundledSkills.length);
   assert.ok(existsSync(join(dir, "skills", "workflow", "fix-team", "SKILL.md")));
