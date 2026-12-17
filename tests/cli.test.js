@@ -139,6 +139,43 @@ test("SIGTERM handler exists and exits cleanly", () => {
   assert.match(source, /process\.on\("SIGINT"/, "CLI should register a SIGINT handler");
 });
 
+test("cmdGlobal re-checks abortRequested after its install loops, before the Done: line", () => {
+  // Static assertion, same rationale as the SIGTERM test above: a
+  // real signal landing inside the one-write-wide window between
+  // cmdGlobal's last per-file poll and its success line cannot be
+  // timed reproducibly in node:test. What this pins is the guard
+  // itself. cmdSync / cmdInit / cmdSkills-remove all re-check
+  // abortRequested after their main loop; cmdGlobal's per-file poll
+  // only sets its local `aborted` flag, so a signal arriving during
+  // the FINAL writeSafe (handler deferred, syncInProgress still
+  // true) used to fall through to "Done:" with exit 0.
+  const source = readFileSync(CLI, "utf8");
+  const start = source.indexOf("function cmdGlobal()");
+  assert.notEqual(start, -1, "cmdGlobal exists in the CLI source");
+  const body = source.slice(start, source.indexOf("function maxPositionals()", start));
+  const guard = /if \(aborted \|\| \(!dryRun && abortRequested\)\)/;
+  assert.match(body, guard, "cmdGlobal's post-loop branch must also honor abortRequested on a non-dry-run");
+  const guardAt = body.search(guard);
+  assert.ok(
+    body.indexOf("syncInProgress = false;") < guardAt,
+    "the guard runs after syncInProgress is cleared, mirroring the sibling commands"
+  );
+  assert.ok(
+    guardAt < body.indexOf("Done: ${skills"),
+    "the abort guard must come before the Done: success line, so an aborted run never reaches it"
+  );
+  assert.match(
+    body,
+    /Global install stopped by \$\{abortSignal \?\? "signal"\}/,
+    "the aborted run prints the stopped-by-signal line"
+  );
+  assert.match(
+    body,
+    /process\.exitCode = signalExitCode\(abortSignal \?\? "SIGINT"\)/,
+    "the aborted run maps to the conventional signal exit code (130/143)"
+  );
+});
+
 // --- Verification catch (agent 11): typo'd flags must not crash (F-B1, full fix) ---
 // The audit's F-B1 fix direction named typo'd flags explicitly ("any
 // typo'd flag (--targt)") and allowed "wrap the top-level parse in
@@ -256,6 +293,36 @@ test("cmd and ls aliases reach the grouped commands", () => {
   assert.equal(skillsAlias.stdout, skills.stdout, "skills ls prints the skills list");
   const agentsAlias = runCli(["agents", "ls"], dir);
   assert.equal(agentsAlias.status, 0, "agents ls exits 0");
+});
+
+test("context: malformed config surfaces the parse error; missing config stays project-only (Suggestion 14)", () => {
+  const bad = tempDir();
+  const memBad = runCli(["memory", "init"], bad);
+  assert.equal(memBad.status, 0, `memory init should exit 0 (got ${memBad.status}): ${memBad.stderr}`);
+  writeFileSync(join(bad, "harness.config.json"), "{ not json");
+  const r = runCli(["context", "anything"], bad);
+  assert.equal(r.status, 1, `context with a malformed config should exit 1 (got ${r.status})`);
+  assert.match(r.stderr, /Config is not valid JSON/, "the friendly loadConfig parse error surfaces");
+
+  const plain = tempDir();
+  const memPlain = runCli(["memory", "init"], plain);
+  assert.equal(memPlain.status, 0, `memory init should exit 0 (got ${memPlain.status}): ${memPlain.stderr}`);
+  const ok = runCli(["context", "anything"], plain);
+  assert.equal(ok.status, 0, `context with NO config should still work project-only (got ${ok.status}): ${ok.stderr}`);
+  assert.match(ok.stdout, /Context for: "anything"/);
+});
+
+test("memory search hello names the unsupported subcommand, not the trailing argument (Suggestion 20)", () => {
+  const dir = tempDir();
+  const r = runCli(["memory", "search", "hello"], dir);
+  assert.equal(r.status, 1, `memory search hello should exit 1 (got ${r.status})`);
+  assert.match(r.stderr, /unexpected argument: search/, "the error names the FIRST unsupported token");
+  assert.doesNotMatch(r.stderr, /unexpected argument: hello/, "the trailing argument is not blamed");
+  assert.match(
+    r.stderr,
+    /Valid subcommands for "memory": init, index, list/,
+    "the error hints the valid subcommands"
+  );
 });
 
 test("memory ls and skills rm aliases work", () => {

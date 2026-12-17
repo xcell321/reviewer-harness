@@ -1,7 +1,7 @@
 ---
 name: refactor
 description: Dedicated reorganization pass over an existing project — split oversized files, separate mixed concerns (UI / logic / data), and arrange files into a clear folder structure WITHOUT changing behavior. Use when the user runs /refactor or asks to reorganize, restructure, or clean up a project's files and folders.
-version: 1.0.0
+version: 1.3.0
 ---
 
 ## Skill: refactor
@@ -12,7 +12,7 @@ Give a codebase a dedicated, safe reorganization pass: files split by responsibi
 
 ### When to use
 
-When to use: `/refactor`, or any request to reorganize an existing codebase's structure — splitting files, moving code to where it belongs, separating frontend/backend concerns, fixing folder layout. Announce at the start: "I'm using the refactor skill to reorganize this project."
+When to use: `/refactor`, or any request to reorganize an existing codebase's structure — splitting files, moving code to where it belongs, separating frontend/backend concerns, fixing folder layout. Do not announce the skill or narrate progress (rule 13).
 
 | Trigger | Example |
 | --- | --- |
@@ -44,19 +44,19 @@ Do NOT use when: the request changes behavior (that is a feature or fix task, be
 
 **Workflow — five steps, in order**
 
-4. **Step 1 — Baseline.** Run the test suite and the build. Record the exact pass/fail counts. If the baseline is not green, STOP and report: a refactor never starts on red. If the area being moved has no tests, write characterization tests first — tests that pin what the code currently does, not what it should do.
+4. **Step 1 — Baseline.** Run the test suite and the build. Record the exact pass/fail counts. If the baseline is not green, STOP and report the blocker: a refactor never starts on red. If the area being moved has no tests, write characterization tests first — tests that pin what the code currently does, not what it should do.
 *Source: Michael Feathers, "Working Effectively with Legacy Code" — characterization tests; Fowler — tests as the safety net for refactoring*
 
-5. **Step 2 — Map.** Inventory the files and folders in scope. Flag the smells (table in rule 9): oversized files, mixed concerns in one file, role-based spaghetti folders, duplicated blocks. Report the map; move nothing yet.
+5. **Step 2 — Map.** Inventory the files and folders in scope. Flag the smells (table in rule 9): oversized files, mixed concerns in one file, role-based spaghetti folders, duplicated blocks. Keep the map internal for the Step 3 proposal; move nothing yet.
 *Source: Fowler — code smells as the trigger vocabulary*
 
-6. **Step 3 — Propose, then wait for approval.** Present the target structure and the ordered list of moves in the report format (rule 12): the proposed folder tree and the moves table. Do not move a single file until the user approves the proposal.
+6. **Step 3 — Propose, then wait for approval.** Present the direct-to-the-point proposal summary required by rule 12: counts of files/units to move, split, rename, or extract; the main structure change in one line; the baseline verification counts; and the approval needed. Do not move a single file until the user approves the proposal.
 *Source: project rule — the user's approval-gate requirement for this skill*
 
 7. **Step 4 — Execute, one move at a time.** Apply the approved moves in order. After EACH move: update imports/references, run the tests. Red tests → stop, fix the move or roll it back; never stack the next move on top of a red step.
 *Source: Fowler — small steps; refactoring-safely — "green between every step"*
 
-8. **Step 5 — Verify and report.** Run the full suite and build again. Pass counts must match the baseline exactly (same tests, same count — a suite that silently runs fewer tests is a failure, not a pass). Then deliver the final report in the format of rule 12.
+8. **Step 5 — Verify and report.** Run the full suite and build again. Pass counts must match the baseline exactly (same tests, same count — a suite that silently runs fewer tests is a failure, not a pass). Then deliver the direct-to-the-point final summary required by rule 12.
 *Source: verify_before_done — defined-and-called plus count comparison*
 
 **Smell → move**
@@ -86,49 +86,44 @@ Do NOT use when: the request changes behavior (that is a feature or fix task, be
 11. **Stack targets.** Node backend: follow nodejs-quality rules 11, 12, and 22 (structure by business component, 3-tier layering inside each component, explicit entry point per module) — this skill references them and does not restate or override them. Frontend (React): `src/features/<feature>/` holds that feature's components, hooks, and API calls together; `src/components/` is for UI shared by multiple features only; `src/lib/` for pure helpers; `src/services/` for external/API clients; a component file that also fetches data and computes business rules carries Divergent Change — split it. PHP: one folder per module/feature; entry points (pages/controllers) separated from business logic and from data access.
 *Source: nodejs-quality rules 11, 12, 22 (Node); general practice — rule 10 applied per stack (React, PHP); no single canonical source prescribes these exact folders*
 
-**The report — required format**
+**The report — direct to the point**
 
-12. **Every proposal (Step 3) and every final report (Step 5) MUST contain all three parts:**
-    1. **Folder structure tree** — for a proposal: the current tree and the proposed tree (before → after). For a final report: the resulting tree.
-    2. **Moves table** — one row per file or unit moved/split/renamed: | File | From | To | Change | Reason (smell) |, where Change is moved / split / renamed / extracted and Reason names a smell from rule 9's table.
-    3. **Verification line** — tests before → after (counts), build result. On a proposal, state the baseline counts the moves will be checked against.
+12. **Default proposal and final report: summary lines only.** Keep each to a few lines:
+    - **Proposal (Step 3):** counts of files/units to move, split, rename, or extract; the main structure change in one line; baseline verification counts; and the approval needed.
+    - **Final report (Step 5):** counts of files/units moved, split, renamed, or extracted; verification result (tests before → after with counts, build outcome); and anything pending or needing the user's decision.
+    - **No folder-structure tree, moves table, per-file/per-function listing, or line numbers by default.** Include that full detail only when the user explicitly asks for the full report.
+*Source: project rule — the user's direct-to-the-point output requirement; verbose reports cost tokens and bury the decision*
 
-    A report without the tree and the table is incomplete — the user reads the structure, not prose about the structure.
-*Source: project rule — the user's explicit requirement for this skill*
+**Execution output — silent by default**
+
+13. **Work silently; do not narrate execution.** During baseline, mapping, execution, and verification, give no step-by-step narration and no per-file progress text. Speak only at the Step 3 approval gate, when a blocker or error needs attention, and in the final direct-to-the-point summary. A blocker/error message states only the blocker, its impact, and the decision or fix needed.
+*Source: project rule — the user's direct-to-the-point output requirement; repeated execution text costs tokens*
+
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
 Before reporting a refactor done, confirm each item:
 
 - [ ] Baseline was green and recorded before the first move
-- [ ] Proposal (tree + moves table) was approved before any file moved
+- [ ] Direct-to-the-point proposal summary was approved before any file moved
 - [ ] Tests ran after every move; no move was stacked on a red step
 - [ ] Final suite count == baseline count, all passing; build passes
 - [ ] No behavior change snuck in (no logic edits beyond moves, splits, renames, and import updates)
-- [ ] Final report contains the folder tree, the moves table, and the verification line
+- [ ] Execution stayed silent except for the approval gate, any blocker/error, and the final summary
+- [ ] Final summary gives change counts, verification result, and anything pending or needing a decision
 
 ### Examples
 
 **Example — one file doing everything:**
 
-```
-BEFORE                          AFTER
-src/                            src/
-└── app.js  (data + pricing     ├── app.js  (entry point: re-exports)
-            + formatting        ├── data/products.js
-            + rendering)        ├── pricing.js
-                                ├── format.js
-                                └── receipt.js
-```
+Proposal: 1 oversized file to split into 4 responsibility modules; baseline tests 6/6. Approve?
 
-| File | From | To | Change | Reason (smell) |
-|---|---|---|---|---|
-| product data + access | src/app.js | src/data/products.js | extracted | Large Class / oversized module; Divergent Change |
-| pricing functions | src/app.js | src/pricing.js | extracted | Divergent Change |
-| formatPeso | src/app.js | src/format.js | extracted | Divergent Change |
-| renderReceipt | src/app.js | src/receipt.js | extracted | Divergent Change |
-
-Verification: tests 6/6 → 6/6, assertions untouched.
+Final: Done — 1 file split into 4 responsibility modules. Verification: tests 6/6 → 6/6, build passes. Pending: none.
 
 ### Sources
 
@@ -137,8 +132,11 @@ Verification: tests 6/6 → 6/6, assertions untouched.
 - goldbergyoni/nodebestpractices §1.1–1.2 — structure by component, layering (via nodejs-quality rules 11, 12, 22).
 - obra/superpowers, writing-plans — "File Structure" (files that change together live together; split by responsibility).
 - AnastasiyaW, `refactoring-safely` skill (codex-claude-code-config) — safe-workflow model: smells as triggers, one transformation at a time, green between steps.
-- Rules 3, 11 (React/PHP parts) are labeled general practice where they appear; rules 6 and 12 are project rules set by the user.
+- Rules 3, 11 (React/PHP parts) are labeled general practice where they appear; rules 6, 12, and 13 are project rules set by the user.
 
 ### Changelog
 
+- 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
+
+- 1.1.0 (2026-12-16) — Trimmed output to direct-to-the-point summaries: proposals and final reports now give change counts, verification result, and pending decisions only, with folder trees, moves tables, per-file/per-function listings, and line numbers reserved for an explicitly requested full report. Execution is silent by default — no step-by-step or per-file narration; the agent speaks only at the approval gate, on a blocker/error, and in the final summary. Reason: the previous mandatory report format and repeated execution text cost too many tokens.
 - 1.0.0 (2026-11-17) — Initial release: five-step gated workflow (baseline → map → propose → execute → verify), Fowler smell → move table, per-stack structure targets, and the mandatory report format (folder tree + moves table + verification line). Effect-tested on a seeded mixed-concern sample: baseline 6/6 tests, reorganized into data/pricing/format/receipt modules, 6/6 after, test file byte-identical.

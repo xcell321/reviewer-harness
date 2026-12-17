@@ -278,6 +278,7 @@ function cmdMemory() {
       console.log(`- [[${n.id}]] ${n.title}${n.links.length ? ` → ${n.links.join(", ")}` : ""}`);
     }
   } else {
+    if (sub) console.error(`Error: unexpected argument: ${sub}`);
     console.error(`Usage: memory <init|index|list|ls> [--target <dir>]`);
     process.exitCode = 1;
   }
@@ -313,7 +314,13 @@ function cmdContext() {
           `Warning: config vaultPath "${cfg.vaultPath}" does not exist — searching the project memory only.`
         );
     }
-  } catch {
+  } catch (err) {
+    // Only a GENUINELY MISSING config is legitimate here (project
+    // memory only). A config that exists but failed to load/parse
+    // surfaces loadConfig's error — stderr + exit 1 via main().catch
+    // — exactly like `skills list` does since the W-17 fix; the old
+    // bare catch silently degraded even a malformed-JSON config.
+    if (existsSync(join(targetDir, "harness.config.json"))) throw err;
     // No config in the target — project memory only.
   }
   const result = queryContext(targetDir, question, {
@@ -365,7 +372,28 @@ function cmdInit() {
     console.log(`Would start the local memory (if missing) and sync every runtime.`);
     return;
   }
-  const r = initFull(targetDir, { goal });
+  // The same signal discipline as cmdSync (W-7): init's final sync
+  // step polls the abort hook, so a signal stops it at a file
+  // boundary with the partial-progress report and the conventional
+  // signal exit code — never a force-exit mid-sequence.
+  syncInProgress = true;
+  let r;
+  try {
+    r = initFull(targetDir, { goal, shouldAbort: () => abortRequested });
+  } catch (err) {
+    syncInProgress = false;
+    if (isSignalAbortError(err)) {
+      if (!err.alreadyReported && err.message) console.error(err.message);
+      process.exitCode = signalExitCode(abortSignal ?? "SIGINT");
+      return;
+    }
+    throw err;
+  }
+  syncInProgress = false;
+  if (abortRequested) {
+    process.exitCode = signalExitCode(abortSignal ?? "SIGINT");
+    return;
+  }
   printDetection(r.detection);
   console.log(`Config : ${r.config.created ? `created → ${r.config.file}` : "already exists — kept, installs refreshed"}`);
   console.log(`Skills : ${r.skills.installed} installed + enabled ✓`);
@@ -387,7 +415,7 @@ function cmdValidate() {
   const { errors, warnings, ok } = validateConfig(config, {
     knownRuntimes: supportedRuntimes,
   });
-  // Bundled-store template gate (sauron-grade roadmap, Phase 2): the
+  // Bundled-store template gate (reviewer-harness roadmap, Phase 2): the
   // skills the harness ships must follow the house template, independent
   // of the project config being validated.
   const bundled = loadBundledSkills();
@@ -607,9 +635,9 @@ function cmdCommands() {
   }
 }
 
-// Mirrors sauron's `graph` wiring: a dynamic import keeps the engine
+// reviewer-harness `graph` wiring: a dynamic import keeps the engine
 // out of every other command's startup path. The target is the
-// positional path when given (`graph [path]`, sauron-style), else the
+// positional path when given (`graph [path]`), else the
 // --target directory (which defaults to the current directory).
 async function cmdGraph() {
   const graphTarget = sub ? resolve(process.cwd(), sub) : targetDir;
@@ -688,9 +716,21 @@ function cmdGlobal() {
   const commandContent = (skill) =>
     memoized(commandCache, skill.name, () => skillCommandContent(skill, skills));
   if (dryRun) console.log("(dry-run: nothing was written)\n");
+  // The same signal discipline as cmdSync (W-7): global has no sync()
+  // hook to poll, so it checks the abort flag itself between files —
+  // a signal stops the install at a file boundary (per-file writes
+  // are atomic via writeSafe), reports partial progress, and maps to
+  // the conventional signal exit code instead of force-exiting
+  // mid-sequence. A dry run writes nothing, so it needs no guard.
+  if (!dryRun) syncInProgress = true;
+  let aborted = false;
   for (const { runtime, dir, bundle } of targets) {
     let written = 0, unchanged = 0, pending = 0;
     for (const skill of skills) {
+      if (abortRequested) {
+        aborted = true;
+        break;
+      }
       const rel = bundle ? join(skill.name, "SKILL.md") : `${skill.name}.md`;
       const content = bundle ? bundleContent(skill) : commandContent(skill);
       const outcome = writeSafe(join(dir, rel), content, dryRun);
@@ -698,9 +738,24 @@ function cmdGlobal() {
       else if (outcome.dryRun && outcome.changed) pending++;
       else unchanged++;
     }
+    if (aborted) break;
     const where = bundle ? `${dir} (<skill>/SKILL.md)` : dir;
     if (dryRun) console.log(`- ${runtime} (global): ${pending} would be written/updated, ${unchanged} unchanged → ${where}`);
     else console.log(`- ${runtime} (global): ${written} written ✓, ${unchanged} unchanged → ${where}`);
+  }
+  syncInProgress = false;
+  // Post-completion re-check, mirroring cmdSync / cmdInit /
+  // cmdSkills-remove: a signal that lands during the FINAL writeSafe
+  // (after the last per-file poll) leaves the local `aborted` flag
+  // false, but the handler deferred because syncInProgress was still
+  // true — honor abortRequested here so the run reports "stopped"
+  // with the signal code instead of falling through to "Done:".
+  if (aborted || (!dryRun && abortRequested)) {
+    console.error(
+      `Global install stopped by ${abortSignal ?? "signal"} — the runtime targets listed above are complete; re-run "global" to finish the rest.`
+    );
+    process.exitCode = signalExitCode(abortSignal ?? "SIGINT");
+    return;
   }
   if (dryRun) {
     console.log(`Dry run complete — nothing was written. Run without --dry-run to install.`);
@@ -730,11 +785,30 @@ function maxPositionals() {
   return 1;
 }
 
+// The valid subcommands of each grouped command (long forms; the
+// ls/rm aliases are normalized before dispatch). Used to name the
+// FIRST unsupported token in an over-long invocation: for
+// `memory search hello` the unsupported token is "search" (memory
+// has no search subcommand), not the trailing "hello" the old
+// maxPositionals index pointed at.
+const GROUP_SUBCOMMANDS = {
+  skills: ["list", "add", "remove"],
+  agents: ["list", "add"],
+  commands: ["list", "add"],
+  memory: ["init", "index", "list"],
+};
+
 async function main() {
   if (values.help) help();
   else if (values.version) console.log(`reviewer-harness ${packageVersion()}`);
   else if (positionals.length > maxPositionals()) {
-    console.error(`Error: unexpected argument: ${positionals[maxPositionals()]}`);
+    const validSubs = GROUP_SUBCOMMANDS[command];
+    const badIndex =
+      validSubs && sub && !validSubs.includes(sub) ? 1 : maxPositionals();
+    console.error(`Error: unexpected argument: ${positionals[badIndex]}`);
+    if (badIndex === 1) {
+      console.error(`Valid subcommands for "${command}": ${validSubs.join(", ")}`);
+    }
     process.exitCode = 1;
   }
   else if (!command || command === "status") cmdStatus();

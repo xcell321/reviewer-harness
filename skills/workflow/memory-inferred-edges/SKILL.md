@@ -1,7 +1,7 @@
 ---
 name: memory-inferred-edges
 description: Propose semantic INFERRED edges between a project's memory notes — connections the notes' meaning supports but no [[wiki link]] records — and write them to memory/inferred.json in the harness's validated format, each with a confidence score and a one-line rationale.
-version: 1.0.0
+version: 1.2.0
 ---
 
 ## Skill: Memory Inferred Edges (memory-inferred-edges)
@@ -29,6 +29,12 @@ Do NOT use when: the user wants the link written *into* a note — that is editi
 5. **Never duplicate an EXTRACTED link, and never mark anything EXTRACTED.** If the [[link]] already exists, the graph already knows; validation rejects the duplicate. INFERRED is a claim about meaning, EXTRACTED is a fact about text — blurring them destroys the graph's honesty. Source: reviewer-harness `lib/memory.js`; Graphify-Labs/graphify (edge tags).
 6. **One edge per ordered pair.** If two proposals compete, keep the higher-confidence one with the sharper rationale. Source: reviewer-harness `lib/memory.js` (duplicate handling in `validateInferred`).
 7. **After writing the file, run `reviewer memory index` and report back from `memory/REPORT.md`** — how many inferred edges were accepted, which were rejected and why, and which landed under "Surprising connections". Never report proposals as accepted before the index run proves it. Source: general practice (the harness's verification standard: report only what was run and observed).
+
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -59,5 +65,7 @@ Before reporting the task done, check each line against the actual work:
 - Rules 4 and 7 are labeled general practice where they appear — no source publishes them.
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-17 — Initial version under the house template (Graphify/ICM Phase 2).

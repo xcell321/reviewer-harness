@@ -7,7 +7,7 @@ import {
 } from "../lib/validate.js";
 import { loadBundledSkills } from "../lib/skills.js";
 
-// The bundled-skill template gate (sauron-grade roadmap, Phase 2).
+// The bundled-skill template gate (reviewer-harness roadmap, Phase 2).
 // Fixtures are synthetic skills — the gate's unit behavior never depends
 // on the real store. The last test is the gate itself: the real bundled
 // store, held to the template by CI.
