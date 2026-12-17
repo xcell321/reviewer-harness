@@ -1,0 +1,3 @@
+# Fixture is a captured install: manifest hashes must match bytes exactly,
+# so never let checkout rewrite line endings (Windows CRLF breaks hashes).
+tests/fixtures/** -text
