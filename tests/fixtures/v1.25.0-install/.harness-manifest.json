@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "files": {
+    ".agents/skills/no-hallucination/SKILL.md": "861a1f6419d407509fe68b0791fcc380320c008401123bb039fd3bf78bfe483b",
+    ".agents/skills/refactor/SKILL.md": "b0d61cc5438a6a0ce9d24e48d00a8061016b51bdb7b00e4b0dbf5647044d3e40",
+    ".agents/skills/safe-editing/SKILL.md": "d224e7052ef7c3118b3261cfbccc8ff3cac663b6504a0b94096f242b59300724",
+    ".claude/commands/no-hallucination.md": "81e09727c6471a44e0093d4fd6a04920dd0540d38eb835b8211e06b06cbdbbfb",
+    ".claude/commands/refactor.md": "7a383d474ecd90ce9e13be256607c91c345bb32a96626cc0fed12e754cc45c4b",
+    ".claude/commands/safe-editing.md": "a600b952eb962c9a49ebe8692d2c527d05492709d036b1d406d19905630264fa",
+    ".claude/skills/no-hallucination/SKILL.md": "861a1f6419d407509fe68b0791fcc380320c008401123bb039fd3bf78bfe483b",
+    ".claude/skills/refactor/SKILL.md": "b0d61cc5438a6a0ce9d24e48d00a8061016b51bdb7b00e4b0dbf5647044d3e40",
+    ".claude/skills/safe-editing/SKILL.md": "d224e7052ef7c3118b3261cfbccc8ff3cac663b6504a0b94096f242b59300724",
+    ".clinerules": "02a8e187603c149f2a419e55331dc5d0842236d2828a2f9a29723ef0ec72294c",
+    ".github/skills/no-hallucination/SKILL.md": "861a1f6419d407509fe68b0791fcc380320c008401123bb039fd3bf78bfe483b",
+    ".github/skills/refactor/SKILL.md": "b0d61cc5438a6a0ce9d24e48d00a8061016b51bdb7b00e4b0dbf5647044d3e40",
+    ".github/skills/safe-editing/SKILL.md": "d224e7052ef7c3118b3261cfbccc8ff3cac663b6504a0b94096f242b59300724",
+    ".opencode/commands/no-hallucination.md": "81e09727c6471a44e0093d4fd6a04920dd0540d38eb835b8211e06b06cbdbbfb",
+    ".opencode/commands/refactor.md": "7a383d474ecd90ce9e13be256607c91c345bb32a96626cc0fed12e754cc45c4b",
+    ".opencode/commands/safe-editing.md": "a600b952eb962c9a49ebe8692d2c527d05492709d036b1d406d19905630264fa",
+    ".opencode/instructions.md": "bc755d30e959629daff9f11efa9ddd70ab908fe766312c68657f9a4e3c343dec",
+    ".qoder/skills/no-hallucination/SKILL.md": "861a1f6419d407509fe68b0791fcc380320c008401123bb039fd3bf78bfe483b",
+    ".qoder/skills/refactor/SKILL.md": "b0d61cc5438a6a0ce9d24e48d00a8061016b51bdb7b00e4b0dbf5647044d3e40",
+    ".qoder/skills/safe-editing/SKILL.md": "d224e7052ef7c3118b3261cfbccc8ff3cac663b6504a0b94096f242b59300724",
+    "CLAUDE.md": "4d86f07f7445f09d303fac155a16d8a878513d146313f4501c688a53c600ac4b",
+    "GEMINI.md": "c45b073da991a5105684c89da66ce0d7793a12ceaef4a6258999f8b16691f731",
+    "skills/quality/no-hallucination/SKILL.md": "78e4aa2e2bb930a66e8ace26cad48411594f3391e7441e2705ef81038544cc29",
+    "skills/quality/refactor/SKILL.md": "32afe83d8d4f9b74fb2168594b7f203ff64b2f95b5ccea7c73766ae5775215c8",
+    "skills/quality/safe-editing/SKILL.md": "7bcd72449922cc28f7dfe2464b3bd2958750900dead9bd694b7a8043a6df2da1"
+  }
+}
