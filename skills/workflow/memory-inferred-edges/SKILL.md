@@ -2,6 +2,7 @@
 name: memory-inferred-edges
 description: Propose semantic INFERRED edges between a project's memory notes — connections the notes' meaning supports but no [[wiki link]] records — and write them to memory/inferred.json in the harness's validated format, each with a confidence score and a one-line rationale.
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 ## Skill: Memory Inferred Edges (memory-inferred-edges)

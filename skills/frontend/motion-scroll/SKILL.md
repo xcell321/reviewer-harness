@@ -2,6 +2,7 @@
 name: motion-scroll
 description: Use when building scroll-driven motion: Lenis smooth scroll, IntersectionObserver reveals, hero parallax, sticky scrollytelling, timeline progress rails and year swaps, marquees, screenshot auto-pan, or a floating nav with an active-link pill.
 version: 1.2.0
+ownerAgent: legolas
 ---
 
 ## Skill: motion-scroll

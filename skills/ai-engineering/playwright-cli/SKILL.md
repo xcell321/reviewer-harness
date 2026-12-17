@@ -2,6 +2,7 @@
 name: playwright-cli
 description: Automate browser interactions, test web pages and work with Playwright tests.
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 # Browser Automation with playwright-cli

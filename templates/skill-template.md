@@ -2,6 +2,7 @@
 name: skill-id
 description: One sentence: what this skill makes the agent do, and when it applies. This text is how an agent decides to load the skill, so name the job and the trigger, not the marketing.
 version: 1.0.0
+ownerAgent: aragorn
 ---
 
 ## Skill: Skill Name (skill-id)

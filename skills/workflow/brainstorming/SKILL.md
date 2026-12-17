@@ -2,6 +2,7 @@
 name: brainstorming
 description: Find out what Edsiel actually wants — and why — before anything gets built. Ask before you build, lay out the approaches, write a design doc, and get his approval first. Nothing is built until he approves it.
 version: 1.3.0
+ownerAgent: aragorn
 ---
 
 ## Skill: brainstorming

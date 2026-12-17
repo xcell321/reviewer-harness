@@ -2,6 +2,7 @@
 name: system-design
 description: 68 system design rules distilled from system-design-primer (377k stars) — CAP tradeoffs, load balancing, database scaling, availability math, and how the pieces of a real SaaS fit together.
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 ## Skill: system-design

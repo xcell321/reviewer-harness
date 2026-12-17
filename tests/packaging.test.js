@@ -101,3 +101,39 @@ test("init stamps the real version", () => {
   assert.equal(config.version, pkg.version);
   assert.notEqual(config.version, "1.0.0");
 });
+
+test("npm tarball includes every skill reference file", () => {
+  // Packaging gate (Dec 2026): the big-skill split only helps users if
+  // skills/**/references/*.md ships in the npm tarball. package.json
+  // "files" includes the whole skills/ tree today; this test fails if
+  // that ever narrows enough to drop the references.
+  const refs = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir)) {
+      const abs = join(dir, entry);
+      if (statSync(abs).isDirectory()) walk(abs);
+      else if (abs.includes(`${join("references")}`) && entry.endsWith(".md"))
+        refs.push(abs.slice(repoRoot.length + 1).split("\\").join("/"));
+    }
+  };
+  walk(join(repoRoot, "skills"));
+  assert.ok(refs.length > 0, "expected bundled reference files under skills/");
+  const npmExec = process.env.npm_execpath;
+  if (!npmExec) {
+    // Not run under npm (e.g. node --test directly): fall back to the
+    // static guarantee that the whole skills tree is packed.
+    assert.ok(
+      (pkg.files ?? []).includes("skills"),
+      'package.json "files" must include "skills" so references ship',
+    );
+    return;
+  }
+  const out = execFileSync(
+    process.execPath,
+    [npmExec, "pack", "--dry-run", "--json"],
+    { cwd: repoRoot, stdio: "pipe", encoding: "utf8" },
+  );
+  const packed = new Set(JSON.parse(out)[0].files.map((f) => f.path));
+  for (const ref of refs)
+    assert.ok(packed.has(ref), `npm tarball is missing ${ref}`);
+});

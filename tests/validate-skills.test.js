@@ -31,6 +31,7 @@ function fixture(overrides = {}) {
     name: "fixture-skill",
     description: "A fixture skill used to test the template gate.",
     version: "1.0.0",
+    ownerAgent: "aragorn",
     body: sectionsBody(),
     ...overrides,
   };
@@ -100,4 +101,10 @@ test("the bundled store is template-compliant (the Phase 2 gate)", () => {
   const bundled = loadBundledSkills();
   const { errors, ok } = validateBundledSkills(bundled);
   assert.equal(ok, true, `Bundled store must pass the template gate:\n${errors.join("\n")}`);
+});
+
+test("a missing ownerAgent fails the gate", () => {
+  const errors = validateSkillTemplate(fixture({ ownerAgent: null }), { roster: ROSTER });
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /no "ownerAgent"/);
 });

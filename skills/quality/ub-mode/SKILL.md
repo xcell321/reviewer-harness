@@ -2,6 +2,7 @@
 name: ub-mode
 description: Uncle Bob mode — Clean Code discipline from Robert C. Martin (author of Clean Code): TDD first, CRAP < 10, duplication ≥ 0.8 eliminated, mutation-tested. Use on backend/logic changes, bug fixes, and refactors.
 version: 1.3.0
+ownerAgent: aragorn
 ---
 
 ## Skill: ub-mode

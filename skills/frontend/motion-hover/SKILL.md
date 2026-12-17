@@ -2,6 +2,7 @@
 name: motion-hover
 description: Use when building pointer/hover motion: spring physics, 3D card tilt, cursor spotlight, floating hover-preview cards, drag-with-spring chips and notes, or a consistent set of CSS hover micro-interactions.
 version: 1.2.0
+ownerAgent: legolas
 ---
 
 ## Skill: motion-hover

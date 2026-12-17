@@ -2,6 +2,7 @@
 name: motion-entrance
 description: Use when elements need to enter: modals, lightboxes, command palettes, toasts, page fade-in, hero line reveals, photo-card entrance, spinning badges, SVG draw-on, hover hints, or ambient background orbs.
 version: 1.2.0
+ownerAgent: legolas
 ---
 
 ## Skill: motion-entrance

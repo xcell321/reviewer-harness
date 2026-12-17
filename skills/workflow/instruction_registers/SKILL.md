@@ -2,6 +2,7 @@
 name: instruction_registers
 description: Name the user's target and action registers before building, pushing, or planning, and ask one clarifying question when they are ambiguous.
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 ## Skill: instruction_registers

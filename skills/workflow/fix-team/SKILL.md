@@ -2,6 +2,7 @@
 name: fix-team
 description: Run an 11-agent fix — 8 domain fixers (audit-team's eight areas; the backend fixer also applies ub-mode, and the frontend fixer also applies design-taste-frontend, ui-ux-pro-max, and vengeance-ui) plus ub-mode, superpowers, and a verification agent — over an audit report's findings, each applying the relevant skills, fix-only, no new features. The fix plan is written first and approved by the user; the verification agent runs last. Merged verification with the coordinator; the user picks what to fix.
 version: 1.3.0
+ownerAgent: aragorn
 ---
 
 ## Skill: Fix Team (fix-team)

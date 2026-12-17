@@ -2,6 +2,7 @@
 name: refactor
 description: Dedicated reorganization pass over an existing project — split oversized files, separate mixed concerns (UI / logic / data), and arrange files into a clear folder structure WITHOUT changing behavior. Use when the user runs /refactor or asks to reorganize, restructure, or clean up a project's files and folders.
 version: 1.3.0
+ownerAgent: aragorn
 ---
 
 ## Skill: refactor
