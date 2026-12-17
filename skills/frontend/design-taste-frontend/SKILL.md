@@ -1,7 +1,7 @@
 ---
 name: design-taste-frontend
 description: Anti-slop design taste distilled from Leonxlnx/taste-skill (v2.5.1) — kind-first layout, dealt palettes/type/heroes, house rules with exact numbers, copy ban lists, motion tokens. Use when building, redesigning, or reviewing a landing/company/product/shop/cafe/hotel/studio/SaaS/AI/devtool/game site, or when a page looks generic, templated, or "AI-made". Includes a 3-tier design-token architecture (rules 60–65).
-version: 1.1.0
+version: 1.2.0
 ---
 
 ## Skill: design-taste-frontend
@@ -141,6 +141,8 @@ Do NOT use when: the job is component state behaviour — `ux-edge-states` owns 
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 

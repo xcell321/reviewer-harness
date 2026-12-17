@@ -1,7 +1,7 @@
 ---
 name: supabase-principles
 description: Builds Supabase backends with Row Level Security, edge functions, and realtime channels done safely. Includes deep PostgreSQL query-planner optimization (postgres-query-planner-optimization merged in, 2026-11-13).
-version: 1.1.0
+version: 1.2.0
 department: database
 ownerAgent: gimli
 triggerCommand: /supabase-principles
@@ -112,6 +112,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 ## Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ## 5. Validation Gate
 
@@ -321,6 +323,8 @@ The last five items restate the merged query-planner section's own validation ga
 - Merged 2026-11-13 from postgres-query-planner-optimization (iging/sauron, MIT) — the merged query-planner content in Rules, as recorded in the merged section header inside Rules and in the frontmatter description.
 
 ## Changelog
+
+- 1.2.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
 
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 

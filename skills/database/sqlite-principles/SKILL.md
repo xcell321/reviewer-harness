@@ -1,7 +1,7 @@
 ---
 name: sqlite-principles
 description: SQLite production rules covering WAL pragmas, single-writer discipline, Litestream backup, Turso edge replicas, and Postgres graduation criteria. Excludes multi-writer cluster design.
-version: 1.1.0
+version: 1.2.0
 department: database
 ownerAgent: gimli
 triggerCommand: /sqlite-principles
@@ -112,6 +112,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ## 5. Validation Gate
 
 - [ ] WAL plus timeout pragmas set.
@@ -179,6 +181,8 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its section headings, trigger matrices, validation gates, portability matrices, and anti-pattern ids.
 
 ## Changelog
+
+- 1.2.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
 
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 

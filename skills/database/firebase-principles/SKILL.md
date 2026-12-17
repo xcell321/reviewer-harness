@@ -1,7 +1,7 @@
 ---
 name: firebase-principles
 description: Firebase production rules covering Firestore modeling, cheap security rules, triple-layer security, cost-aware reads, and Cloud Function boundaries. Excludes native mobile builds.
-version: 1.1.0
+version: 1.2.0
 department: database
 ownerAgent: gimli
 triggerCommand: /firebase-principles
@@ -111,6 +111,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ## 5. Validation Gate
 
