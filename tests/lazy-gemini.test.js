@@ -65,11 +65,11 @@ test("fresh init: GEMINI.md < 10 KB name-only index, skills in .agents/skills", 
   }
   const safe = readFileSync(join(dir, ".agents", "skills", "safe-editing", "SKILL.md"), "utf8");
   assert.match(safe, /Companion playbook: no-hallucination/);
-  // Other tools unchanged: claude/opencode lazy, cline still inlines.
+  // Other tools unchanged: claude/opencode/cline lazy.
   assert.ok(Buffer.byteLength(readFileSync(join(dir, "CLAUDE.md"), "utf8")) < 10240);
   assert.ok(Buffer.byteLength(readFileSync(join(dir, ".opencode", "instructions.md"), "utf8")) < 10240);
-  assert.ok(Buffer.byteLength(readFileSync(join(dir, ".clinerules"), "utf8")) > 100000,
-    ".clinerules still inlines skill bodies");
+  assert.ok(Buffer.byteLength(readFileSync(join(dir, ".clinerules"), "utf8")) < 10240,
+    ".clinerules lazy index");
 });
 
 test("disable gemini: shared .agents/skills survives for freebuff/antigravity/opencode", () => {

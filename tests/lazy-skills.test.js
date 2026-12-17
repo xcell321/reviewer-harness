@@ -62,11 +62,11 @@ test("fresh init: CLAUDE.md < 10 KB name-only index, skills in .claude/skills", 
   // Companion stays embedded in SKILL.md.
   const safe = readFileSync(join(dir, ".claude", "skills", "safe-editing", "SKILL.md"), "utf8");
   assert.match(safe, /Companion playbook: no-hallucination/);
-  // Gemini is lazy too now; cline still inlines bodies.
+  // Gemini and Cline are lazy too now.
   const gemini = readFileSync(join(dir, "GEMINI.md"), "utf8");
   assert.ok(Buffer.byteLength(gemini) < 10240, "GEMINI.md lazy index");
-  assert.ok(Buffer.byteLength(readFileSync(join(dir, ".clinerules"), "utf8")) > 100000,
-    ".clinerules still inlines skill bodies");
+  assert.ok(Buffer.byteLength(readFileSync(join(dir, ".clinerules"), "utf8")) < 10240,
+    ".clinerules lazy index");
 });
 
 test("upgrade from checked-in v1.24.1 fixture: shrinks, no junk .pre-harness", () => {
