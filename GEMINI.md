@@ -15,6 +15,7 @@ The problem — an AI with no guardrails: it sometimes breaks existing code it w
 - When unsure about existing code, read the surrounding files first before changing anything.
 - Read memory/INDEX.md before coding — it is the project's local memory (decisions, gotchas, and do-not-touch files). When you learn something new about the project, write it as a note in memory/ with [[links]] to the related notes.
 - Validate and report every change: after editing any code, run the project's validation (tests, lint, or build), then report every file you changed and show the actual validation output. A change is not done until it has been validated and reported — never finish silently.
+- Answer in simple English only — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. The only exception is the explain-bisaya skill.
 
 ## Skill: safe-editing
 
@@ -47,6 +48,8 @@ Do NOT use when: the change needed is not yet known — `debug-first` owns repro
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -108,6 +111,8 @@ Do NOT use when: the work is reporting a finished change as done — `verify_bef
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -161,6 +166,8 @@ Do NOT use when: writing new features or planned refactors — `ub-mode` owns ch
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -295,6 +302,8 @@ Do NOT use when: the job is original design taste for a new page — `design-tas
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -460,6 +469,8 @@ Do NOT use when: the analysis is of a source repository you already have — use
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -549,6 +560,8 @@ Apply these 17 rules to every endpoint. If a rule doesn't apply, say why.
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -640,6 +653,8 @@ Your product works when everything goes right. The real test is what it does whe
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -707,6 +722,8 @@ The OWASP Top 10 is the industry-standard list of the most critical web security
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -829,6 +846,8 @@ Source: general practice (GSAP community conventions)
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -1359,6 +1378,8 @@ Large, heavily-blurred radial-gradient circles float slowly behind content, givi
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -1779,6 +1800,8 @@ Small, fast, compositor-friendly hovers done in pure CSS `transition` + `:hover`
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -2355,6 +2378,8 @@ Object.keys(byId).forEach(id=>{const el=document.getElementById(id); if(el)io.ob
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -3362,6 +3387,8 @@ function poke(el){
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -3579,6 +3606,8 @@ document.querySelector('#chat-button').addEventListener('click', async () => {
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -3705,6 +3734,8 @@ Output discipline: work silently, no step-by-step narration. The plan is the 3-b
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ## 5. Validation Gate
 
 - [ ] Widgets small and const-correct; tree shown only for new screens or on request; execution silent except blockers and the final summary.
@@ -3776,6 +3807,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill itself names Flutter Riverpod 3 practice in its normative base (see Section 0 in Rules); no separate distillation from Flutter documentation is claimed here.
 
 ## Changelog
+
+- 1.3.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
 
 - 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
@@ -3883,6 +3916,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ## 5. Validation Gate
 
 - [ ] Server default with leaf clients.
@@ -3954,6 +3989,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill's own normative base is sauron-internal (see Section 0 in Rules); no separate distillation from Next.js documentation is claimed here.
 
 ## Changelog
+
+- 1.2.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
 
 - 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
@@ -4227,6 +4264,8 @@ Every rule below is distilled from donnemartin/system-design-primer (cited per r
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -4672,6 +4711,8 @@ Every rule below is distilled from a reputable open-source repo (cited per rule)
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -4745,7 +4786,7 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 
 **Every agent also applies no-hallucination** — every finding cites a real file and line, and every claim about what runs or passes is backed by evidence the agent actually saw.
 
-**The report is written with explain-bisaya** — findings in plain Bisaya, technical detail (file paths, code, SQL) in English.
+**The report is written in simple English** — findings in plain, easy English; technical detail (file paths, code, SQL) stays exact.
 
 **Not applied, on purpose: clone.** Clone is a build skill (reproduce a design from a URL) — there is nothing for it to audit. Listing it as "applied" would be a label, not a real check. If the target itself is a clone task, run `clone` separately, not inside an audit.
 
@@ -4798,6 +4839,8 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 
 **Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -4807,7 +4850,7 @@ Before reporting the task done, check each line against the actual work:
 - [ ] Every finding has file:line (or run URL) + evidence + severity
 - [ ] Regressions from the previous round re-checked and called out first
 - [ ] Merged report triaged (Blockers / Warnings / Suggestions), overlaps deduped, no fix started; chat shows counts + Blockers/Warnings one line each, full evidence in the report file; execution silent except blockers and the final summary
-- [ ] Report in Bisaya, technical detail in English
+- [ ] Report in simple English, technical detail exact
 
 ### Examples
 
@@ -5077,6 +5120,8 @@ Low-confidence items (flagged for manual review):
 
 **Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the bug hunt done, check each line against the actual run:
@@ -5235,6 +5280,8 @@ Backend team = `ub-mode` + `safe-editing` (+ `api-security` for endpoints, `owas
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -5364,6 +5411,8 @@ Do NOT use when: the request changes behavior (that is a feature or fix task, be
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -5539,6 +5588,8 @@ Do NOT use when: the job is component state behaviour — `ux-edge-states` owns 
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -5663,6 +5714,8 @@ Pre-delivery checklist: process (relevant searches only; re-read quick-reference
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -5842,6 +5895,8 @@ Source: [package.json](https://github.com/Ashutoshx7/VengeanceUI/blob/main/packa
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -5936,8 +5991,8 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 12. **Ask one at a time.** Use plain language, pitched just a little above where he is. Match his vocabulary; never use process jargon. Never quote this skill to him.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "The Conversation"*
 
-13. **[Edsiel] Ask in Bisaya, one question at a time — especially when he is tired or overwhelmed.** Keep it short and simple; no lectures, no overload.
-*Source: general practice — Edsiel's standing preference (chat in Bisaya; keep explanations short when he is tired)*
+13. **[Edsiel] Ask in simple English, one question at a time — especially when he is tired or overwhelmed.** Short sentences, common words; no lectures, no overload.
+*Source: general practice — Edsiel's standing preference (simple English output; keep explanations short when he is tired)*
 
 14. **Get him describing.** Until you know why he wants it, ask open questions with no example answers attached — his own words carry intent your options can't. Once you know why, and a decision has choices you can name, sketch each concretely with what it trades off and which you'd pick. When he says "just guess" or "what do you think?", propose something concrete.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "The Conversation"*
@@ -6003,8 +6058,8 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 31. **Builder check (for a project).** Before handing the doc over, have a fresh reviewer read it as the builder would — dispatch a fresh subagent, or if no subagent is available, read the document yourself as that builder. Sort what the builder asks into three piles: answered already by the conversation or the project (put the answer in the doc); minor — a sensible builder could settle it without changing what gets built (settle it yourself, mark it in the doc as your call); theirs — only he can answer it, and the answer changes what gets built. Bring the "theirs" pile in one message, most important first. Update the doc with his answers, then hand it over with a short list of the calls you made so he can check those while reading. That's the only round of questions the check produces.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "The Written Design"*
 
-32. **[Edsiel] The design doc is written in English; the conversation around it is in Bisaya.** Keep the chat short and simple — no lectures.
-*Source: general practice — Edsiel's standing preference (chat in Bisaya, technical content in English)*
+32. **[Edsiel] The design doc and the conversation around it are in simple English.** Keep the chat short and easy to understand — no lectures.
+*Source: general practice — Edsiel's standing preference (simple English output, technical content exact)*
 
 ### Spikes
 
@@ -6032,13 +6087,15 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 
 **Artifact first.** From the moment work starts, output is the design/plan artifact itself, not talk about it. Text is only for questions that need the user's decision and for the approval gate; no narration, no process talk.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
 
 - [ ] Nothing was built, scaffolded, or installed before Edsiel approved the design doc (rule 1)
 - [ ] The project was read before the first message, and no already-decided question was reopened (rules 5–6)
-- [ ] Questions were asked one at a time, in Bisaya, and only when the answer would change what gets built (rules 11–13)
+- [ ] Questions were asked one at a time, in simple English, and only when the answer would change what gets built (rules 11–13)
 - [ ] The approaches were laid out in a message of their own, with a recommendation, before anything was written up (rule 19)
 - [ ] The written design covers intent, goals and non-goals, constraints, approaches, and the parts of the how he decided (rule 29)
 - [ ] The builder check was run for a project-sized design and its open questions were brought in one message (rule 31)
@@ -6177,12 +6234,14 @@ Every rule below is distilled from obra/superpowers — `skills/writing-plans/SK
 18. **Offer the two execution methods and recommend one:** **Subagent-driven** — a fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review. **Native** — the agent implements every task directly in this session, then one fresh review of the whole branch at the end. Cheapest and fastest; no independent review until the end. Recommend one with one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost. Then ask: does the plan capture what he wants, and which approach should we use?
 *Source: obra/superpowers — `skills/writing-plans/SKILL.md`, "Execution Handoff" (adapted: the source names superpowers:subagent-driven-development and superpowers:executing-plans; the harness has no such sub-skills, so the methods are described in generic terms)*
 
-19. **[Edsiel] The plan is written in English; the conversation around it is in Bisaya.** Keep the chat short and simple.
-*Source: general practice — Edsiel's standing preference (chat in Bisaya, technical content in English)*
+19. **[Edsiel] The plan and the conversation around it are in simple English.** Keep the chat short and easy to understand.
+*Source: general practice — Edsiel's standing preference (simple English output, technical content exact)*
 
 ### Output — artifact first
 
 **Artifact first.** From the moment work starts, output is the design/plan artifact itself, not talk about it. Text is only for questions that need the user's decision and for the approval gate; no narration, no process talk.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -6243,6 +6302,8 @@ Do NOT use when: the user wants the link written *into* a note — that is editi
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -6320,7 +6381,7 @@ The superpowers agent runs FIRST (it writes the fix plan). The nine fixers run i
 
 **Every agent also applies safe-editing, debug-first, no-hallucination, instruction_registers** — surgical edits only; root-cause first; every fix cites the finding's file:line + evidence; the target and action registers are named before building, and exactly one clarifying question is asked when they are ambiguous.
 
-**The report is written with explain-bisaya** — fixes in plain Bisaya, technical detail (file paths, code, SQL, test output) in English.
+**The report is written in simple English** — fixes in plain, easy English; technical detail (file paths, code, SQL, test output) stays exact.
 
 **Not applied, on purpose: clone.** Clone is a build skill (reproduce a design from a URL) — there is nothing for it to fix. Listing it as "applied" would be a label, not a real fix. If the target itself is a clone task, run `clone` separately, not inside a fix.
 
@@ -6385,6 +6446,8 @@ The superpowers agent runs FIRST (it writes the fix plan). The nine fixers run i
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -6396,7 +6459,7 @@ Before reporting the task done, check each line against the actual work:
 - [ ] Coordinator re-ran the gates centrally (tests, build, lint, typecheck, PGlite/Deno where they apply) — exit codes checked, not just pass counts
 - [ ] Regressions from the previous round re-checked and called out first
 - [ ] Push manifest prepared (NUL-delimited, trailing NUL, count verified); nothing pushed
-- [ ] Report in Bisaya, technical detail in English
+- [ ] Report in simple English, technical detail exact
 - [ ] Chat report is summary lines only (counts, gate results, pending); per-fix evidence in the report file; execution silent except the approval gate, blockers, and the final summary
 
 ### Examples
@@ -6591,6 +6654,8 @@ The standalone `verify_publish_install_surface` skill was merged into this skill
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -6674,6 +6739,8 @@ Do NOT use when: the target and the action are already explicit and unambiguous 
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
@@ -7212,6 +7279,8 @@ See `references/pr-attachments.md` for alt text, inline references, size limits 
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -7352,6 +7421,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ## 5. Validation Gate
 
@@ -7668,6 +7739,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ## 5. Validation Gate
 
 - [ ] Queries classified before mapping work.
@@ -7840,6 +7913,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ## 5. Validation Gate
 
 - [ ] Screens modeled with read budgets.
@@ -8010,6 +8085,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ## 5. Validation Gate
 
@@ -8183,6 +8260,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ## 5. Validation Gate
 
 - [ ] Hot paths captured before schema work.
@@ -8252,6 +8331,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill itself names MySQL 8.4 practice in its normative base (see Section 0 in Rules); no separate distillation from MySQL documentation is claimed here.
 
 ## Changelog
+
+- 1.2.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
 
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
@@ -8356,6 +8437,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ## 5. Validation Gate
 
 - [ ] ORM choice recorded with reason.
@@ -8425,6 +8508,8 @@ Before reporting the task done, check each line against the actual work:
 - The skill itself names TypeScript ORM practice in its normative base (see Section 0 in Rules); no separate distillation from Prisma or Drizzle documentation is claimed here.
 
 ## Changelog
+
+- 1.2.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
 
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
@@ -8529,6 +8614,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ## 5. Validation Gate
 
 - [ ] WAL plus timeout pragmas set.
@@ -8596,6 +8683,8 @@ Before reporting the task done, check each line against the actual work:
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its section headings, trigger matrices, validation gates, portability matrices, and anti-pattern ids.
 
 ## Changelog
+
+- 1.2.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
 
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
@@ -8700,6 +8789,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 ## Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ## 5. Validation Gate
 
@@ -8910,6 +9001,8 @@ The last five items restate the merged query-planner section's own validation ga
 
 ## Changelog
 
+- 1.2.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
+
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
@@ -9014,6 +9107,8 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ## 5. Validation Gate
 
@@ -9274,6 +9369,8 @@ export async function GET(req: NextRequest) {
 ### Output — code first
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ## 6. Validation Gate
 

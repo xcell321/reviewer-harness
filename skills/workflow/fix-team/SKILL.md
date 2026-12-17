@@ -1,7 +1,7 @@
 ---
 name: fix-team
 description: Run an 11-agent fix — 8 domain fixers (audit-team's eight areas; the backend fixer also applies ub-mode, and the frontend fixer also applies design-taste-frontend, ui-ux-pro-max, and vengeance-ui) plus ub-mode, superpowers, and a verification agent — over an audit report's findings, each applying the relevant skills, fix-only, no new features. The fix plan is written first and approved by the user; the verification agent runs last. Merged verification with the coordinator; the user picks what to fix.
-version: 1.2.0
+version: 1.3.0
 ---
 
 ## Skill: Fix Team (fix-team)
@@ -46,7 +46,7 @@ The superpowers agent runs FIRST (it writes the fix plan). The nine fixers run i
 
 **Every agent also applies safe-editing, debug-first, no-hallucination, instruction_registers** — surgical edits only; root-cause first; every fix cites the finding's file:line + evidence; the target and action registers are named before building, and exactly one clarifying question is asked when they are ambiguous.
 
-**The report is written with explain-bisaya** — fixes in plain Bisaya, technical detail (file paths, code, SQL, test output) in English.
+**The report is written in simple English** — fixes in plain, easy English; technical detail (file paths, code, SQL, test output) stays exact.
 
 **Not applied, on purpose: clone.** Clone is a build skill (reproduce a design from a URL) — there is nothing for it to fix. Listing it as "applied" would be a label, not a real fix. If the target itself is a clone task, run `clone` separately, not inside a fix.
 
@@ -111,6 +111,8 @@ The superpowers agent runs FIRST (it writes the fix plan). The nine fixers run i
 
 **Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -122,7 +124,7 @@ Before reporting the task done, check each line against the actual work:
 - [ ] Coordinator re-ran the gates centrally (tests, build, lint, typecheck, PGlite/Deno where they apply) — exit codes checked, not just pass counts
 - [ ] Regressions from the previous round re-checked and called out first
 - [ ] Push manifest prepared (NUL-delimited, trailing NUL, count verified); nothing pushed
-- [ ] Report in Bisaya, technical detail in English
+- [ ] Report in simple English, technical detail exact
 - [ ] Chat report is summary lines only (counts, gate results, pending); per-fix evidence in the report file; execution silent except the approval gate, blockers, and the final summary
 
 ### Examples

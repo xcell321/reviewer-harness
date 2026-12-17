@@ -246,6 +246,8 @@ Low-confidence items (flagged for manual review):
 
 **Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the bug hunt done, check each line against the actual run:

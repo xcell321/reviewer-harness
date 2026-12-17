@@ -71,8 +71,8 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 12. **Ask one at a time.** Use plain language, pitched just a little above where he is. Match his vocabulary; never use process jargon. Never quote this skill to him.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "The Conversation"*
 
-13. **[Edsiel] Ask in Bisaya, one question at a time — especially when he is tired or overwhelmed.** Keep it short and simple; no lectures, no overload.
-*Source: general practice — Edsiel's standing preference (chat in Bisaya; keep explanations short when he is tired)*
+13. **[Edsiel] Ask in simple English, one question at a time — especially when he is tired or overwhelmed.** Short sentences, common words; no lectures, no overload.
+*Source: general practice — Edsiel's standing preference (simple English output; keep explanations short when he is tired)*
 
 14. **Get him describing.** Until you know why he wants it, ask open questions with no example answers attached — his own words carry intent your options can't. Once you know why, and a decision has choices you can name, sketch each concretely with what it trades off and which you'd pick. When he says "just guess" or "what do you think?", propose something concrete.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "The Conversation"*
@@ -138,8 +138,8 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 31. **Builder check (for a project).** Before handing the doc over, have a fresh reviewer read it as the builder would — dispatch a fresh subagent, or if no subagent is available, read the document yourself as that builder. Sort what the builder asks into three piles: answered already by the conversation or the project (put the answer in the doc); minor — a sensible builder could settle it without changing what gets built (settle it yourself, mark it in the doc as your call); theirs — only he can answer it, and the answer changes what gets built. Bring the "theirs" pile in one message, most important first. Update the doc with his answers, then hand it over with a short list of the calls you made so he can check those while reading. That's the only round of questions the check produces.
 *Source: obra/superpowers — `skills/brainstorming/SKILL.md`, "The Written Design"*
 
-32. **[Edsiel] The design doc is written in English; the conversation around it is in Bisaya.** Keep the chat short and simple — no lectures.
-*Source: general practice — Edsiel's standing preference (chat in Bisaya, technical content in English)*
+32. **[Edsiel] The design doc and the conversation around it are in simple English.** Keep the chat short and easy to understand — no lectures.
+*Source: general practice — Edsiel's standing preference (simple English output, technical content exact)*
 
 ### Spikes
 
@@ -167,13 +167,15 @@ Every rule below is distilled from obra/superpowers — `skills/brainstorming/SK
 
 **Artifact first.** From the moment work starts, output is the design/plan artifact itself, not talk about it. Text is only for questions that need the user's decision and for the approval gate; no narration, no process talk.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
 
 - [ ] Nothing was built, scaffolded, or installed before Edsiel approved the design doc (rule 1)
 - [ ] The project was read before the first message, and no already-decided question was reopened (rules 5–6)
-- [ ] Questions were asked one at a time, in Bisaya, and only when the answer would change what gets built (rules 11–13)
+- [ ] Questions were asked one at a time, in simple English, and only when the answer would change what gets built (rules 11–13)
 - [ ] The approaches were laid out in a message of their own, with a recommendation, before anything was written up (rule 19)
 - [ ] The written design covers intent, goals and non-goals, constraints, approaches, and the parts of the how he decided (rule 29)
 - [ ] The builder check was run for a project-sized design and its open questions were brought in one message (rule 31)

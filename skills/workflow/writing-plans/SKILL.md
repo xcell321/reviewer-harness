@@ -1,7 +1,7 @@
 ---
 name: writing-plans
 description: Turn an approved spec or design doc into an implementation plan for an engineer who hasn't seen the codebase — bite-sized TDD tasks, each ending in a testable deliverable and a commit.
-version: 1.2.0
+version: 1.3.0
 ---
 
 ## Skill: writing-plans
@@ -121,12 +121,14 @@ Every rule below is distilled from obra/superpowers — `skills/writing-plans/SK
 18. **Offer the two execution methods and recommend one:** **Subagent-driven** — a fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review. **Native** — the agent implements every task directly in this session, then one fresh review of the whole branch at the end. Cheapest and fastest; no independent review until the end. Recommend one with one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost. Then ask: does the plan capture what he wants, and which approach should we use?
 *Source: obra/superpowers — `skills/writing-plans/SKILL.md`, "Execution Handoff" (adapted: the source names superpowers:subagent-driven-development and superpowers:executing-plans; the harness has no such sub-skills, so the methods are described in generic terms)*
 
-19. **[Edsiel] The plan is written in English; the conversation around it is in Bisaya.** Keep the chat short and simple.
-*Source: general practice — Edsiel's standing preference (chat in Bisaya, technical content in English)*
+19. **[Edsiel] The plan and the conversation around it are in simple English.** Keep the chat short and easy to understand.
+*Source: general practice — Edsiel's standing preference (simple English output, technical content exact)*
 
 ### Output — artifact first
 
 **Artifact first.** From the moment work starts, output is the design/plan artifact itself, not talk about it. Text is only for questions that need the user's decision and for the approval gate; no narration, no process talk.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 

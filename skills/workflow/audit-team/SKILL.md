@@ -1,7 +1,7 @@
 ---
 name: audit-team
 description: Run an 8-agent parallel audit — 5 skill specialists (api-security, devops via nodejs-quality, ux-edge-states, backend-performance via nodejs-quality, system-design) plus 3 area agents (backend, frontend, DevOps) — over a target repo, each applying the relevant reviewer-harness skills, report-only, no edits. Merged triage with severities; the user picks what to fix.
-version: 1.2.0
+version: 1.3.0
 ---
 
 ## Skill: audit-team
@@ -43,7 +43,7 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 
 **Every agent also applies no-hallucination** — every finding cites a real file and line, and every claim about what runs or passes is backed by evidence the agent actually saw.
 
-**The report is written with explain-bisaya** — findings in plain Bisaya, technical detail (file paths, code, SQL) in English.
+**The report is written in simple English** — findings in plain, easy English; technical detail (file paths, code, SQL) stays exact.
 
 **Not applied, on purpose: clone.** Clone is a build skill (reproduce a design from a URL) — there is nothing for it to audit. Listing it as "applied" would be a label, not a real check. If the target itself is a clone task, run `clone` separately, not inside an audit.
 
@@ -96,6 +96,8 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 
 **Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
 
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -105,7 +107,7 @@ Before reporting the task done, check each line against the actual work:
 - [ ] Every finding has file:line (or run URL) + evidence + severity
 - [ ] Regressions from the previous round re-checked and called out first
 - [ ] Merged report triaged (Blockers / Warnings / Suggestions), overlaps deduped, no fix started; chat shows counts + Blockers/Warnings one line each, full evidence in the report file; execution silent except blockers and the final summary
-- [ ] Report in Bisaya, technical detail in English
+- [ ] Report in simple English, technical detail exact
 
 ### Examples
 

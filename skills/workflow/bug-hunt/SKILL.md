@@ -1,7 +1,7 @@
 ---
 name: bug-hunt
 description: Run adversarial bug hunting on a codebase with 4 category-scoped Hunters in parallel, merge and dedupe their findings, then verify each claim with an isolated Skeptic and Referee before reporting confirmed bugs by severity. Report-only; invoke as /bug-hunt, /bug-hunt [path], or /bug-hunt -b <branch> [--base <base>].
-version: 1.2.0
+version: 1.3.0
 ---
 
 ## Skill: bug-hunt
@@ -247,6 +247,8 @@ Low-confidence items (flagged for manual review):
 ### Output — findings first
 
 **Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
 
 ### Validation gate
 
