@@ -510,6 +510,12 @@ See `references/pr-attachments.md` for alt text, inline references, size limits 
 * **Attaching screenshots and videos to pull requests** `references/pr-attachments.md`
 * **Inspecting element attributes** `references/element-attributes.md`
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -532,6 +538,8 @@ Before reporting the task done, check each line against the actual work:
 No external source is cited in this skill; the rules stand as written (general practice).
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
 

@@ -16,7 +16,7 @@ One sync to bind them all,
 and in your codebase, protect them.
 ```
 
-![version](https://img.shields.io/badge/version-1.23.0-blue)
+![version](https://img.shields.io/badge/version-1.26.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellowgreen)
 ![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -143,7 +143,7 @@ reviewer status
 Expected output (version number varies):
 
 ```
-Harness : reviewer-harness v1.23.0
+Harness : reviewer-harness v1.24.0
 Target  : /path/to/your/project
 Runtimes:
   - opencode → .opencode/instructions.md
@@ -253,14 +253,14 @@ npx reviewer-harness skills add no-hallucination
 A skill is a playbook: a short, checkable set of rules for one job (safe editing, API security, UI taste, debugging, and so on), distilled from real, reputable sources — not generic advice. Every rule cites its source.
 
 ```bash
-reviewer skills list            # see all 42 bundled skills, grouped by category (+ which are enabled)
+reviewer skills list            # see all 43 bundled skills, grouped by category (+ which are enabled)
 reviewer skills add <name>      # install into the project and enable it in the config
 reviewer skills remove <name>   # disable it in the config and remove it
 ```
 
-The skills are organized into **8 categories** — in the harness and, mirrored, in your project's `skills/` folder: `workflow` (7), `frontend` (13), `quality` (6), `backend` (2), `security` (2), `ai-engineering` (2), `architecture` (2), `database` (8). Every skill lives in its own folder as `skills/<category>/<name>/SKILL.md`, the layout used by iging/sauron.
+The skills are organized into **8 categories** — in the harness and, mirrored, in your project's `skills/` folder: `workflow` (8), `frontend` (13), `quality` (6), `backend` (2), `security` (2), `ai-engineering` (2), `architecture` (2), `database` (8). Every skill lives in its own folder as `skills/<category>/<name>/SKILL.md`, reviewer-harness's own folder layout.
 
-All 42 bundled skills:
+All 43 bundled skills:
 
 | Skill | What it does |
 |---|---|
@@ -286,6 +286,7 @@ All 42 bundled skills:
 | `nodejs-quality` | 93 Node.js backend rules from nodebestpractices — errors, structure, testing, production, security, plus the merged backend-performance (19) and devops-basics (12) rule sets. |
 | `php-principles` | Modern PHP 8.x engineering rules — strict typing, PSR architecture, security hardening, error discipline, static analysis gates. |
 | `audit-team` | Run an 8-agent parallel audit — 5 skill specialists plus 3 area agents — report-only, no edits. |
+| `bug-hunt` | Adversarial bug hunting — 4 category Hunters in parallel, merge/dedupe, then Skeptic and Referee verification. Report-only. |
 | `ub-mode` | Uncle Bob mode — Clean Code discipline from Robert C. Martin: TDD first, CRAP < 10. |
 | `refactor` | Dedicated reorganization pass — split oversized files, separate mixed concerns, arrange folders by feature, behavior unchanged. Fowler-grounded, approval-gated, report = folder tree + moves table. |
 | `design-taste-frontend` | Anti-slop design taste from Leonxlnx/taste-skill — layout, palettes, type, heroes, copy ban lists. Includes a 3-tier design-token architecture (rules 60–65, merged from iging/sauron). |
@@ -307,7 +308,7 @@ All 42 bundled skills:
 | `sqlite-principles` | SQLite production rules — WAL pragmas, single-writer discipline, Litestream backup, Turso edge replicas, Postgres graduation criteria. |
 | `supabase-principles` | Supabase backends done safely — Row Level Security on every table, edge functions, realtime channels. Includes deep PostgreSQL query-planner optimization (merged in). |
 
-The `database` skills, `php-principles` (in `backend`), and `api-design` (in `architecture`) come from [iging/sauron](https://github.com/iging/sauron) (MIT-licensed) — the harness reviewer-harness was modeled on. Eight database skills remain verbatim standalone skills with their original frontmatter; on 2026-11-13 `zero-downtime-table-partitioning` and `postgres-query-planner-optimization` were merged into `database-migration` and `supabase-principles`, so those two files now carry clearly marked merged sections. The `graph` command's engine (`lib/graph.js`) is likewise a port of sauron's codebase knowledge graph generator (MIT), adapted to the harness's `.reviewer-harness/graph/` output folder and branding, with the port's changes listed in the file's header.
+The `database` skills, `php-principles` (in `backend`), and `api-design` (in `architecture`) come from [iging/sauron](https://github.com/iging/sauron) (MIT-licensed), adapted into reviewer-harness, Edsiel's own harness. Eight database skills remain verbatim standalone skills with their original frontmatter; on 2026-11-13 `zero-downtime-table-partitioning` and `postgres-query-planner-optimization` were merged into `database-migration` and `supabase-principles`, so those two files now carry clearly marked merged sections. The `graph` command's engine (`lib/graph.js`) is likewise a port of the upstream iging/sauron codebase knowledge graph generator (MIT), adapted to reviewer-harness's `.reviewer-harness/graph/` output folder and branding, with the port's changes listed in the file's header.
 
 Enabled skills render below the rules in every instruction file — and sync also generates a **slash command** for each one (`.opencode/commands/<name>.md` and `.claude/commands/<name>.md`), so every enabled skill appears in the `/` menu of OpenCode and Claude, ready to invoke on a specific task: `/safe-editing`, `/no-hallucination`, and so on.
 
@@ -346,9 +347,9 @@ Four guardrails run before any file is written:
 
 ### Scale limit — instruction files grow linearly with skills
 
-Every enabled skill is inlined in full into every instruction file, bundle, and slash command. Measured today (38 skills, full init): **522,324 bytes** of skill source → **5,216,318 bytes** of generated output across 257 files (**10×** amplification); `CLAUDE.md` alone is **512,151 bytes**. Growth is linear: at 2× the skills (76), each instruction file would be ≈ 1 MB.. The binding constraint is the AI runtime's context window, not disk.
+Claude Code, Gemini, OpenCode, and Cline load skills lazily: their instruction files carry a name-only index and each playbook lives in `.claude/skills/<name>/SKILL.md` (Claude), the shared `.agents/skills/<name>/SKILL.md` (Gemini/OpenCode), or `.cline/skills/<name>/SKILL.md` (Cline). Measured today (43 skills, full init): **715,640 bytes** of skill source; `CLAUDE.md` is **2,738 bytes**, `GEMINI.md` is **2,731 bytes**, and `.clinerules` is **2,730 bytes** — down from **704,057 bytes** when Cline inlined every skill. The binding constraint is the AI runtime's context window, not disk.
 
-**Target ceiling the project accepts: total generated output ≤ 10 MB, and no single instruction file larger than 1 MB** — at today's skill sizes, the 1 MB per-file ceiling binds first, at roughly 2× today's skills (≈ 72 skills). Two cheap wins already reduce the amplification: shared bundle directories are written once (Freebuff + Antigravity share `.agents/skills`), and each skill's content is built once per `sync` run instead of once per runtime.
+**Target ceiling the project accepts: total generated output ≤ 10 MB, and no single instruction file larger than 1 MB** — at today's skill sizes, the 1 MB per-file ceiling binds first, at roughly 1.6× today's skills (≈ 67 skills). Two cheap wins already reduce the amplification: shared bundle directories are written once (Freebuff + Antigravity share `.agents/skills`), and each skill's content is built once per `sync` run instead of once per runtime.
 
 Beyond that ceiling, the fix is a re-architecture (summaries + lazy-loading skills on demand) — that is **out of scope** for this fix; nothing here shrinks the files, it only documents the limit and the ceiling.
 
@@ -424,7 +425,7 @@ One of the rules orders the AI to read the memory first, and to write what it le
 
 ### This repo governs itself
 
-reviewer-harness eats its own cooking: the instruction files at this repo's root — `.opencode/instructions.md`, `CLAUDE.md`, `GEMINI.md`, `.clinerules` — plus the agents and commands in `.opencode/` and `.claude/` and the skill bundles in `.agents/skills/`, `.github/skills/`, and `.qoder/skills/` are **generated by reviewer-harness itself** from its own `harness.config.json`. Open this repo in any AI coding tool and the tool follows the harness's own rules while working on the harness. To refresh them after editing the config, just run `node bin/cli.js sync` here.
+reviewer-harness eats its own cooking: the instruction files at this repo's root — `.opencode/instructions.md`, `CLAUDE.md`, `GEMINI.md`, `.clinerules` — plus the agents and commands in `.opencode/` and `.claude/` and the skill bundles in `.agents/skills/`, `.cline/skills/`, `.github/skills/`, and `.qoder/skills/` are **generated by reviewer-harness itself** from its own `harness.config.json`. Open this repo in any AI coding tool and the tool follows the harness's own rules while working on the harness. To refresh them after editing the config, just run `node bin/cli.js sync` here.
 
 ## Sandboxing and security notice
 
@@ -455,7 +456,7 @@ Requires Node.js 18+ (no dependencies). Run these inside your project — every 
 
 | Command | What it does |
 |---|---|
-| `reviewer skills list` | List all 42 bundled skills, grouped by category (+ which are enabled) |
+| `reviewer skills list` | List all 43 bundled skills, grouped by category (+ which are enabled) |
 | `reviewer skills add <name>` | Install a skill into the project and enable it in the config |
 | `reviewer skills remove <name>` | Disable a skill and remove it |
 | `reviewer agents list` | List the bundled sub-agents |
@@ -528,12 +529,13 @@ Check that you edited the config in the same folder you are syncing (`--target` 
 11. ✅ v1.16.0 — playwright-cli skill (28 skills): real browser testing for coding agents
 12. ✅ v1.17.0 — init v2: one command sets up everything — project detection (name, stack, goal, real validation commands) → adapted config → all skills, agents, commands → seeded memory → sync, with a receipt; re-running init refreshes instead of overwriting
 13. ✅ v1.17.1 — less hassle edition: brainstorming hands off to writing-plans automatically after design approval, and the skills are organized into 8 category folders — in the harness and mirrored in every project it sets up
-14. ✅ v1.18.0 — sauron-grade edition: all 34 skills retrofitted to one house template (Purpose, When to use, Rules, Validation gate, Examples, Sources, Changelog) with per-skill SemVer versions, a template validation gate in `validate` and CI, the sauron database clones and merges landed, and every skill in folder layout
+14. ✅ v1.18.0 — house-template edition: all 34 skills retrofitted to one house template (Purpose, When to use, Rules, Validation gate, Examples, Sources, Changelog) with per-skill SemVer versions, a template validation gate in `validate` and CI, the upstream database clones and merges landed, and every skill in folder layout
 15. ✅ v1.19.0 — knowledge graph edition: the `graph` command (ported from iging/sauron's engine, MIT) maps any codebase into graph.json + graph-report.md + graph.html — dependencies, circular imports, god modules — across 11 languages, zero dependencies
 16. ✅ v1.20.0 — audit fix edition: the harness audited itself (78 findings) and fixed every non-deferred one — sync can no longer delete hand-written files or escape the project through symlinks, removed skills stay removed, the graph visualizer is truly standalone (vis-network vendored, zero network requests) and XSS-safe, the import parser no longer hangs on minified files, and the sync↔skills import cycle is dissolved (the repo's own graph now reports 0 cycles); suite 106 tests
 17. ✅ v1.21.0 — client-trust edition: api-security grows from 14 to 17 rules (skill v1.1.0) with a "Never trust the client" section — public env-prefix secrets (`VITE_` / `NEXT_PUBLIC_`), mass assignment + server-side checkout pricing, and Row Level Security as the authorization layer — every rule source-cited (OWASP API3:2023/API8:2023, Vite, Supabase and PostgreSQL docs) and effect-tested baseline-vs-new against a seeded vulnerable sample
 18. ✅ v1.22.0 — short-command edition: the CLI answers to `reviewer` (a second bin name; `reviewer-harness` keeps working), and the long subcommands gain short forms — `check` for `validate`, `cmd` for `commands`, `ls` for `list`, `rm` for `remove` — so `reviewer memory init` replaces `reviewer-harness memory init`
 19. ✅ v1.23.0 — second-brain edition: the memory grows Graphify/ICM wings — frontmatter + EXTRACTED tags + REPORT.md audit (Phase 1), agent-proposed INFERRED edges with confidence, communities and surprising connections via the new `memory-inferred-edges` skill (Phase 2), a `reviewer context "<question>"` retrieval command that walks the graph within a token budget so the AI reads ~5 notes instead of the whole memory (Phase 3), ICM-lite stage folders (00-inbox → 01-active → 02-decisions → 03-archive) with CONTEXT.md contracts (Phase 4), and a read-only Obsidian bridge via config `vaultPath` (Phase 5). Plus the new `refactor` skill (36 bundled skills): a Fowler-grounded, approval-gated reorganization pass whose report is a folder tree + moves table
+20. ✅ v1.24.0 — code-first edition: the new `bug-hunt` skill (43 bundled skills) hunts bugs with 4 category Hunters in parallel, merge/dedupe, an adversarial Skeptic, and a final Referee (adapted from danpeg/bug-hunt, MIT; effect-tested on a real project: 108 raw findings → 77 confirmed bugs); every skill's output is trimmed to Edsiel's rule — work maximized, text minimized, silent execution, code shown only when something was actually fixed or added, and from the moment work starts the output is code, not talk (coding skills must output code; findings/artifact skills output the findings/artifact); branding names reviewer-harness as Edsiel's own harness with upstream kept as reference
 
 ## Contributing & Security
 

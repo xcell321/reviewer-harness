@@ -1,7 +1,7 @@
 ---
 name: motion-hover
 description: Use when building pointer/hover motion: spring physics, 3D card tilt, cursor spotlight, floating hover-preview cards, drag-with-spring chips and notes, or a consistent set of CSS hover micro-interactions.
-version: 1.0.1
+version: 1.2.0
 ---
 
 ## Skill: motion-hover
@@ -392,6 +392,12 @@ Small, fast, compositor-friendly hovers done in pure CSS `transition` + `:hover`
 ### Source
 - `assets/css/style.css:36-143,200-208,306-315,378-389,712-715,728-738`
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -415,6 +421,8 @@ Before reporting the task done, check each line against the actual work:
 - Hover micro-interaction timings (150–300ms, ease-out) — general practice.
 
 ### Changelog
+
+- 1.1.1 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.1 — 2026-12-13 — Added the five house-template sections (Purpose, When to use, Validation gate, Examples, Sources, Changelog); recipes unchanged.
 - 1.0.0 — 2026-12-13 — Initial version (grouped hover skills, 7 recipes).

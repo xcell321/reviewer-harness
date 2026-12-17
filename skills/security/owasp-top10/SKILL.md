@@ -1,7 +1,7 @@
 ---
 name: owasp-top10
 description: OWASP Top 10 web security risks — check every app against these before shipping. The industry standard for web security.
-version: 1.0.0
+version: 1.2.0
 ---
 
 ## Skill: owasp-top10
@@ -39,6 +39,12 @@ The OWASP Top 10 is the industry-standard list of the most critical web security
 9. **Logging & Monitoring Failures.** Breaches go undetected. Fix: log auth events, input validation failures, and access-control denials; alert on anomalies; retain logs securely. *Source: https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/*
 10. **Server-Side Request Forgery (SSRF).** App fetches attacker-chosen URLs. Fix: validate and whitelist URLs; block internal network access; disable unused URL schemas. *Source: https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/*
 
+### Output — code first
+
+**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -65,5 +71,7 @@ Before reporting the task done, check each line against the actual work:
 - Practice: https://github.com/juice-shop/juice-shop
 
 ### Changelog
+
+- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

@@ -211,6 +211,31 @@ test("removing a skill deletes its generated files", () => {
   assert.match(JSON.stringify(results), /debug-first/);
 });
 
+test("N-4: orphan sweep skips runtime dirs that exist as regular files — no raw ENOTDIR", () => {
+  const dir = makeProject({ runtimes: [], skills: [] });
+  // The audit's fixture, plus the slash-command twin: a bundle dir
+  // and a command dir whose paths exist as regular files. Nothing is
+  // staged for those runtimes, so sync's preflight never diagnoses
+  // them — the sweep itself must not die scandir-ing a file.
+  mkdirSync(join(dir, ".agents"), { recursive: true });
+  writeFileSync(join(dir, ".agents", "skills"), "I am a file, not a directory");
+  mkdirSync(join(dir, ".claude"), { recursive: true });
+  writeFileSync(join(dir, ".claude", "commands"), "I am a file, not a directory");
+
+  const results = sync({ targetDir: dir });
+  assert.ok(Array.isArray(results), "sync completes instead of throwing ENOTDIR");
+  assert.equal(
+    readFileSync(join(dir, ".agents", "skills"), "utf8"),
+    "I am a file, not a directory",
+    "the file is left untouched"
+  );
+  assert.equal(
+    readFileSync(join(dir, ".claude", "commands"), "utf8"),
+    "I am a file, not a directory",
+    "the file is left untouched"
+  );
+});
+
 test("backups of enabled skills survive a sync", () => {
   const dir = makeProject({ runtimes: ["freebuff"], skills: ["debug-first"] });
   sync({ targetDir: dir });
@@ -296,10 +321,10 @@ test("freebuff and antigravity do not write the same bundle dir twice", () => {
 test("the scale limit is documented with the measured numbers", () => {
   for (const doc of ["../README.md", "../CONTRIBUTING.md"]) {
     const text = readFileSync(new URL(doc, import.meta.url), "utf8");
-    assert.match(text, /522,324/, `${doc} states the measured skill source size`);
-    assert.match(text, /5,216,318/, `${doc} states the measured generated output`);
-    assert.match(text, /512,151/, `${doc} states the measured CLAUDE.md size`);
-    assert.match(text, /10×/, `${doc} states the 9x amplification`);
+    assert.match(text, /715,640/, `${doc} states the measured skill source size`);
+    assert.match(text, /704,057/, `${doc} states the measured inlining instruction file size`);
+    assert.match(text, /2,731/, `${doc} states the measured GEMINI.md size`);
+    assert.match(text, /2,738/, `${doc} states the measured CLAUDE.md size`);
     assert.match(text, /ceiling/i, `${doc} states the target ceiling`);
     assert.match(text, /out of scope/i, `${doc} says a re-architecture is out of scope`);
   }

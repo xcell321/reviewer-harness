@@ -14,3 +14,5 @@ Check:
 Focus: $ARGUMENTS
 
 Report as VIOLATION / WARNING. If it is clean, say it is clean.
+
+Language: simple English only — brief but well explained, short sentences and common words, so anyone can understand it even if their English is not strong.

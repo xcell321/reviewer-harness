@@ -1,7 +1,7 @@
 ---
 name: audit-team
 description: Run an 8-agent parallel audit — 5 skill specialists (api-security, devops via nodejs-quality, ux-edge-states, backend-performance via nodejs-quality, system-design) plus 3 area agents (backend, frontend, DevOps) — over a target repo, each applying the relevant reviewer-harness skills, report-only, no edits. Merged triage with severities; the user picks what to fix.
-version: 1.0.0
+version: 1.3.0
 ---
 
 ## Skill: audit-team
@@ -43,7 +43,7 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 
 **Every agent also applies no-hallucination** — every finding cites a real file and line, and every claim about what runs or passes is backed by evidence the agent actually saw.
 
-**The report is written with explain-bisaya** — findings in plain Bisaya, technical detail (file paths, code, SQL) in English.
+**The report is written in simple English** — findings in plain, easy English; technical detail (file paths, code, SQL) stays exact.
 
 **Not applied, on purpose: clone.** Clone is a build skill (reproduce a design from a URL) — there is nothing for it to audit. Listing it as "applied" would be a label, not a real check. If the target itself is a clone task, run `clone` separately, not inside an audit.
 
@@ -65,11 +65,14 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 6. **Check regressions against the previous round.** When a prior fix round exists, each agent re-checks the findings that round claimed to fix. A fix that did not hold is a Blocker, even if it looks small — a regression means the verification step failed, not just the code.
    *Source: Pantry audit round 3 found 1 regression (donor exact addresses readable via API again) among otherwise-holding round-2 fixes.*
 
-7. **The coordinator merges, dedupes, and triages — then stops.** One merged report: counts by severity, findings grouped by agent, regressions called out first. Overlapping findings from a specialist and an area agent merge into one. No maximal fix plan: the user picks what to fix ("ayaw ayoha ang dili guba" — don't fix what isn't broken). Never start fixing in the same run as the audit.
+7. **The coordinator merges, dedupes, and triages — then stops.** One merged report file holding every finding with its evidence; the chat report is direct to the point: counts by severity, regressions called out first, and Blockers/Warnings one line each. Suggestions and full evidence stay in the report file, shown in chat only on request; findings are not grouped by agent in chat. Overlapping findings from a specialist and an area agent merge into one. No maximal fix plan: the user picks what to fix ("ayaw ayoha ang dili guba" — don't fix what isn't broken). Never start fixing in the same run as the audit.
    *Source: the user's standing triage rule; Pantry audit rounds 1–3 were all report-only, fix was a separate decision.*
 
 8. **Verify the verification.** The coordinator spot-checks each agent's headline claims (re-read the cited file, re-run the cited command) before the report goes to the user. A pass count is not proof — check the exit code and the "Errors" line too.
    *Source: Pantry round 2 — "70/70 tests pass" hid 1 unhandled error; the suite's exit code was the real signal.*
+
+9. **Work silently; do not narrate execution.** Agents and coordinator give no step-by-step or per-file narration while auditing. Speak only when a blocker or error needs attention and in the final direct-to-the-point summary. A blocker/error message states only the blocker, its impact, and the decision or fix needed.
+   *Source: project rule — the user's direct-to-the-point output requirement (2026-12-16); repeated execution text costs tokens*
 
 ### Agent briefs (copy into each agent's brief)
 
@@ -89,6 +92,12 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 
 **8 — devops area agent brief:** "Audit the live shipping path of <repo> at <commit>. Read this skill first and apply it genuinely, not as a label: nodejs-quality — in particular the CI guidance in the 'Also apply' part of its DevOps Basics section. Check: CI is green on this exact commit (read the Actions/runs page, not the workflow file — a workflow file is not proof); tests really pass (pass count AND exit code AND the 'Errors' line); build, lint, and typecheck clean; migrations are idempotent and re-runnable (every CREATE has DROP IF EXISTS / IF NOT EXISTS / CREATE OR REPLACE); deploy config matches the live target; no secrets in the repo. Report-only — do not edit anything. Every finding: severity (Blocker/Warning/Suggestion), file:line or run URL, evidence, and what breaks in real use."
 
+### Output — findings first
+
+**Findings first.** From the moment work starts, output is the findings themselves — summary counts first, then severity, file:line, and evidence. No narration and no process talk around them; full detail stays in the report file or comes on request.
+
+**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -97,8 +106,8 @@ Before reporting the task done, check each line against the actual work:
 - [ ] All eight agents ran in parallel, each read its skills first
 - [ ] Every finding has file:line (or run URL) + evidence + severity
 - [ ] Regressions from the previous round re-checked and called out first
-- [ ] Merged report triaged (Blockers / Warnings / Suggestions), overlaps deduped, no fix started
-- [ ] Report in Bisaya, technical detail in English
+- [ ] Merged report triaged (Blockers / Warnings / Suggestions), overlaps deduped, no fix started; chat shows counts + Blockers/Warnings one line each, full evidence in the report file; execution silent except blockers and the final summary
+- [ ] Report in simple English, technical detail exact
 
 ### Examples
 
@@ -119,4 +128,7 @@ Before reporting the task done, check each line against the actual work:
 
 ### Changelog
 
+- 1.2.0 (2026-12-16) — Findings-first output rule: from the moment work starts, output is the findings themselves (counts first, then severity, file:line, evidence) with no narration or process talk around them. Work rules unchanged.
+
+- 1.1.0 — 2026-12-16 — Output trim only: chat report is counts + Blockers/Warnings one line each (Suggestions and full evidence in the report file, no per-agent grouping in chat), and rule 9 adds silent execution. Findings evidence standard unchanged. Execution is silent by default and code is shown only when something was actually fixed or added; full detail on explicit request. No working rule, verification, or evidence requirement was weakened. Reason: repeated execution text and verbose reports cost too many tokens.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

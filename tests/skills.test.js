@@ -210,7 +210,7 @@ function assertQuotedDescription(content, skill) {
 
 test("generated frontmatter parses as strict YAML", () => {
   const bundled = loadBundledSkills();
-  assert.equal(bundled.length, 42);
+  assert.equal(bundled.length, 43);
   // rea + ub-mode are the two the audit proved unparseable (their
   // descriptions contain ": " — rea col 73, ub-mode col 97).
   for (const name of ["rea", "ub-mode"]) {
@@ -218,7 +218,7 @@ test("generated frontmatter parses as strict YAML", () => {
     assert.match(skill.description, /: /);
     assertQuotedDescription(skillCommandContent(skill, bundled), skill);
   }
-  // All 36 bundled skills, command + bundle form.
+  // All 43 bundled skills, command + bundle form.
   for (const skill of bundled) {
     assertQuotedDescription(skillCommandContent(skill, bundled), skill);
     const bundle = skillBundleContent(skill, bundled);
@@ -293,6 +293,18 @@ test("agent and command frontmatter quotes descriptions", () => {
   assert.match(
     readFileSync(join(dir, ".claude", "commands", "review.md"), "utf8"),
     new RegExp(`description: '${cmdDesc.replace(/'/g, "''")}'`)
+  );
+});
+
+test("a directory named SKILL.md is not scanned as a skill file (Suggestion 16)", () => {
+  const dir = makeTempDir();
+  mkdirSync(join(dir, "skills", "quality", "debug-first", "SKILL.md"), { recursive: true });
+  // Pre-fix: the scan accepted the directory via existsSync and
+  // loadSkills died reading it with a raw EISDIR. Post-fix the scan
+  // ignores it, so the enabled skill is simply reported missing.
+  assert.throws(
+    () => loadSkills(dir, { skills: ["debug-first"] }),
+    /has no file in skills\//
   );
 });
 

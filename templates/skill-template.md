@@ -11,6 +11,8 @@ version: 1.0.0
   Copy this file to skills/<category>/<skill-id>/SKILL.md and fill every section.
 
   House rules (reviewer-harness):
+  - Output language: simple English only — brief but well explained, short
+    sentences and common words. Only explain-bisaya outputs Bisaya.
   - Every rule cites its source. A concept the sources do not cover is labeled
     "general practice". Never invent a rule.
   - Rules are checkable: a reviewer must be able to verify each rule in the work.
