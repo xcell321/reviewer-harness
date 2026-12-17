@@ -322,7 +322,8 @@ test("the scale limit is documented with the measured numbers", () => {
   for (const doc of ["../README.md", "../CONTRIBUTING.md"]) {
     const text = readFileSync(new URL(doc, import.meta.url), "utf8");
     assert.match(text, /715,640/, `${doc} states the measured skill source size`);
-    assert.match(text, /704,209/, `${doc} states the measured inlining instruction file size`);
+    assert.match(text, /704,057/, `${doc} states the measured inlining instruction file size`);
+    assert.match(text, /2,731/, `${doc} states the measured GEMINI.md size`);
     assert.match(text, /2,738/, `${doc} states the measured CLAUDE.md size`);
     assert.match(text, /ceiling/i, `${doc} states the target ceiling`);
     assert.match(text, /out of scope/i, `${doc} says a re-architecture is out of scope`);
