@@ -12,10 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # The full Node support range (package.json engines: >=18)
-          # on Linux, plus the current Node on Windows and macOS —
-          # the platforms the installers and CRLF-sensitive paths
-          # promise to support.
           - os: ubuntu-latest
             node: 18
           - os: ubuntu-latest
@@ -35,8 +31,6 @@ jobs:
         shell: bash
       - run: npm run check
         shell: bash
-      # The bundled-skill template gate, run directly so it does not
-      # depend on any single test file's survival.
       - run: node bin/cli.js validate
 
   docker:
@@ -44,6 +38,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # S-6: the Dockerfile is part of the shipping path — a broken
-      # image must fail CI, not merge green untested.
       - run: docker build -t reviewer-harness .
+
+  installer:
+    name: installer (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Install via install.sh and smoke-test the binary
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          export npm_config_prefix="$RUNNER_TEMP/reviewer-install"
+          mkdir -p "$npm_config_prefix"
+          bash bin/install.sh
+          export PATH="$npm_config_prefix/bin:$PATH"
+          reviewer --help
+          reviewer --version
+      - name: Install via install.ps1 and smoke-test the binary
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $prefix = Join-Path $env:RUNNER_TEMP "reviewer-install"
+          New-Item -ItemType Directory -Force $prefix | Out-Null
+          $env:npm_config_prefix = $prefix
+          try { & ./bin/install.ps1 } catch { Write-Error $_; exit 1 }
+          $env:PATH = "$prefix;$env:PATH"
+          reviewer --help
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          reviewer --version
+          if ($LASTEXITCODE -ne 0) { exit 1 }
