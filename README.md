@@ -347,7 +347,7 @@ Four guardrails run before any file is written:
 
 ### Scale limit — instruction files grow linearly with skills
 
-Every enabled skill is inlined in full into every instruction file, bundle, and slash command. Measured today (43 skills, full init): **653,606 bytes** of skill source → **6,516,091 bytes** of generated output across 282 files (**10×** amplification); `CLAUDE.md` alone is **641,877 bytes**. Growth is linear: at 2× the skills (86), each instruction file would be ≈ 1.28 MB. The binding constraint is the AI runtime's context window, not disk.
+Claude Code loads skills lazily: `CLAUDE.md` carries a name-only index and each playbook lives in `.claude/skills/<name>/SKILL.md`. Every other runtime still inlines every enabled skill in full into its instruction file, bundles, and slash commands. Measured today (43 skills, full init): **715,640 bytes** of skill source; `CLAUDE.md` is **2,738 bytes**, while an inlining instruction file (`GEMINI.md`) is **704,209 bytes**. Growth is linear for the inlining runtimes: at 2× the skills (86), each would be ≈ 1.4 MB. The binding constraint is the AI runtime's context window, not disk.
 
 **Target ceiling the project accepts: total generated output ≤ 10 MB, and no single instruction file larger than 1 MB** — at today's skill sizes, the 1 MB per-file ceiling binds first, at roughly 1.6× today's skills (≈ 67 skills). Two cheap wins already reduce the amplification: shared bundle directories are written once (Freebuff + Antigravity share `.agents/skills`), and each skill's content is built once per `sync` run instead of once per runtime.
 

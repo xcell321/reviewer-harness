@@ -321,10 +321,9 @@ test("freebuff and antigravity do not write the same bundle dir twice", () => {
 test("the scale limit is documented with the measured numbers", () => {
   for (const doc of ["../README.md", "../CONTRIBUTING.md"]) {
     const text = readFileSync(new URL(doc, import.meta.url), "utf8");
-    assert.match(text, /653,606/, `${doc} states the measured skill source size`);
-    assert.match(text, /6,516,091/, `${doc} states the measured generated output`);
-    assert.match(text, /641,877/, `${doc} states the measured CLAUDE.md size`);
-    assert.match(text, /10×/, `${doc} states the 9x amplification`);
+    assert.match(text, /715,640/, `${doc} states the measured skill source size`);
+    assert.match(text, /704,209/, `${doc} states the measured inlining instruction file size`);
+    assert.match(text, /2,738/, `${doc} states the measured CLAUDE.md size`);
     assert.match(text, /ceiling/i, `${doc} states the target ceiling`);
     assert.match(text, /out of scope/i, `${doc} says a re-architecture is out of scope`);
   }
