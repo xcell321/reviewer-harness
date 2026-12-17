@@ -44,9 +44,9 @@ test("fresh init: instructions < 10 KB name-only, skills in .agents/skills, open
   assert.equal(existsSync(join(dir, ".agents", "skills", "refactor", "SKILL.md")), true);
   assert.equal(existsSync(join(dir, ".agents", "skills", "verify_before_done", "SKILL.md")), true);
   assert.equal(readFileSync(join(dir, "opencode.json"), "utf8"), OPENCODE_JSON);
-  // Claude/Gemini unchanged in shape: Claude lazy, Gemini still inlines.
+  // Claude/Gemini both lazy now.
   assert.ok(Buffer.byteLength(readFileSync(join(dir, "CLAUDE.md"), "utf8")) < 10240);
-  assert.ok(Buffer.byteLength(readFileSync(join(dir, "GEMINI.md"), "utf8")) > 100000);
+  assert.ok(Buffer.byteLength(readFileSync(join(dir, "GEMINI.md"), "utf8")) < 10240);
 });
 
 test("shared bundle deduped: opencode + freebuff write .agents/skills once", () => {
