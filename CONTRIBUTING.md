@@ -69,6 +69,14 @@ Claude Code, Gemini, OpenCode, and Cline load skills lazily: their instruction f
 
 Beyond that ceiling, the fix is a re-architecture (summaries + lazy-loading skills on demand) — that is **out of scope** for this fix; nothing here shrinks the files, it only documents the limit and the ceiling. If you add a skill, remember: it grows every generated file, so keep skill bodies tight.
 
+## Skill template and size budget
+
+- Start from `templates/skill-template.md`. Required frontmatter: `name`, `description`, `version` (SemVer), `ownerAgent`. Required sections, in order: Purpose, When to use, Rules, Validation gate, Examples, Sources, Changelog. `reviewer validate` enforces this.
+- **8 KB budget:** a skill's `SKILL.md` core stays at or under 8 KB. Move catalogs, recipes, and deep detail into `<skill>/references/*.md` and point to them from the core ("open this file when..."). References load only when needed.
+- Distill rules from a real, reputable source and cite it in Sources; label anything uncovered as general practice. Never invent rules.
+- Add 3 trigger prompts for a new skill in `evals/trigger-prompts.json`, and check the eval tasks in `evals/` still cover it.
+- Release commits bump `package.json` version and the README badge together, and add a `CHANGELOG.md` entry.
+
 ## House rules
 
 - **Zero dependencies.** The harness must run on a bare Node.js install. Pull requests that add a dependency will be declined — if Node's standard library can do it, use that.

@@ -1,7 +1,7 @@
 ---
 name: sqlite-principles
 description: SQLite production rules covering WAL pragmas, single-writer discipline, Litestream backup, Turso edge replicas, and Postgres graduation criteria. Excludes multi-writer cluster design.
-version: 1.2.0
+version: 1.3.0
 department: database
 ownerAgent: gimli
 triggerCommand: /sqlite-principles
@@ -160,6 +160,14 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 **Input:** "Our edge API hammers Postgres for cacheable reads."
 **Output:** Plan with WAL-tuned SQLite, Litestream backups, embedded read replicas, and Postgres graduation triggers.
 
+## Engine-specific rules
+
+- Enable WAL (PRAGMA journal_mode=WAL) for reader+writer concurrency; still exactly one writer at a time. Never put a writable DB on a network filesystem.
+- Batch writes in one transaction; one transaction per row is the usual 'SQLite is slow' cause. Use prepared statements with bound parameters.
+- EXPLAIN QUERY PLAN: SEARCH USING INDEX good, SCAN on a big table bad, USING COVERING INDEX best, USE TEMP B-TREE means the sort is not index-served.
+- Run ANALYZE after bulk changes (feeds sqlite_stat1); PRAGMA optimize before closing long-lived connections.
+- Per-connection pragmas (foreign_keys=ON, busy_timeout) must be set on every connection; journal_mode=WAL persists in the file.
+
 ## Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -178,9 +186,13 @@ Before reporting the task done, check each line against the actual work:
 
 ## Sources
 
+- Engine rules distilled from: SQLite documentation (sqlite.org): WAL mode, query planner, ANALYZE/sqlite_stat1, PRAGMA optimize.
+
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its section headings, trigger matrices, validation gates, portability matrices, and anti-pattern ids.
 
 ## Changelog
+
+- 1.3.0 (2026-12-18) — Engine-specific rules section added, distilled from official docs (see Sources).
 
 - 1.2.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
 

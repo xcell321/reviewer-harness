@@ -150,6 +150,14 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 **Input:** "Product search returns wrong items and facets take seconds."
 **Output:** Blueprint with keyword subfields, filter-context facets, and boosted multi-match query graded on samples.
 
+## Engine-specific rules
+
+- Explicit mappings in production: dynamic mapping guesses types and a field's type cannot change in place — fixing it means reindex.
+- text = analyzed full-text; keyword = exact value for filters, sorting, aggregations. Choose per query, multi-fields when both are needed.
+- Aim primary shards at 10-50GB and under 200M docs; oversharding burns heap/CPU on every node. Primary shard count is fixed at creation.
+- Time-series data: data streams + ILM rollover (max_primary_shard_size/max_age) and delete phases instead of one giant index.
+- Near-real-time: documents are searchable after refresh (~1s); do not force refresh per write on hot paths.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -168,9 +176,15 @@ Before reporting the task done, check each line against the actual work:
 
 ### Sources
 
+- Engine rules distilled from: Elastic docs: shard sizing 10-50GB, explicit mappings, ILM/data streams (docs-demo.elastic.dev size-shards).
+
+- Engine rules distilled from: Elastic docs: shard sizing 10-50GB, explicit mappings, ILM/data streams (docs-demo.elastic.dev size-shards).
+
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged. Its own normative base also names Elasticsearch relevance practice, as recorded inside Rules.
 
 ### Changelog
+
+- 1.3.0 (2026-12-18) — Engine-specific rules section added, distilled from official docs (see Sources).
 
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 

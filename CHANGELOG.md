@@ -1,0 +1,17 @@
+# Changelog
+
+## Unreleased (next: 1.27.0)
+
+- Lazy skills for all runtimes; instruction files ~704KB to ~2.5KB.
+- Landing page moved to its own repo (reviewer-harness-landing).
+- .bak files untracked (28 to 0) with a guard test; unchanged files no longer rotate .bak.
+- Big skills split into core (<=8KB) + references/: rea, nodejs-quality, motion-widgets, system-design, fix-team, database-migration.
+- Packaging gate: references/ verified inside the npm tarball.
+- ownerAgent metadata on all 43 skills; validate enforces it.
+- Profiles: `reviewer init --profile minimal|web|backend|full`.
+- Evals: 6 tasks + scoring sheet in evals/; skill-trigger prompts (3 per skill).
+- Database skills deepened with engine-specific rules from official docs.
+
+## 1.26.0
+
+- Lazy skills for Claude Code, OpenCode, Gemini, Cline; user-file protection on init/sync/remove.
