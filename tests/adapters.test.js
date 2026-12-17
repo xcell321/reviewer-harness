@@ -18,7 +18,7 @@ const config = {
   skillIndex: ["test-skill"],
 };
 
-test("gemini inlines skills; claude/opencode render name-only lazy index", () => {
+test("claude/gemini/opencode render name-only lazy index", () => {
   const claudeOut = claude.renderInstructions(config);
   const geminiOut = gemini.renderInstructions(config);
   const opencodeOut = opencode.renderInstructions(config);
@@ -30,8 +30,12 @@ test("gemini inlines skills; claude/opencode render name-only lazy index", () =>
   assert.match(geminiOut, /^- Verify before claiming done\.$/m);
   assert.doesNotMatch(geminiOut, /^\d+\. /m);
 
-  // Gemini unchanged: skill bodies still inlined.
-  assert.match(geminiOut, /Do the thing/);
+  // Gemini is lazy too, bulleted rules, shared .agents/skills bundle.
+  assert.match(geminiOut, /^## Skills — loaded on demand$/m);
+  assert.match(geminiOut, /\.agents\/skills\/<name>\/SKILL\.md/);
+  assert.match(geminiOut, /^- test-skill$/m);
+  assert.doesNotMatch(geminiOut, /Do the thing/);
+  assert.equal(gemini.skillBundleDir(), ".agents/skills");
   // OpenCode is lazy too, pointing at the shared .agents/skills bundle.
   assert.match(opencodeOut, /^## Skills — loaded on demand$/m);
   assert.match(opencodeOut, /\.agents\/skills\/<name>\/SKILL\.md/);
@@ -44,15 +48,11 @@ test("gemini inlines skills; claude/opencode render name-only lazy index", () =>
   assert.doesNotMatch(claudeOut, /Do the thing/);
   assert.equal(claude.skillBundleDir(), ".claude/skills");
 
-  // Header and problem section survive in all three; skill sections
-  // survive in the inlining runtime (Gemini).
+  // Header and problem section survive in all three.
   for (const out of [claudeOut, geminiOut, opencodeOut]) {
     assert.match(out, /^# test-harness — harness instructions$/m);
     assert.match(out, /^## The problem this solves$/m);
     assert.match(out, /Rules keep getting broken\./);
-  }
-  for (const out of [geminiOut]) {
-    assert.match(out, /## Skill: test-skill/);
   }
 
   // targetFile() values unchanged.
@@ -74,7 +74,7 @@ test("shared renderer is parameterised by numbered", () => {
     renderShared(config, { numbered: true, lazySkills: true }),
     claude.renderInstructions(config)
   );
-  assert.equal(bulleted, gemini.renderInstructions(config));
+  assert.equal(renderShared(config, { numbered: false, lazySkills: true, skillDir: ".agents/skills" }), gemini.renderInstructions(config));
 });
 
 test("shared renderer handles a config with no problem and no skills", () => {
@@ -87,5 +87,5 @@ test("shared renderer handles a config with no problem and no skills", () => {
   assert.match(bulleted, /^- Only rule\.$/m);
   assert.doesNotMatch(numbered, /The problem this solves/);
   assert.equal(renderShared(minimal, { numbered: true, lazySkills: true, skillDir: ".agents/skills" }), opencode.renderInstructions(minimal));
-  assert.equal(bulleted, gemini.renderInstructions(minimal));
+  assert.equal(renderShared(minimal, { numbered: false, lazySkills: true, skillDir: ".agents/skills" }), gemini.renderInstructions(minimal));
 });
