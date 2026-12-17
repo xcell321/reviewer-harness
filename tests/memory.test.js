@@ -448,6 +448,12 @@ test("NEW-2: secrets in vault note titles and summaries are withheld like projec
   );
 });
 
+const probeDir = tempDir();
+writeFileSync(join(probeDir, "probe"), "");
+const needsCaseSensitiveFs = {
+  skip: existsSync(join(probeDir, "PROBE")) && "needs a case-sensitive filesystem",
+};
+
 // Case-variant duplicate fixture (NEW-3): Auth.md + auth.md share
 // one lowercase id; a linker spells the target both ways. Path
 // order decides the winner — derived from readNotes, not assumed.
@@ -462,7 +468,7 @@ function seedCaseVariants(dir) {
   return { notes, winner, messages };
 }
 
-test("NEW-3a: queryContext emits exactly one body for a case-variant pair — the documented winner", () => {
+test("NEW-3a: queryContext emits exactly one body for a case-variant pair — the documented winner", needsCaseSensitiveFs, () => {
   const dir = tempDir();
   const { winner } = seedCaseVariants(dir);
   const winnerBody = winner.file === "auth.md" ? "lowerbody" : "upperbody";
@@ -531,7 +537,7 @@ function seedLinkingCaseVariants(dir, { crossLink = false, omitLoser = false } =
   return { winner, winnerBody, loserBody };
 }
 
-test("F-1a: a LINKING case-variant loser does not re-emit the winner's body via BFS", () => {
+test("F-1a: a LINKING case-variant loser does not re-emit the winner's body via BFS", needsCaseSensitiveFs, () => {
   const dir = tempDir();
   const { winner, winnerBody, loserBody } = seedLinkingCaseVariants(dir);
 
@@ -569,7 +575,7 @@ test("F-1a: a LINKING case-variant loser does not re-emit the winner's body via 
   );
 });
 
-test("F-1b: case variants linking to each other still emit the winner exactly once", () => {
+test("F-1b: case variants linking to each other still emit the winner exactly once", needsCaseSensitiveFs, () => {
   const dir = tempDir();
   const { winner, winnerBody, loserBody } = seedLinkingCaseVariants(dir, { crossLink: true });
 
