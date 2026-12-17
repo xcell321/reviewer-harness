@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (next: 1.27.0)
+## 1.27.0
 
 - Lazy skills for all runtimes; instruction files ~704KB to ~2.5KB.
 - Landing page moved to its own repo (reviewer-harness-landing).
