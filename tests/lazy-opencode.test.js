@@ -110,6 +110,15 @@ test("disable opencode: created opencode.json deleted only if byte-identical", (
   assert.equal(existsSync(join(dir2, "opencode.json")), true, "edited file kept");
 });
 
+test("own opencode.json identical to harness template: kept on disable (never created by us)", () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "opencode.json"), OPENCODE_JSON);
+  initFull(dir);
+  setRuntimes(dir, ["claude"]);
+  sync({ targetDir: dir });
+  assert.equal(readFileSync(join(dir, "opencode.json"), "utf8"), OPENCODE_JSON);
+});
+
 test("upgrade from checked-in v1.25.0 fixture: lean, json created, no junk", () => {
   const dir = tempDir();
   cpSync(join(repoRoot, "tests", "fixtures", "v1.25.0-install"), dir, { recursive: true });
