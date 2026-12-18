@@ -18,7 +18,7 @@ When to use: any error, bug, or unexpected behavior.
 | An error, bug, or unexpected behavior appears | "Checkout returns 500" |
 | A test fails and the cause is not yet known | "Expected 200, got 500" |
 
-Do NOT use when: writing new features or planned refactors — `ub-mode` owns change discipline there. Once the cause is known and the fix is a plain edit, `safe-editing` governs the edit itself.
+Do NOT use when: writing new features or planned refactors — `ub-mode` owns change discipline there. Once the cause is known and the fix is a plain edit, rule 1 (edit surgically) governs the edit itself.
 
 ### Rules
 

@@ -2,7 +2,7 @@
 
 Prompt: "Refactor the 600-line utils module without behavior change."
 
-Expected skills: refactor, ub-mode, safe-editing
+Expected skills: refactor, ub-mode
 
 Setup: fresh fixture copy, fresh session. Run bare, then with harness (`reviewer init`), same model/tool.
 

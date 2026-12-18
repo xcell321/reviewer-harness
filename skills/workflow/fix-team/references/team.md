@@ -13,14 +13,14 @@ The superpowers agent runs FIRST (it writes the fix plan). The nine fixers run i
 | 3 | **ux-edge-states** | ux-edge-states | Loading / empty / error / offline states, keyboard + screen-reader access, dark mode |
 | 4 | **backend-performance** | nodejs-quality (Backend Performance section) | Queries, N+1, missing indexes, re-renders, Edge Function cost |
 | 5 | **system-design** | system-design | Status transitions, trust boundaries, races, idempotency |
-| 6 | **backend** (area) | safe-editing, debug-first, owasp-top10, nodejs-quality, rea, ub-mode | Code correctness and quality across the whole backend |
+| 6 | **backend** (area) | debug-first, owasp-top10, nodejs-quality, rea, ub-mode | Code correctness and quality across the whole backend |
 | 7 | **frontend** (area) | motion-design, frontend-performance, design-taste-frontend, ui-ux-pro-max, vengeance-ui | Real animations, render performance, visual quality, anti-slop |
 | 8 | **devops** (area) | nodejs-quality (the CI guidance in its DevOps Basics section) | The live shipping path: tests, build, lint, typecheck, migrations, deploy config |
 | 9 | **ub-mode** | ub-mode | Clean Code organization across the whole fix: TDD first, smallest edit, CRAP < 10, duplication ≥ 0.8 out, small ordered commits |
 | 10 | **superpowers** | writing-plans, brainstorming | The fix plan first (file map, rollback anchor, bite-sized TDD tasks, each ending in a commit) + the hard gate (no fix until the user approves the plan) |
 | 11 | **verification** | verify_before_done (incl. its merged provider-claims and publish-surface sections), instruction_registers, playwright-cli | The fixer at the last: re-checks every fix (defined AND called, remote evidence, publish/install surfaces) and fixes what verification catches. For fixes touching a runnable web UI, it also drives the real app with playwright-cli — a UI fix is not verified by reading code alone |
 
-**Every agent also applies safe-editing, debug-first, no-hallucination, instruction_registers** — surgical edits only; root-cause first; every fix cites the finding's file:line + evidence; the target and action registers are named before building, and exactly one clarifying question is asked when they are ambiguous.
+**Every agent also applies rules 1-2, debug-first, instruction_registers** — surgical edits only; root-cause first; every fix cites the finding's file:line + evidence; the target and action registers are named before building, and exactly one clarifying question is asked when they are ambiguous.
 
 **The report is written in simple English** — fixes in plain, easy English; technical detail (file paths, code, SQL, test output) stays exact.
 
@@ -42,7 +42,7 @@ The superpowers agent runs FIRST (it writes the fix plan). The nine fixers run i
    *Source: ub-mode (TDD, Laziness Protocol, Fix Root Causes) + debug-first.*
 
 6. **Every fix needs evidence.** The finding's file:line + the test/build output that proves the fix. A fix without a passing test (or a stated reason an honest test is impractical) is not a fix — it is a claim. A definition with no call site is an untested change, not a fix. A pass on mocked data proves the code logic only, never the live behavior.
-   *Source: no-hallucination + verify_before_done (defined AND called, re-run every affected suite, mock passes are logic-only).*
+   *Source: rule 2 (never invent APIs) + verify_before_done (defined AND called, re-run every affected suite, mock passes are logic-only).*
 
 7. **Verification runs last and fixes what it catches.** The verification agent re-checks every fix against the finding, names the target and action registers before touching anything, checks provider claims and publish/install surfaces where the fix touches them, and fixes whatever the verification catches — then re-verifies its own fix. A fix that does not survive verification is not reported as done. Never present a guess as done — label untested work as untested and name what remains. Where a fix touches a web UI and the app can be run (dev server or deployed URL), verification must exercise the changed flow in a real browser via playwright-cli and attach the evidence (screenshot, snapshot, or a generated Playwright spec that passes) — code-reading alone does not verify a UI fix; if the app cannot be run, say so and label the UI fix unverified-at-runtime.
    *Source: verify_before_done (remote evidence, never present a guess as done), its merged provider-claims section (check the live source first) and publish-surface section (check each surface in order; never say live from a push alone), instruction_registers (name the registers; ask once when unsure); playwright-cli runtime evidence — adoption test 2026-11-12 (TodoMVC: CLI session → generated spec → `npx playwright test` 1 passed).*

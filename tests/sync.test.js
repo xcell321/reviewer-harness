@@ -273,10 +273,10 @@ test("each skill body is built once per sync", () => {
   // not five (F-S17: 110 rebuilds per sync at 22 skills).
   const dir = makeProject({
     runtimes: ["freebuff", "antigravity", "copilot"],
-    skills: ["debug-first", "safe-editing"],
+    skills: ["debug-first", "refactor"],
   });
   sync({ targetDir: dir });
-  for (const skill of ["debug-first", "safe-editing"]) {
+  for (const skill of ["debug-first", "refactor"]) {
     const agents = readFileSync(join(dir, ".agents", "skills", skill, "SKILL.md"), "utf8");
     const github = readFileSync(join(dir, ".github", "skills", skill, "SKILL.md"), "utf8");
     assert.equal(agents, github, `${skill} bundle identical across runtimes`);
@@ -321,10 +321,10 @@ test("freebuff and antigravity do not write the same bundle dir twice", () => {
 test("the scale limit is documented with the measured numbers", () => {
   for (const doc of ["../README.md", "../CONTRIBUTING.md"]) {
     const text = readFileSync(new URL(doc, import.meta.url), "utf8");
-    assert.match(text, /715,640/, `${doc} states the measured skill source size`);
+    assert.match(text, /789,522/, `${doc} states the measured skill source size`);
     assert.match(text, /704,057/, `${doc} states the measured inlining instruction file size`);
-    assert.match(text, /2,731/, `${doc} states the measured GEMINI.md size`);
-    assert.match(text, /2,738/, `${doc} states the measured CLAUDE.md size`);
+    assert.match(text, /2,519/, `${doc} states the measured GEMINI.md size`);
+    assert.match(text, /2,525/, `${doc} states the measured CLAUDE.md size`);
     assert.match(text, /ceiling/i, `${doc} states the target ceiling`);
     assert.match(text, /out of scope/i, `${doc} says a re-architecture is out of scope`);
   }

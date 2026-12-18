@@ -66,8 +66,8 @@ test("fresh init: .clinerules < 10 KB name-only index, skills in .cline/skills",
     assert.ok(data.description?.length > 0);
     assert.ok(body.length > 100);
   }
-  const safe = readFileSync(join(dir, ".cline", "skills", "safe-editing", "SKILL.md"), "utf8");
-  assert.match(safe, /Companion playbook: no-hallucination/);
+  const dbg = readFileSync(join(dir, ".cline", "skills", "debug-first", "SKILL.md"), "utf8");
+  assert.doesNotMatch(dbg, /Companion playbook/);
   // Other tools unchanged: claude/gemini/opencode still lazy.
   assert.ok(Buffer.byteLength(readFileSync(join(dir, "CLAUDE.md"), "utf8")) < 10240);
   assert.ok(Buffer.byteLength(readFileSync(join(dir, "GEMINI.md"), "utf8")) < 10240);

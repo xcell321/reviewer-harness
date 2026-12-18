@@ -1,11 +1,13 @@
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync, statSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { initProject } from "../lib/init.js";
+import { protectedMismatches } from "../lib/protected-check.js";
+import { hashContent, saveManifest } from "../lib/manifest.js";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8"));
@@ -136,4 +138,23 @@ test("npm tarball includes every skill reference file", () => {
   const packed = new Set(JSON.parse(out)[0].files.map((f) => f.path));
   for (const ref of refs)
     assert.ok(packed.has(ref), `npm tarball is missing ${ref}`);
+});
+
+test("protected check fails on hand-edited generated instruction file", () => {
+  const dir = mkdtempSync(join(tmpdir(), "rh-protected-"));
+  madeDirs.push(dir);
+  writeFileSync(join(dir, "CLAUDE.md"), "generated\n");
+  saveManifest(dir, new Map([["CLAUDE.md", hashContent("generated\n")]]));
+  assert.deepEqual(protectedMismatches(dir), []);
+  writeFileSync(join(dir, "CLAUDE.md"), "generated\r\n");
+  assert.deepEqual(protectedMismatches(dir), [], "CRLF checkout is not a hand-edit");
+  writeFileSync(join(dir, "CLAUDE.md"), "hand edit\n");
+  assert.deepEqual(protectedMismatches(dir), ["CLAUDE.md"]);
+});
+
+test("single-test command forwards the file argument", () => {
+  const out = execFileSync(process.execPath,
+    ["scripts/run-tests.mjs", "tests/instruction-files.test.js"],
+    { cwd: repoRoot, encoding: "utf8" });
+  assert.match(out, /running 1 test file/);
 });

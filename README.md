@@ -16,7 +16,7 @@ One sync to bind them all,
 and in your codebase, protect them.
 ```
 
-![version](https://img.shields.io/badge/version-1.28.0-blue)
+![version](https://img.shields.io/badge/version-1.29.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellowgreen)
 ![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -154,7 +154,7 @@ Runtimes:
   - copilot → .github/skills/<skill>/SKILL.md
   - antigravity → .agents/skills/<skill>/SKILL.md
   - qoder → .qoder/skills/<skill>/SKILL.md
-Skills  : safe-editing, no-hallucination, ...
+Skills  : debug-first, explain-bisaya, ...
 ```
 
 If you see `Config file not found`, you are in a folder without a harness config yet — run `init` (next section).
@@ -242,8 +242,8 @@ Design → plan → build → audit → fix, with your approval at the one gate 
 npx reviewer-harness skills list
 
 # Add individual skills to this project
-npx reviewer-harness skills add safe-editing
-npx reviewer-harness skills add no-hallucination
+npx reviewer-harness skills add debug-first
+npx reviewer-harness skills add refactor
 ```
 
 **Full Harness Mode — one config, every runtime.** `init` sets up everything in one command (config, all skills, agents, commands, memory, and a first sync), `validate` checks the config, and `sync` regenerates the native instruction file for every runtime you enable. This is the mode the Quick start above walks through, and the mode this README documents in detail.
@@ -253,19 +253,17 @@ npx reviewer-harness skills add no-hallucination
 A skill is a playbook: a short, checkable set of rules for one job (safe editing, API security, UI taste, debugging, and so on), distilled from real, reputable sources — not generic advice. Every rule cites its source.
 
 ```bash
-reviewer skills list            # see all 43 bundled skills, grouped by category (+ which are enabled)
+reviewer skills list            # see all 41 bundled skills, grouped by category (+ which are enabled)
 reviewer skills add <name>      # install into the project and enable it in the config
 reviewer skills remove <name>   # disable it in the config and remove it
 ```
 
-The skills are organized into **8 categories** — in the harness and, mirrored, in your project's `skills/` folder: `workflow` (8), `frontend` (13), `quality` (6), `backend` (2), `security` (2), `ai-engineering` (2), `architecture` (2), `database` (8). Every skill lives in its own folder as `skills/<category>/<name>/SKILL.md`, reviewer-harness's own folder layout.
+The skills are organized into **8 categories** — in the harness and, mirrored, in your project's `skills/` folder: `workflow` (8), `frontend` (13), `quality` (4), `backend` (2), `security` (2), `ai-engineering` (2), `architecture` (2), `database` (8). Every skill lives in its own folder as `skills/<category>/<name>/SKILL.md`, reviewer-harness's own folder layout.
 
-All 43 bundled skills:
+All 41 bundled skills:
 
 | Skill | What it does |
 |---|---|
-| `safe-editing` | Surgical editing — the smallest possible diff, no collateral damage. |
-| `no-hallucination` | Make sure every library, function, and API actually exists before using it. |
 | `debug-first` | Root-cause debugging — reproduce first, fix the cause, not the symptom. |
 | `explain-bisaya` | After each task, explain the changes in simple Bisaya (Cebuano). |
 | `clone` | Fully clone a website's design — layout, components, animations, borders — while replacing all text and assets with your own. |
@@ -310,9 +308,9 @@ All 43 bundled skills:
 
 The `database` skills, `php-principles` (in `backend`), and `api-design` (in `architecture`) come from [iging/sauron](https://github.com/iging/sauron) (MIT-licensed), adapted into reviewer-harness, Edsiel's own harness. Eight database skills remain verbatim standalone skills with their original frontmatter; on 2026-11-13 `zero-downtime-table-partitioning` and `postgres-query-planner-optimization` were merged into `database-migration` and `supabase-principles`, so those two files now carry clearly marked merged sections. The `graph` command's engine (`lib/graph.js`) is likewise a port of the upstream iging/sauron codebase knowledge graph generator (MIT), adapted to reviewer-harness's `.reviewer-harness/graph/` output folder and branding, with the port's changes listed in the file's header.
 
-Enabled skills render below the rules in every instruction file — and sync also generates a **slash command** for each one (`.opencode/commands/<name>.md` and `.claude/commands/<name>.md`), so every enabled skill appears in the `/` menu of OpenCode and Claude, ready to invoke on a specific task: `/safe-editing`, `/no-hallucination`, and so on.
+Enabled skills render below the rules in every instruction file — and sync also generates a **slash command** for each one (`.opencode/commands/<name>.md` and `.claude/commands/<name>.md`), so every enabled skill appears in the `/` menu of OpenCode and Claude, ready to invoke on a specific task: `/debug-first`, `/refactor`, and so on.
 
-**A built-in pairing:** the `/safe-editing` command always carries the `no-hallucination` playbook inside it as a companion section — one call, both disciplines, so the AI that edits can never invent the code it edits with.
+**Always-on guardrails:** surgical editing and never inventing APIs are rules 1-2 in every instruction file — not skills — so they apply on every task without loading a playbook.
 
 **Every project, instantly:** want the skills in the `/` menu of *every* project, with no per-project setup? Run `reviewer global` once — it installs all bundled skills as slash commands into the global OpenCode (`~/.config/opencode/commands`) and Claude (`~/.claude/commands`) folders, plus skill bundles for Freebuff, Copilot CLI, Antigravity, and Qoder. From then on, they are in the `/` menu of any project you open. (Project rules still come from `sync` inside a project.) Add `--dry-run` first to preview what it would install.
 
@@ -347,7 +345,7 @@ Four guardrails run before any file is written:
 
 ### Scale limit — instruction files grow linearly with skills
 
-Claude Code, Gemini, OpenCode, and Cline load skills lazily: their instruction files carry a name-only index and each playbook lives in `.claude/skills/<name>/SKILL.md` (Claude), the shared `.agents/skills/<name>/SKILL.md` (Gemini/OpenCode), or `.cline/skills/<name>/SKILL.md` (Cline). Measured today (43 skills, full init): **715,640 bytes** of skill source; `CLAUDE.md` is **2,738 bytes**, `GEMINI.md` is **2,731 bytes**, and `.clinerules` is **2,730 bytes** — down from **704,057 bytes** when Cline inlined every skill. The binding constraint is the AI runtime's context window, not disk.
+Claude Code, Gemini, OpenCode, and Cline load skills lazily: their instruction files carry a name-only index and each playbook lives in `.claude/skills/<name>/SKILL.md` (Claude), the shared `.agents/skills/<name>/SKILL.md` (Gemini/OpenCode), or `.cline/skills/<name>/SKILL.md` (Cline). Measured today (41 skills, js profile): **789,522 bytes** of skill source; `CLAUDE.md` is **2,525 bytes**, `GEMINI.md` is **2,519 bytes**, and `.clinerules` is **2,518 bytes** — down from **704,057 bytes** when Cline inlined every skill. The binding constraint is the AI runtime's context window, not disk.
 
 **Target ceiling the project accepts: total generated output ≤ 10 MB, and no single instruction file larger than 1 MB** — at today's skill sizes, the 1 MB per-file ceiling binds first, at roughly 1.6× today's skills (≈ 67 skills). Two cheap wins already reduce the amplification: shared bundle directories are written once (Freebuff + Antigravity share `.agents/skills`), and each skill's content is built once per `sync` run instead of once per runtime.
 
@@ -456,7 +454,7 @@ Requires Node.js 18+ (no dependencies). Run these inside your project — every 
 
 | Command | What it does |
 |---|---|
-| `reviewer skills list` | List all 43 bundled skills, grouped by category (+ which are enabled) |
+| `reviewer skills list` | List all 41 bundled skills, grouped by category (+ which are enabled) |
 | `reviewer skills add <name>` | Install a skill into the project and enable it in the config |
 | `reviewer skills remove <name>` | Disable a skill and remove it |
 | `reviewer agents list` | List the bundled sub-agents |

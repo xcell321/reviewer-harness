@@ -135,22 +135,22 @@ test("empty, Unicode, and 300-char names are rejected", () => {
 
 test("add preserves a user-edited skill file", () => {
   const dir = makeTempDir();
-  const dest = join(dir, "skills", "quality", "safe-editing", "SKILL.md");
-  mkdirSync(join(dir, "skills", "quality", "safe-editing"), { recursive: true });
+  const dest = join(dir, "skills", "quality", "debug-first", "SKILL.md");
+  mkdirSync(join(dir, "skills", "quality", "debug-first"), { recursive: true });
   writeFileSync(dest, "MY CUSTOM EDIT\nplus the bundled text\n");
 
   let warnings;
-  warnings = captureWarnings(() => addSkill("safe-editing", dir));
+  warnings = captureWarnings(() => addSkill("debug-first", dir));
 
   // The custom edit survives in the .bak; the warn names the file.
   assert.equal(existsSync(dest + ".bak"), true);
   assert.match(readFileSync(dest + ".bak", "utf8"), /MY CUSTOM EDIT/);
   assert.match(warnings, /locally modified/i);
-  assert.match(warnings, /safe-editing/);
+  assert.match(warnings, /debug-first/);
   // The destination is now the bundled copy (the install still happens).
   assert.equal(
     readFileSync(dest, "utf8"),
-    readFileSync(join(REPO_ROOT, "skills", "quality", "safe-editing", "SKILL.md"), "utf8")
+    readFileSync(join(REPO_ROOT, "skills", "quality", "debug-first", "SKILL.md"), "utf8")
   );
 });
 
@@ -184,10 +184,10 @@ test("add preserves a user-edited command file", () => {
 
 test("add of an unchanged file writes nothing and warns nothing", () => {
   const dir = makeTempDir();
-  addSkill("safe-editing", dir);
-  const dest = join(dir, "skills", "quality", "safe-editing", "SKILL.md");
+  addSkill("debug-first", dir);
+  const dest = join(dir, "skills", "quality", "debug-first", "SKILL.md");
   const before = readFileSync(dest, "utf8");
-  const warnings = captureWarnings(() => addSkill("safe-editing", dir));
+  const warnings = captureWarnings(() => addSkill("debug-first", dir));
   assert.equal(readFileSync(dest, "utf8"), before);
   assert.equal(existsSync(dest + ".bak"), false);
   assert.equal(warnings, "");
@@ -210,7 +210,7 @@ function assertQuotedDescription(content, skill) {
 
 test("generated frontmatter parses as strict YAML", () => {
   const bundled = loadBundledSkills();
-  assert.equal(bundled.length, 43);
+  assert.equal(bundled.length, 41);
   // rea + ub-mode are the two the audit proved unparseable (their
   // descriptions contain ": " — rea col 73, ub-mode col 97).
   for (const name of ["rea", "ub-mode"]) {
@@ -218,7 +218,7 @@ test("generated frontmatter parses as strict YAML", () => {
     assert.match(skill.description, /: /);
     assertQuotedDescription(skillCommandContent(skill, bundled), skill);
   }
-  // All 43 bundled skills, command + bundle form.
+  // All 41 bundled skills, command + bundle form.
   for (const skill of bundled) {
     assertQuotedDescription(skillCommandContent(skill, bundled), skill);
     const bundle = skillBundleContent(skill, bundled);

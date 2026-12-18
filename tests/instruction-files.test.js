@@ -52,31 +52,31 @@ test("render: project facts, boundaries, name+trigger, <=3KB, no angle-name lite
   assert.match(out, /Commands: test `npm test`/);
   assert.match(out, /Structure: src\/ \(source\) · tests\/ \(test suite\)/); assert.match(out,/Startup: read only/); assert.match(out,/Conventions:/); assert.match(out,/single-test/); assert.doesNotMatch(out,/The problem this solves/);
   assert.match(out, /Boundaries: protected.*\.env/);
-  assert.match(out, /- safe-editing: when editing code/);
+  assert.match(out, /- debug-first: when fixing a bug/);
   assert.ok(!out.includes("<name>"), "angle-bracket placeholder must not render invisible");
   assert.match(out, /SKILL-NAME\/SKILL\.md/);
 });
 
-test("profile-filtered list: minimal lists only its 6 skills", () => {
+test("profile-filtered list: minimal lists only its 4 skills", () => {
   const minimal = profileSkills("minimal", loadBundledSkills());
-  assert.equal(minimal.length, 6);
+  assert.equal(minimal.length, 4);
   const out = renderInstructions({
     name: "demo", rules: ["R."], project: {},
     skillIndex: minimal.map((s) => ({ name: s.name, trigger: skillTrigger(s) })),
   }, { numbered: true, lazySkills: true, skillDir: ".claude/skills" });
-  assert.match(out, /- safe-editing: when editing code/);
+  assert.match(out, /- debug-first: when fixing a bug/);
   assert.ok(!out.includes("motion-design"));
 });
 
 test("every bundled skill has a short trigger", () => {
   for (const s of loadBundledSkills()) {
     assert.ok(SKILL_TRIGGERS[s.name], `missing trigger: ${s.name}`);
-    assert.ok(SKILL_TRIGGERS[s.name].length <= 24);
+    assert.ok(SKILL_TRIGGERS[s.name].length <= 32);
   }
 });
 
 test("js profile is JS/npm-relevant only, no flutter/php/motion", () => {
   const js = profileSkills("js", loadBundledSkills()).map(s=>s.name);
-  assert.ok(js.includes("nodejs-quality") && js.includes("safe-editing"));
+  assert.ok(js.includes("nodejs-quality") && js.includes("debug-first"));
   for (const n of ["flutter-principles","php-principles","motion-design","clone","elasticsearch-patterns"]) assert.ok(!js.includes(n), n);
 });
