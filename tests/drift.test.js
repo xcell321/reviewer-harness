@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadBundledSkills, skillBundleContent, skillCommandContent } from "../lib/skills.js";
 import { bundledCommandContent, listBundledCommands } from "../lib/commands.js";
 
@@ -17,7 +18,7 @@ import { bundledCommandContent, listBundledCommands } from "../lib/commands.js";
 //   generated folders. Documented in docs/dedupe-plan.md.
 // - commands/explain.md + commands/review.md are hand-written command
 //   sources copied to .claude/commands + .opencode/commands.
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const BUNDLE_DIRS = [".agents/skills", ".claude/skills", ".cline/skills", ".github/skills", ".qoder/skills"];
 const COMMAND_DIRS = [".claude/commands", ".opencode/commands"];
 const norm = (s) => s.replace(/\r\n/g, "\n");
