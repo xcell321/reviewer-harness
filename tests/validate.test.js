@@ -229,3 +229,31 @@ test("isValidName rejects traversal and non-strings", () => {
   assert.equal(isValidName("safe-editing"), true);
   assert.equal(isValidName("rea"), true);
 });
+
+test("scanSecrets flags a GitLab personal access token", () => {
+  const errors = flagged("glpat-" + "x".repeat(20));
+  assert.match(errors.join("\n"), /GitLab personal access token/);
+  assert.equal(flagged("glpat-" + "x".repeat(19)).length, 0);
+});
+test("scanSecrets flags a Hugging Face token", () => {
+  const errors = flagged("hf_" + "x".repeat(30));
+  assert.match(errors.join("\n"), /Hugging Face token/);
+  assert.equal(flagged("hf_" + "x".repeat(29)).length, 0);
+});
+test("scanSecrets flags a Google OAuth access token", () => {
+  const errors = flagged("ya29." + "x".repeat(40));
+  assert.match(errors.join("\n"), /Google OAuth access token/);
+  assert.equal(flagged("ya29." + "x".repeat(39)).length, 0);
+});
+test("scanSecrets does not flag short lookalikes in prose", () => {
+  assert.equal(flagged("the hf_ prefix and glpat-x example, ya29. short").length, 0);
+});
+test("SECURITY.md does not drift from package version or backup behavior", () => {
+  const sec = readFileSync(new URL("../SECURITY.md", import.meta.url), "utf8");
+  const sentences = sec.replace(/\s+/g, " ").split(/(?<=[.!?])\s+/);
+  for (const s of sentences.filter((x) => /\.bak/i.test(x))) {
+    assert.match(s, /\b(no|never|not)\b/i, `.bak sentence must not promise a backup: ${s}`);
+  }
+  const minor = PKG_VERSION.split(".").slice(0,2).join(".");
+  assert.match(sec, new RegExp(minor.replace(/\./g,"\\.") + "\\.x"));
+});

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (next patch)
+
+- SECURITY.md matches code (supported version, .pre-harness backup, reviewer check limits); scanner adds GitLab, Hugging Face, Google OAuth token patterns with tests.
+
 ## 1.33.0
 
 - Enforcement hardened: protected check fails closed (missing manifest), hashes skill playbooks, secret-pattern files (.env*, *.pem, *.key, .npmrc) fail by name; new `reviewer check` command in generated Commands.
