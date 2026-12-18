@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.28.0
+
+- Project-aware instruction files: auto-detected commands, structure, and boundaries (protected paths, no secrets).
+- Skill index lists name + short trigger, filtered to enabled/profile skills.
+- Validation rules merged; instruction files stay under 3KB.
+
 ## 1.27.0
 
 - Lazy skills for all runtimes; instruction files ~704KB to ~2.5KB.
