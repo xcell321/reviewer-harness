@@ -29,6 +29,7 @@ import {
 } from "../lib/skills.js";
 import { listBundledAgents } from "../lib/agents.js";
 import { listBundledCommands } from "../lib/commands.js";
+import { HARNESS_GITIGNORE_PATTERNS } from "../lib/gitignore.js";
 
 const CLI = fileURLToPath(new URL("../bin/cli.js", import.meta.url));
 
@@ -275,12 +276,12 @@ test("initFull: existing .gitignore gains only the missing harness patterns, onc
   writeFileSync(join(dir, ".gitignore"), "node_modules/\n*.bak.*\n");
 
   const r = initFull(dir);
-  assert.deepEqual(r.gitignore.added, ["*.bak*", ".reviewer-harness/graph/"]);
+  assert.deepEqual(r.gitignore.added, HARNESS_GITIGNORE_PATTERNS);
   const text = readFileSync(join(dir, ".gitignore"), "utf8");
   assert.ok(text.includes("node_modules/"));
   assert.ok(text.includes("# reviewer-harness"));
   assert.equal(text.split("*.bak.*").length - 1, 1);
-  assert.equal(text.split(".reviewer-harness/graph/").length - 1, 1);
+  assert.equal(text.split("/.reviewer-harness/").length - 1, 1);
 
   const r2 = initFull(dir);
   assert.deepEqual(r2.gitignore.added, []);
@@ -297,7 +298,7 @@ test("initFull: no .gitignore — creates one with *.bak* (W-4b)", () => {
 
   const r = initFull(dir);
   assert.equal(existsSync(join(dir, ".gitignore")), true);
-  assert.deepEqual(r.gitignore.added, ["*.bak*", ".reviewer-harness/graph/"]);
+  assert.deepEqual(r.gitignore.added, HARNESS_GITIGNORE_PATTERNS);
   assert.match(readFileSync(join(dir, ".gitignore"), "utf8"), /^\*\.bak\*$/m);
 });
 
@@ -327,6 +328,26 @@ test("initFull: .gitignore guidance covers plain *.bak — git itself ignores CL
   });
   assert.equal(check.status, 0, `CLAUDE.md.bak should be ignored (got ${check.status})`);
   assert.match(check.stdout, /CLAUDE\.md\.bak/);
+
+  // The whole harness is local-only: every generated path is ignored,
+  // while .github/workflows stays committable.
+  const ignored = [
+    "CLAUDE.md", "GEMINI.md", ".clinerules", "harness.config.json",
+    ".harness-manifest.json", "opencode.json", "CLAUDE.md.pre-harness",
+    ".agents/skills/x/SKILL.md", ".claude/commands/x.md",
+    ".cline/skills/x/SKILL.md", ".github/skills/x/SKILL.md",
+    ".opencode/instructions.md", ".qoder/skills/x/SKILL.md",
+    "memory/INDEX.md", "skills/quality/x/SKILL.md",
+    ".reviewer-harness/graph/graph.html",
+  ];
+  const all = spawnSync("git", ["check-ignore", ...ignored], { cwd: dir, encoding: "utf8" });
+  assert.equal(all.status, 0, all.stderr);
+  assert.deepEqual(all.stdout.trim().split(/\r?\n/).sort(), [...ignored].sort());
+  const workflow = spawnSync("git", ["check-ignore", ".github/workflows/ci.yml"], {
+    cwd: dir,
+    encoding: "utf8",
+  });
+  assert.equal(workflow.status, 1, ".github/workflows must stay committable");
 });
 
 test("initFull: malformed existing config surfaces the friendly parse error, not a raw SyntaxError (Suggestion 17)", () => {

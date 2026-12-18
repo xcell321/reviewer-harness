@@ -16,7 +16,7 @@ One sync to bind them all,
 and in your codebase, protect them.
 ```
 
-![version](https://img.shields.io/badge/version-1.31.0-blue)
+![version](https://img.shields.io/badge/version-1.32.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellowgreen)
 ![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -446,7 +446,8 @@ Requires Node.js 18+ (no dependencies). Run these inside your project — every 
 | `reviewer init` | One command: detect the project, create the config, install every skill, agent and command, start the memory, and sync all runtimes (never overwrites an existing config; `--minimal` = config only) |
 | `reviewer validate` | Check the config: rule quality + secret scanning |
 | `reviewer sync --dry-run` | Preview the sync: shows what would change, writes nothing |
-| `reviewer sync` | Apply the rules to every enabled runtime (with `.bak` backups) |
+| `reviewer sync` | Apply the rules to every enabled runtime |
+| `reviewer remove [--dry-run]` | Uninstall the harness from the project: delete generated files, restore your originals, keep memory notes and config (as `.pre-harness`) |
 | `reviewer status` | Show the config: name, version, runtimes, target files, enabled skills |
 | `reviewer graph [path]` | Generate a codebase knowledge graph (`graph.json`, `graph-report.md`, `graph.html`) into `.reviewer-harness/graph/` |
 
