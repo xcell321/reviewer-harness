@@ -1,6 +1,6 @@
 // tests/lazy-skills.test.js — feat/lazy-skills (Claude Code only).
 // CLAUDE.md becomes a name-only index (< 10 KB); full skill bodies
-// live in .claude/skills/<name>/SKILL.md and load on demand.
+// live in .claude/skills/SKILL-NAME/SKILL.md and load on demand.
 // Other runtimes keep inlining skill bodies, byte-identical.
 
 import { test, after } from "node:test";
@@ -48,7 +48,7 @@ test("fresh init: CLAUDE.md < 10 KB name-only index, skills in .claude/skills", 
   const config = JSON.parse(readFileSync(join(dir, "harness.config.json"), "utf8"));
   assert.ok(config.skills.length >= 40, "full init enables the bundled skills");
   for (const name of config.skills) {
-    assert.match(claude, new RegExp(`^- ${name}$`, "m"), `index line for ${name}`);
+    assert.match(claude, new RegExp(`^- ${name}: .+$`, "m"), `index line for ${name}`);
     const skillFile = join(dir, ".claude", "skills", name, "SKILL.md");
     assert.equal(existsSync(skillFile), true, `${skillFile} exists`);
     const { data, body } = parseFrontmatter(readFileSync(skillFile, "utf8"));
@@ -78,7 +78,7 @@ test("upgrade from checked-in v1.24.1 fixture: shrinks, no junk .pre-harness", (
   sync({ targetDir: dir });
   const claude = readFileSync(join(dir, "CLAUDE.md"), "utf8");
   assert.ok(Buffer.byteLength(claude) < 10240, "upgraded CLAUDE.md < 10 KB");
-  assert.match(claude, /^- refactor$/m);
+  assert.match(claude, /^- refactor: reorganize code$/m);
   assert.equal(existsSync(join(dir, ".claude", "skills", "refactor", "SKILL.md")), true);
   const junk = walk(dir).filter((p) => p.includes(".pre-harness"));
   assert.deepEqual(junk, [], `no .pre-harness junk: ${junk.join(", ")}`);
@@ -89,7 +89,7 @@ test("skills remove: gone from CLAUDE.md index and .claude/skills", () => {
   initFull(dir);
   removeRefactor(dir);
   const claude = readFileSync(join(dir, "CLAUDE.md"), "utf8");
-  assert.doesNotMatch(claude, /^- refactor$/m);
+  assert.doesNotMatch(claude, /^- refactor: reorganize code$/m);
   assert.equal(existsSync(join(dir, ".claude", "skills", "refactor", "SKILL.md")), false);
   assert.equal(existsSync(join(dir, ".claude", "skills", "debug-first", "SKILL.md")), true,
     "other skills untouched");

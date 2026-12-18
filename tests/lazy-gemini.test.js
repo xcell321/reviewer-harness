@@ -49,13 +49,13 @@ test("fresh init: GEMINI.md < 10 KB name-only index, skills in .agents/skills", 
     `GEMINI.md is ${Buffer.byteLength(gemini)} bytes, must be < 10240`);
   assert.match(gemini, /## The problem this solves/);
   assert.match(gemini, /## Rules/);
-  assert.match(gemini, /\.agents\/skills\/<name>\/SKILL\.md/);
+  assert.match(gemini, /\.agents\/skills\/SKILL-NAME\/SKILL\.md/);
   assert.equal(gemini.includes("Apply this playbook"), false, "no skill body inlined");
 
   const config = JSON.parse(readFileSync(join(dir, "harness.config.json"), "utf8"));
   assert.ok(config.skills.length >= 40);
   for (const name of config.skills) {
-    assert.match(gemini, new RegExp(`^- ${name}$`, "m"), `index line for ${name}`);
+    assert.match(gemini, new RegExp(`^- ${name}: .+$`, "m"), `index line for ${name}`);
     const skillFile = join(dir, ".agents", "skills", name, "SKILL.md");
     assert.equal(existsSync(skillFile), true, `${skillFile} exists`);
     const { data, body } = parseFrontmatter(readFileSync(skillFile, "utf8"));
@@ -95,7 +95,7 @@ test("upgrade from checked-in v1.25.0 fixture: shrinks, no junk .pre-harness", (
   sync({ targetDir: dir });
   const gemini = readFileSync(join(dir, "GEMINI.md"), "utf8");
   assert.ok(Buffer.byteLength(gemini) < 10240, "upgraded GEMINI.md < 10 KB");
-  assert.match(gemini, /^- refactor$/m);
+  assert.match(gemini, /^- refactor: reorganize code$/m);
   assert.equal(existsSync(join(dir, ".agents", "skills", "refactor", "SKILL.md")), true);
   const junk = walk(dir).filter((p) => p.includes(".pre-harness"));
   assert.deepEqual(junk, [], `no .pre-harness junk: ${junk.join(", ")}`);

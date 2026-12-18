@@ -4,11 +4,10 @@
   "rules": [
     "Edit surgically: change only the code the task requires \u2014 never rewrite a whole file.",
     "Use only libraries that are already in the project. Never invent package names or APIs.",
-    "After coding, run the tests/lint before saying the task is done.",
+    "After coding, run the tests/lint before saying the task is done; report every file changed with the actual output \u2014 never finish silently.",
     "When unsure about existing code, read the surrounding files first before changing anything.",
-    "Read memory/INDEX.md before coding \u2014 it is the project's local memory (decisions, gotchas, and do-not-touch files). When you learn something new about the project, write it as a note in memory/ with [[links]] to the related notes.",
-    "Validate and report every change: after editing any code, run the project's validation (tests, lint, or build), then report every file you changed and show the actual validation output. A change is not done until it has been validated and reported \u2014 never finish silently.",
-    "Answer in simple English only \u2014 no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. The only exception is the explain-bisaya skill."
+    "Read memory/INDEX.md before coding \u2014 project memory (decisions, gotchas, do-not-touch). Add new learnings as memory/ notes with [[links]].",
+    "Answer in simple English only, brief and well explained \u2014 even if the user writes Bisaya. Exception: explain-bisaya skill."
   ],
   "runtimes": [
     "opencode",
