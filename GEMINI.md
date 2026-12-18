@@ -4,9 +4,9 @@
 
 ## Project
 
-- Startup: read only task files plus memory/INDEX.md; do not scan repo/catalog/history.
+- Startup: read only task files; do not scan repo/catalog/history.
 - Stack: JavaScript · npm · skills apply to the reviewed project, not this repo
-- Commands: test `npm test` · check `npm run check` · single-test `npm test -- tests/FILE`
+- Commands: test `npm test` · check `npm run check` (check = tests + validate gate) · single-test `npm test -- tests/FILE`
 - Conventions: ESM imports with .js extensions; zero runtime deps; no barrel files.
 - Structure: lib/ (core logic) · bin/ (CLI entry) · tests/ (test suite) · skills/ (skill playbooks) · agents/ (agent specs) · commands/ (slash commands) · docs/ (documentation) · evals/ (skill evals) · scripts/ (helper scripts) · memory/ (project notes)
 - Boundaries: protected (never commit/hand-edit): .env*, secrets, CLAUDE.md, GEMINI.md, .clinerules, .opencode/instructions.md, .harness-manifest.json, *.bak.
@@ -17,7 +17,7 @@
 - Use only libraries that are already in the project. Never invent package names or APIs.
 - After coding, run `npm run check` before saying the task is done; report every file changed with the actual output — never finish silently.
 - When unsure about existing code, read the surrounding files first before changing anything.
-- Add learnings as memory/ notes with [[links]].
+- Read memory/INDEX.md before coding; add learnings as memory/ notes with [[links]].
 - Answer in simple English only, brief and well explained — even if the user writes Bisaya. Exception: explain-bisaya skill.
 
 ## Skills — use when the trigger matches
@@ -28,10 +28,10 @@ Playbooks: .agents/skills/SKILL-NAME/SKILL.md — open only the matching one.
 - explain-bisaya: when user asks Bisaya explain
 - api-security: when endpoints reviewed
 - owasp-top10: when security checking
-- frontend-performance: when frontend slow
+- frontend-performance: when frontend page load or rendering is slow
 - nextjs-principles: when building Next.js
 - system-design: when designing systems
-- nodejs-quality: when Node backend
+- nodejs-quality: when editing Node backend code
 - audit-team: when auditing codebase
 - bug-hunt: when hunting bugs
 - ub-mode: when user asks clean refactor
@@ -44,5 +44,5 @@ Playbooks: .agents/skills/SKILL-NAME/SKILL.md — open only the matching one.
 - playwright-cli: when browser testing
 - database-migration: when DB migrating
 - prisma-drizzle-orm: when Prisma/Drizzle
-- supabase-principles: when Supabase used
+- supabase-principles: when Supabase is used in the project
 - api-design: when designing APIs
