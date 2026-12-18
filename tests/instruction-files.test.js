@@ -50,8 +50,8 @@ test("render: project facts, boundaries, name+trigger, <=3KB, no angle-name lite
   }, { numbered: true, lazySkills: true, skillDir: ".claude/skills" });
   assert.ok(Buffer.byteLength(out) <= 3072, `${Buffer.byteLength(out)} bytes`);
   assert.match(out, /Commands: test `npm test`/);
-  assert.match(out, /Structure: src\/ tests\//);
-  assert.match(out, /Boundaries:.*never commit \.env/);
+  assert.match(out, /Structure: src\/ \(source\) · tests\/ \(test suite\)/); assert.match(out,/Startup: read only/); assert.match(out,/Conventions:/); assert.match(out,/single-test/); assert.doesNotMatch(out,/The problem this solves/);
+  assert.match(out, /Boundaries: protected.*\.env/);
   assert.match(out, /- safe-editing: surgical edits/);
   assert.ok(!out.includes("<name>"), "angle-bracket placeholder must not render invisible");
   assert.match(out, /SKILL-NAME\/SKILL\.md/);
@@ -73,4 +73,10 @@ test("every bundled skill has a short trigger", () => {
     assert.ok(SKILL_TRIGGERS[s.name], `missing trigger: ${s.name}`);
     assert.ok(SKILL_TRIGGERS[s.name].length <= 20);
   }
+});
+
+test("js profile is JS/npm-relevant only, no flutter/php/motion", () => {
+  const js = profileSkills("js", loadBundledSkills()).map(s=>s.name);
+  assert.ok(js.includes("nodejs-quality") && js.includes("safe-editing"));
+  for (const n of ["flutter-principles","php-principles","motion-design","clone","elasticsearch-patterns"]) assert.ok(!js.includes(n), n);
 });

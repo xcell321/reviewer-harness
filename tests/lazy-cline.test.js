@@ -50,7 +50,7 @@ test("fresh init: .clinerules < 10 KB name-only index, skills in .cline/skills",
   const cline = readFileSync(join(dir, ".clinerules"), "utf8");
   assert.ok(Buffer.byteLength(cline) < 10240,
     `.clinerules is ${Buffer.byteLength(cline)} bytes, must be < 10240`);
-  assert.match(cline, /## The problem this solves/);
+  assert.doesNotMatch(cline, /The problem this solves/);
   assert.match(cline, /## Rules/);
   assert.match(cline, /\.cline\/skills\/SKILL-NAME\/SKILL\.md/);
   assert.equal(cline.includes("Apply this playbook"), false, "no skill body inlined");

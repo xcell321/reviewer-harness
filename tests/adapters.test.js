@@ -12,7 +12,6 @@ import * as opencode from "../lib/adapters/opencode.js";
 
 const config = {
   name: "test-harness",
-  problem: "Rules keep getting broken.",
   rules: ["Never break a rule.", "Verify before claiming done."],
   skillSections: ["## Skill: test-skill\n\nDo the thing."],
   skillIndex: ["test-skill"],
@@ -31,19 +30,19 @@ test("claude/gemini/opencode render name-only lazy index", () => {
   assert.doesNotMatch(geminiOut, /^\d+\. /m);
 
   // Gemini is lazy too, bulleted rules, shared .agents/skills bundle.
-  assert.match(geminiOut, /^## Skills — loaded on demand$/m);
+  assert.match(geminiOut, /^## Skills — use when the trigger matches$/m);
   assert.match(geminiOut, /\.agents\/skills\/SKILL-NAME\/SKILL\.md/);
   assert.match(geminiOut, /^- test-skill$/m);
   assert.doesNotMatch(geminiOut, /Do the thing/);
   assert.equal(gemini.skillBundleDir(), ".agents/skills");
   // OpenCode is lazy too, pointing at the shared .agents/skills bundle.
-  assert.match(opencodeOut, /^## Skills — loaded on demand$/m);
+  assert.match(opencodeOut, /^## Skills — use when the trigger matches$/m);
   assert.match(opencodeOut, /\.agents\/skills\/SKILL-NAME\/SKILL\.md/);
   assert.match(opencodeOut, /^- test-skill$/m);
   assert.doesNotMatch(opencodeOut, /Do the thing/);
 
   // Claude is lazy: name-only index, no skill body inlined.
-  assert.match(claudeOut, /^## Skills — loaded on demand$/m);
+  assert.match(claudeOut, /^## Skills — use when the trigger matches$/m);
   assert.match(claudeOut, /^- test-skill$/m);
   assert.doesNotMatch(claudeOut, /Do the thing/);
   assert.equal(claude.skillBundleDir(), ".claude/skills");
@@ -51,8 +50,7 @@ test("claude/gemini/opencode render name-only lazy index", () => {
   // Header and problem section survive in all three.
   for (const out of [claudeOut, geminiOut, opencodeOut]) {
     assert.match(out, /^# test-harness — harness instructions$/m);
-    assert.match(out, /^## The problem this solves$/m);
-    assert.match(out, /Rules keep getting broken\./);
+    assert.doesNotMatch(out, /The problem this solves/); assert.match(out, /Startup: read only/);
   }
 
   // targetFile() values unchanged.
