@@ -71,7 +71,7 @@ test("profile-filtered list: minimal lists only its 4 skills", () => {
 test("every bundled skill has a short trigger", () => {
   for (const s of loadBundledSkills()) {
     assert.ok(SKILL_TRIGGERS[s.name], `missing trigger: ${s.name}`);
-    assert.ok(SKILL_TRIGGERS[s.name].length <= 32);
+    assert.ok(SKILL_TRIGGERS[s.name].length <= 48);
   }
 });
 

@@ -329,3 +329,48 @@ test("the scale limit is documented with the measured numbers", () => {
     assert.match(text, /out of scope/i, `${doc} says a re-architecture is out of scope`);
   }
 });
+
+test("sync ensures .gitignore has *.bak* (created, then idempotent; dry-run writes nothing)", () => {
+  const dir = makeProject();
+  sync({ targetDir: dir, dryRun: true });
+  assert.equal(existsSync(join(dir, ".gitignore")), false);
+  sync({ targetDir: dir });
+  const text = readFileSync(join(dir, ".gitignore"), "utf8");
+  assert.match(text, /^\*\.bak\*$/m);
+  sync({ targetDir: dir });
+  assert.equal(readFileSync(join(dir, ".gitignore"), "utf8"), text);
+});
+
+test("sync deletes orphan commands/bundles of removed skills (safe-editing/no-hallucination)", () => {
+  const dir = makeProject({ runtimes: ["claude", "opencode", "gemini", "cline"], skills: ["debug-first"] });
+  // Old install: config still lists removed skills, local copies remain,
+  // generated bundles/commands from the old version are on disk.
+  const cfg = JSON.parse(readFileSync(join(dir, "harness.config.json"), "utf8"));
+  cfg.skills = ["debug-first", "safe-editing", "no-hallucination"];
+  writeFileSync(join(dir, "harness.config.json"), JSON.stringify(cfg, null, 2));
+  const fixture = (rel) => readFileSync(new URL(`./fixtures/v1.25.0-install/${rel}`, import.meta.url), "utf8");
+  for (const name of ["safe-editing", "no-hallucination"]) {
+    writeFileSync(join(dir, "skills", `${name}.md`), fixture(`skills/quality/${name}/SKILL.md`));
+    for (const bundleDir of [".claude/skills", ".agents/skills", ".cline/skills"]) {
+      mkdirSync(join(dir, bundleDir, name), { recursive: true });
+      writeFileSync(join(dir, bundleDir, name, "SKILL.md"), fixture(`.claude/skills/${name}/SKILL.md`));
+    }
+    for (const cmdDir of [".claude/commands", ".opencode/commands"]) {
+      mkdirSync(join(dir, cmdDir), { recursive: true });
+      writeFileSync(join(dir, cmdDir, `${name}.md`), fixture(`.claude/commands/${name}.md`));
+    }
+  }
+  // Hand-written file with a removed name is the user's — kept.
+  mkdirSync(join(dir, ".github/skills/safe-editing"), { recursive: true });
+  writeFileSync(join(dir, ".github/skills/safe-editing/SKILL.md"), "# my own notes\n");
+
+  const results = sync({ targetDir: dir });
+  for (const name of ["safe-editing", "no-hallucination"]) {
+    for (const bundleDir of [".claude/skills", ".agents/skills", ".cline/skills"])
+      assert.equal(existsSync(join(dir, bundleDir, name, "SKILL.md")), false, `${bundleDir}/${name} swept`);
+    for (const cmdDir of [".claude/commands", ".opencode/commands"])
+      assert.equal(existsSync(join(dir, cmdDir, `${name}.md`)), false, `${cmdDir}/${name} swept`);
+  }
+  assert.equal(existsSync(join(dir, ".github/skills/safe-editing/SKILL.md")), true, "hand-written kept");
+  assert.match(JSON.stringify(results), /was removed from reviewer-harness/);
+});

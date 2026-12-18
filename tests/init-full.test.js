@@ -275,9 +275,7 @@ test("initFull: existing .gitignore gains only the missing harness patterns, onc
   writeFileSync(join(dir, ".gitignore"), "node_modules/\n*.bak.*\n");
 
   const r = initFull(dir);
-  // N-1: "*.bak" itself was missing from the patterns (only "*.bak.*"
-  // was appended), so it is among the added patterns now.
-  assert.deepEqual(r.gitignore.added, ["*.bak", ".reviewer-harness/graph/"]);
+  assert.deepEqual(r.gitignore.added, ["*.bak*", ".reviewer-harness/graph/"]);
   const text = readFileSync(join(dir, ".gitignore"), "utf8");
   assert.ok(text.includes("node_modules/"));
   assert.ok(text.includes("# reviewer-harness"));
@@ -290,7 +288,7 @@ test("initFull: existing .gitignore gains only the missing harness patterns, onc
   assert.equal(text2, text);
 });
 
-test("initFull: no .gitignore — receipt suggests the patterns, creates nothing (W-4b)", () => {
+test("initFull: no .gitignore — creates one with *.bak* (W-4b)", () => {
   const dir = tempDir();
   initProject(dir);
   const config = readConfig(dir);
@@ -298,9 +296,9 @@ test("initFull: no .gitignore — receipt suggests the patterns, creates nothing
   writeFileSync(join(dir, "harness.config.json"), JSON.stringify(config, null, 2) + "\n");
 
   const r = initFull(dir);
-  assert.equal(existsSync(join(dir, ".gitignore")), false);
-  assert.deepEqual(r.gitignore.suggested, ["*.bak", "*.bak.*", ".reviewer-harness/graph/"]);
-  assert.match(r.gitignore.suggestion, /\*\.bak\.\*/);
+  assert.equal(existsSync(join(dir, ".gitignore")), true);
+  assert.deepEqual(r.gitignore.added, ["*.bak*", ".reviewer-harness/graph/"]);
+  assert.match(readFileSync(join(dir, ".gitignore"), "utf8"), /^\*\.bak\*$/m);
 });
 
 test("initFull: .gitignore guidance covers plain *.bak — git itself ignores CLAUDE.md.bak (N-1)", () => {
@@ -312,11 +310,11 @@ test("initFull: .gitignore guidance covers plain *.bak — git itself ignores CL
   writeFileSync(join(dir, ".gitignore"), "node_modules/\n");
 
   const r = initFull(dir);
-  assert.ok(r.gitignore.added.includes("*.bak"), "plain *.bak is among the appended patterns");
+  assert.ok(r.gitignore.added.includes("*.bak*"), "*.bak* is among the appended patterns");
   const lines = readFileSync(join(dir, ".gitignore"), "utf8")
     .split(/\r?\n/)
     .map((line) => line.trim());
-  assert.ok(lines.includes("*.bak"), "the generated .gitignore has a plain *.bak line");
+  assert.ok(lines.includes("*.bak*"), "the generated .gitignore has a *.bak* line");
 
   // Proof with git itself (the audit's check): the first-generation
   // backup of an instruction file must actually be ignored — before

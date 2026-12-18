@@ -240,7 +240,7 @@
     ".cline/skills/vengeance-ui/SKILL.md": "85f0e3eb1051976546ad11c9b1f0e0f5f63c01308ae574f9dc3e8fc8dcbaad8c",
     ".cline/skills/verify_before_done/SKILL.md": "36ee5eec1e57a5f04e2721c5d97afcc266cdb382a653603b0b81f6c4381f3eb6",
     ".cline/skills/writing-plans/SKILL.md": "75f2e5f044a86e4064d3a2d49f67214bf0f97144bb421075f50381760d1a60db",
-    ".clinerules": "9129aecfed9ce1d3685f51d80ceb5037e2a606c0f22cdaf40593a2ebba9b29c8",
+    ".clinerules": "3d61be827f8f09c1994e06b8b07f191272f6e5cac01946bb244d444a3e4c2adc",
     ".github/skills/api-design/SKILL.md": "c679f5edab64fc5e2ebc9319306e3c33d7f7c53ab343ad2562b4927717ffa0fc",
     ".github/skills/api-security/SKILL.md": "81ec7e994ba8dcfec808e4209bd053e812ab6bef9f29e943bd995fe735be6f62",
     ".github/skills/audit-team/SKILL.md": "47efe559ab67b7ee41328ae6fc447ee56f4b378374c82bad68d7f96bbccab03d",
@@ -348,7 +348,7 @@
     ".opencode/commands/vengeance-ui.md": "be6f4a3d83c22f7b5f8d2c3634bef493a71c8e2404d3e04f6499f673a864d3ed",
     ".opencode/commands/verify_before_done.md": "f5cf6dedac3381a8f48de65dc1939d2354378a302e126a0586f7da78752caa6d",
     ".opencode/commands/writing-plans.md": "7610cd4d8982be4bcc1d450145d6c5e9d92f49434b0d7addce82ff223f343e0f",
-    ".opencode/instructions.md": "7e82752f6a58f2dedd60e1682917cef955828f9ce7f534c0e2b045da42f97c93",
+    ".opencode/instructions.md": "9a2d48b237552a85fc05a6c077c6f84a78a0b72a8773ac40053447c36c1385d9",
     ".qoder/skills/api-design/SKILL.md": "c679f5edab64fc5e2ebc9319306e3c33d7f7c53ab343ad2562b4927717ffa0fc",
     ".qoder/skills/api-security/SKILL.md": "81ec7e994ba8dcfec808e4209bd053e812ab6bef9f29e943bd995fe735be6f62",
     ".qoder/skills/audit-team/SKILL.md": "47efe559ab67b7ee41328ae6fc447ee56f4b378374c82bad68d7f96bbccab03d",
@@ -415,7 +415,7 @@
     ".qoder/skills/vengeance-ui/SKILL.md": "85f0e3eb1051976546ad11c9b1f0e0f5f63c01308ae574f9dc3e8fc8dcbaad8c",
     ".qoder/skills/verify_before_done/SKILL.md": "36ee5eec1e57a5f04e2721c5d97afcc266cdb382a653603b0b81f6c4381f3eb6",
     ".qoder/skills/writing-plans/SKILL.md": "75f2e5f044a86e4064d3a2d49f67214bf0f97144bb421075f50381760d1a60db",
-    "CLAUDE.md": "70fef25574054c802a132ba628fee6a8d965a86c39e3e5cf4859e647afa0182e",
-    "GEMINI.md": "0db0a04790101b9294246748ec91f039445fc607bd309f7fc26b458dab566590"
+    "CLAUDE.md": "d28e638eca48a6e52ab6d7f1a609c49be0e2da78293339c34124af6596735be1",
+    "GEMINI.md": "b9e85b8f79e0c0d3ed1b9020d7c83061d03ca66138d4467bd1fd8a0f56139615"
   }
 }
