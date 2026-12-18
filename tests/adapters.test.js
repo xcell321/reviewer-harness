@@ -32,13 +32,13 @@ test("claude/gemini/opencode render name-only lazy index", () => {
 
   // Gemini is lazy too, bulleted rules, shared .agents/skills bundle.
   assert.match(geminiOut, /^## Skills — loaded on demand$/m);
-  assert.match(geminiOut, /\.agents\/skills\/<name>\/SKILL\.md/);
+  assert.match(geminiOut, /\.agents\/skills\/SKILL-NAME\/SKILL\.md/);
   assert.match(geminiOut, /^- test-skill$/m);
   assert.doesNotMatch(geminiOut, /Do the thing/);
   assert.equal(gemini.skillBundleDir(), ".agents/skills");
   // OpenCode is lazy too, pointing at the shared .agents/skills bundle.
   assert.match(opencodeOut, /^## Skills — loaded on demand$/m);
-  assert.match(opencodeOut, /\.agents\/skills\/<name>\/SKILL\.md/);
+  assert.match(opencodeOut, /\.agents\/skills\/SKILL-NAME\/SKILL\.md/);
   assert.match(opencodeOut, /^- test-skill$/m);
   assert.doesNotMatch(opencodeOut, /Do the thing/);
 

@@ -1,6 +1,6 @@
 // tests/lazy-cline.test.js — feat/lazy-cline.
 // .clinerules becomes a name-only index (< 10 KB); full skill bodies
-// live in .cline/skills/<name>/SKILL.md and load on demand.
+// live in .cline/skills/SKILL-NAME/SKILL.md and load on demand.
 // Cline's official docs list .cline/skills (recommended),
 // .clinerules/skills, and .claude/skills as project skill folders —
 // NOT the shared .agents/skills, so Cline gets its own bundle dir.
@@ -52,13 +52,13 @@ test("fresh init: .clinerules < 10 KB name-only index, skills in .cline/skills",
     `.clinerules is ${Buffer.byteLength(cline)} bytes, must be < 10240`);
   assert.match(cline, /## The problem this solves/);
   assert.match(cline, /## Rules/);
-  assert.match(cline, /\.cline\/skills\/<name>\/SKILL\.md/);
+  assert.match(cline, /\.cline\/skills\/SKILL-NAME\/SKILL\.md/);
   assert.equal(cline.includes("Apply this playbook"), false, "no skill body inlined");
 
   const config = JSON.parse(readFileSync(join(dir, "harness.config.json"), "utf8"));
   assert.ok(config.skills.length >= 40);
   for (const name of config.skills) {
-    assert.match(cline, new RegExp(`^- ${name}$`, "m"), `index line for ${name}`);
+    assert.match(cline, new RegExp(`^- ${name}: .+$`, "m"), `index line for ${name}`);
     const skillFile = join(dir, ".cline", "skills", name, "SKILL.md");
     assert.equal(existsSync(skillFile), true, `${skillFile} exists`);
     const { data, body } = parseFrontmatter(readFileSync(skillFile, "utf8"));
@@ -107,7 +107,7 @@ test("upgrade from checked-in v1.25.0 fixture: shrinks, no junk .pre-harness", (
   sync({ targetDir: dir });
   const cline = readFileSync(join(dir, ".clinerules"), "utf8");
   assert.ok(Buffer.byteLength(cline) < 10240, "upgraded .clinerules < 10 KB");
-  assert.match(cline, /^- refactor$/m);
+  assert.match(cline, /^- refactor: reorganize code$/m);
   assert.equal(existsSync(join(dir, ".cline", "skills", "refactor", "SKILL.md")), true);
   const junk = walk(dir).filter((p) => p.includes(".pre-harness"));
   assert.deepEqual(junk, [], `no .pre-harness junk: ${junk.join(", ")}`);

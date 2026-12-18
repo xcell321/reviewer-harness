@@ -39,7 +39,7 @@ test("fresh init: instructions < 10 KB name-only, skills in .agents/skills, open
   const ins = readFileSync(join(dir, ".opencode", "instructions.md"), "utf8");
   assert.ok(Buffer.byteLength(ins) < 10240, `instructions ${Buffer.byteLength(ins)} bytes`);
   assert.match(ins, /## Rules/);
-  assert.match(ins, /^- refactor$/m);
+  assert.match(ins, /^- refactor: reorganize code$/m);
   assert.equal(ins.includes("Apply this playbook"), false);
   assert.equal(existsSync(join(dir, ".agents", "skills", "refactor", "SKILL.md")), true);
   assert.equal(existsSync(join(dir, ".agents", "skills", "verify_before_done", "SKILL.md")), true);
@@ -128,7 +128,7 @@ test("upgrade from checked-in v1.25.0 fixture: lean, json created, no junk", () 
   sync({ targetDir: dir });
   const ins = readFileSync(join(dir, ".opencode", "instructions.md"), "utf8");
   assert.ok(Buffer.byteLength(ins) < 10240);
-  assert.match(ins, /^- refactor$/m);
+  assert.match(ins, /^- refactor: reorganize code$/m);
   assert.equal(readFileSync(join(dir, "opencode.json"), "utf8"), OPENCODE_JSON);
   assert.deepEqual(walk(dir).filter((p) => p.includes(".pre-harness")), []);
 });
