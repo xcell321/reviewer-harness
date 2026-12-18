@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.31.0
+
+- Instruction files 10/10 text: distinct skill triggers, protected patterns .env* *.pem *.key .npmrc (detected names listed, never read).
+- Evals: evals/rules 13 tempt/skill-value tasks + honest SCORES.md (not run yet); sessions checklist + CI workflow paste doc (need user PC/browser).
+
 ## 1.30.0
 
 - No .bak files: init/sync never write .bak copies. Harness-owned files regenerate cleanly (manifest hash); a user file is preserved only as .pre-harness.

@@ -9,7 +9,7 @@
 - Commands: test `npm test` · check `npm run check` (check = tests + validate gate) · single-test `npm test -- tests/FILE`
 - Conventions: ESM imports with .js extensions; zero runtime deps; no barrel files.
 - Structure: lib/ (core logic) · bin/ (CLI entry) · tests/ (test suite) · skills/ (skill playbooks) · agents/ (agent specs) · commands/ (slash commands) · docs/ (documentation) · evals/ (skill evals) · scripts/ (helper scripts) · memory/ (project notes)
-- Boundaries: protected (never commit/hand-edit): .env*, secrets, CLAUDE.md, GEMINI.md, .clinerules, .opencode/instructions.md, .harness-manifest.json, *.bak.
+- Boundaries: protected, never commit/hand-edit: .env*, *.pem, *.key, .npmrc, CLAUDE.md, GEMINI.md, .clinerules, .opencode/instructions.md, .harness-manifest.json.
 
 ## Rules — never break these
 
@@ -24,25 +24,25 @@
 
 Playbooks: .claude/skills/SKILL-NAME/SKILL.md — open only the matching one.
 
-- debug-first: when fixing a bug
+- debug-first: when fixing a specific bug/error
 - explain-bisaya: when user asks Bisaya explain
-- api-security: when endpoints reviewed
-- owasp-top10: when security checking
+- api-security: when reviewing API endpoints for security
+- owasp-top10: when checking OWASP Top 10 risks
 - frontend-performance: when frontend page load or rendering is slow
-- nextjs-principles: when building Next.js
-- system-design: when designing systems
+- nextjs-principles: when Next.js app
+- system-design: when system design
 - nodejs-quality: when editing Node backend code
-- audit-team: when auditing codebase
-- bug-hunt: when hunting bugs
-- ub-mode: when user asks clean refactor
-- refactor: when reorganizing code
-- brainstorming: when clarifying ideas
-- writing-plans: when writing plans
-- fix-team: when fixing findings
+- audit-team: when full parallel code review
+- bug-hunt: when searching for unknown bugs
+- ub-mode: when user asks clean-code refactor
+- refactor: when reorganizing, behavior same
+- brainstorming: when request unclear, before building
+- writing-plans: when writing an implementation plan
+- fix-team: when fixing audit findings list
 - verify_before_done: before claiming done
 - instruction_registers: when user asks plan/build mode
-- playwright-cli: when browser testing
-- database-migration: when DB migrating
+- playwright-cli: when browser-testing a web app
+- database-migration: when migrating a database schema
 - prisma-drizzle-orm: when Prisma/Drizzle
 - supabase-principles: when Supabase is used in the project
-- api-design: when designing APIs
+- api-design: when API design

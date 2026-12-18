@@ -52,7 +52,8 @@ test("render: project facts, boundaries, name+trigger, <=3KB, no angle-name lite
   assert.match(out, /Commands: test `npm test`/);
   assert.match(out, /Structure: src\/ \(source\) · tests\/ \(test suite\)/); assert.match(out,/Startup: read only/); assert.match(out,/Conventions:/); assert.match(out,/single-test/); assert.doesNotMatch(out,/The problem this solves/);
   assert.match(out, /Boundaries: protected.*\.env/);
-  assert.match(out, /- debug-first: when fixing a bug/);
+  assert.match(out, /- debug-first: when fixing a specific bug\/error/);
+  assert.match(out, /\*\.pem, \*\.key, \.npmrc/);
   assert.ok(!out.includes("<name>"), "angle-bracket placeholder must not render invisible");
   assert.match(out, /SKILL-NAME\/SKILL\.md/);
 });
@@ -64,7 +65,8 @@ test("profile-filtered list: minimal lists only its 4 skills", () => {
     name: "demo", rules: ["R."], project: {},
     skillIndex: minimal.map((s) => ({ name: s.name, trigger: skillTrigger(s) })),
   }, { numbered: true, lazySkills: true, skillDir: ".claude/skills" });
-  assert.match(out, /- debug-first: when fixing a bug/);
+  assert.match(out, /- debug-first: when fixing a specific bug\/error/);
+  assert.match(out, /\*\.pem, \*\.key, \.npmrc/);
   assert.ok(!out.includes("motion-design"));
 });
 
@@ -79,4 +81,11 @@ test("js profile is JS/npm-relevant only, no flutter/php/motion", () => {
   const js = profileSkills("js", loadBundledSkills()).map(s=>s.name);
   assert.ok(js.includes("nodejs-quality") && js.includes("debug-first"));
   for (const n of ["flutter-principles","php-principles","motion-design","clone","elasticsearch-patterns"]) assert.ok(!js.includes(n), n);
+});
+
+test("detect: test.pem + .npmrc flagged protected (names only, never read)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "rh-prot-"));
+  writeFileSync(join(dir, "test.pem"), "x"); writeFileSync(join(dir, ".npmrc"), "x");
+  writeFileSync(join(dir, "id.key"), "x");
+  assert.deepEqual(detectProject(dir).protectedPaths, [".npmrc", "id.key", "test.pem"]);
 });
