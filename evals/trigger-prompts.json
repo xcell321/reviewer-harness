@@ -1,207 +1,207 @@
 {
   "playwright-cli": [
-    "Help me with automate browser work in this project.",
-    "I need interactions and test done right here.",
-    "Review this change for pages problems."
+    "Write a Playwright test that logs in and checks the dashboard loads.",
+    "The checkout button works for me but users say it breaks — can you click through the flow in a real browser and see?",
+    "Why is my unit test for the price calculator failing on rounding?"
   ],
   "rea": [
-    "Help me with reverse-engineer shipped work in this project.",
-    "I need binary and website done right here.",
-    "Review this change for inspect problems."
+    "I lost the source for this shipped app — figure out how its export feature works from the binary.",
+    "This competitor site does something clever with uploads; inspect how it behaves so I can build my own version.",
+    "Review my own login code and tell me if the session handling is safe."
   ],
   "api-design": [
-    "Help me with rest design work in this project.",
-    "I need patterns and including done right here.",
-    "Review this change for resource problems."
+    "Design the REST endpoints for orders: naming, status codes, and pagination.",
+    "Our API returns a different error shape from every endpoint and clients keep breaking — help me standardize it.",
+    "This endpoint leaks other users' records when I change the id — fix the authorization."
   ],
   "system-design": [
-    "Help me with system design work in this project.",
-    "I need rules and distilled done right here.",
-    "Review this change for system-design-primer problems."
+    "How should I scale this chat app to 100k concurrent users?",
+    "Our single server dies every enrollment week; what architecture survives that spike?",
+    "Rename this variable and tidy the imports in the user service."
   ],
   "nodejs-quality": [
-    "Help me with node backend work in this project.",
-    "I need rules and distilled done right here.",
-    "Review this change for nodebestpractices problems."
+    "Review my Express backend structure and error handling against good Node practice.",
+    "Our Node service crashes on unhandled rejections and the folders are a mess — clean up how we build this.",
+    "Design the landing page hero for our Node product."
   ],
   "php-principles": [
-    "Help me with modern engineering work in this project.",
-    "I need rules and covering done right here.",
-    "Review this change for strict problems."
+    "Review this PHP 8 code for strict types and PSR structure.",
+    "Our legacy PHP pages mix SQL, HTML, and logic in one file — how do we modernize safely?",
+    "Make the product grid on this PHP site look less generic."
   ],
   "database-migration": [
-    "Help me with safely plans work in this project.",
-    "I need executes and database done right here.",
-    "Review this change for schema problems."
+    "Add a nullable column to users and backfill it without downtime.",
+    "We need to rename this table but the app is live 24/7 — plan the change so nothing breaks.",
+    "Write a SELECT that lists the top 10 customers by total orders."
   ],
   "elasticsearch-patterns": [
-    "Help me with designs elasticsearch work in this project.",
-    "I need mappings and analyzers done right here.",
-    "Review this change for search problems."
+    "Design the Elasticsearch mapping and analyzer for product search with typo tolerance.",
+    "Search results rank old out-of-stock items first — tune relevance so fresh stock wins.",
+    "Set up log shipping from our servers into a central store."
   ],
   "firebase-principles": [
-    "Help me with firebase production work in this project.",
-    "I need rules and covering done right here.",
-    "Review this change for firestore problems."
+    "Model our Firestore collections and write security rules so users only read their own docs.",
+    "Our Firebase bill spiked from chat reads — restructure so it stays cheap.",
+    "Build the Android screens for our Firebase-backed app."
   ],
   "mongodb-principles": [
-    "Help me with designs mongodb work in this project.",
-    "I need schemas and indexes done right here.",
-    "Review this change for aggregation problems."
+    "Design the MongoDB schema and indexes for our orders collection.",
+    "This aggregation pipeline takes 40 seconds — restructure the documents so it runs fast.",
+    "Plan a zero-downtime rename of a Postgres table."
   ],
   "mysql-principles": [
-    "Help me with designs mysql work in this project.",
-    "I need schemas and indexes done right here.",
-    "Review this change for transactions problems."
+    "Design MySQL tables and indexes for a read-heavy booking system.",
+    "Deadlocks keep happening on the seats table during checkout — fix the transaction design.",
+    "Tune this PostgreSQL query plan for a sequential scan."
   ],
   "prisma-drizzle-orm": [
-    "Help me with models type-safe work in this project.",
-    "I need data and access done right here.",
-    "Review this change for prisma problems."
+    "Set up Prisma schema and type-safe queries for users and posts.",
+    "Our raw SQL strings keep drifting from the tables — move us to a typed ORM layer.",
+    "Administer the database server: backups, users, and replication."
   ],
   "sqlite-principles": [
-    "Help me with sqlite production work in this project.",
-    "I need rules and covering done right here.",
-    "Review this change for pragmas problems."
+    "Configure SQLite for our offline desktop app: WAL, backups, single writer.",
+    "The app freezes when two windows write at once — make our embedded database behave.",
+    "Design a multi-writer clustered database for 50 app servers."
   ],
   "supabase-principles": [
-    "Help me with builds supabase work in this project.",
-    "I need backends and level done right here.",
-    "Review this change for security problems."
+    "Build the Supabase backend with RLS policies so users only see their rows.",
+    "Realtime updates leak other tenants' rows — lock down our Supabase setup.",
+    "Style the login page of our Supabase app."
   ],
   "clone": [
-    "Help me with fully clone work in this project.",
-    "I need website and design done right here.",
-    "Review this change for layout problems."
+    "Clone this site's layout and animations but with our own text and images.",
+    "I love how that portfolio is structured — recreate the design for my content.",
+    "Audit our own site's UX and list what to fix first."
   ],
   "design-taste-frontend": [
-    "Help me with anti-slop design work in this project.",
-    "I need taste and distilled done right here.",
-    "Review this change for leonxlnx problems."
+    "Our landing page looks like every AI template — redesign it with real taste.",
+    "This cafe site feels generic and templated; make it look designed.",
+    "Check the API endpoints behind this landing page for security holes."
   ],
   "flutter-principles": [
-    "Help me with builds flutter work in this project.",
-    "I need apps and widget done right here.",
-    "Review this change for composition problems."
+    "Structure this Flutter app with proper state management and widget composition.",
+    "Our Flutter screens rebuild everything and jank — organize the app properly.",
+    "Design the REST API our Flutter app will call."
   ],
   "frontend-performance": [
-    "Help me with frontend performance work in this project.",
-    "I need rules and distilled done right here.",
-    "Review this change for front-end problems."
+    "Our page takes 6 seconds to load — find what's slow and fix it.",
+    "Scrolling stutters and images pop in late; make the site feel smooth.",
+    "Redesign the hero section's layout and typography."
   ],
   "motion-design": [
-    "Help me with animation principles work in this project.",
-    "I need distilled and gsap done right here.",
-    "Review this change for greensock problems."
+    "Add premium-feeling animations to this UI — easing, stagger, sequencing.",
+    "The transitions feel cheap and flashy; make the motion feel expensive.",
+    "Fix the database query behind this animated dashboard."
   ],
   "motion-entrance": [
-    "Help me with elements need work in this project.",
-    "I need enter and modals done right here.",
-    "Review this change for lightboxes problems."
+    "Animate the modal and toast entrances, plus a hero line reveal.",
+    "Elements just pop in when the page loads — make them arrive gracefully.",
+    "Make the cards tilt in 3D when the pointer moves over them."
   ],
   "motion-hover": [
-    "Help me with building pointer work in this project.",
-    "I need hover and motion done right here.",
-    "Review this change for spring problems."
+    "Add springy hover effects: card tilt and a cursor spotlight.",
+    "Buttons feel dead under the mouse — give hover some physics.",
+    "Reveal sections as the user scrolls down the page."
   ],
   "motion-scroll": [
-    "Help me with building scroll-driven work in this project.",
-    "I need motion and lenis done right here.",
-    "Review this change for smooth problems."
+    "Add smooth scrolling with parallax hero and scroll-triggered reveals.",
+    "Sections should animate in as you scroll, with a sticky storytelling block.",
+    "Animate the confetti when a task is completed."
   ],
   "motion-widgets": [
-    "Help me with building interactive work in this project.",
-    "I need widget and motion done right here.",
-    "Review this change for chat problems."
+    "Add a typing indicator and emoji reactions to our chat widget.",
+    "The like button needs a heart burst and count animation.",
+    "Plan the database schema for storing chat messages."
   ],
   "nextjs-principles": [
-    "Help me with next router work in this project.",
-    "I need react and architecture done right here.",
-    "Review this change for constraints problems."
+    "Structure this Next.js App Router project: server components, caching, server actions.",
+    "Our Next.js pages fetch everything on the client and feel slow — fix the architecture.",
+    "Write the PHP version of this Next.js page."
   ],
   "ui-ux-pro-max": [
-    "Help me with full audit work in this project.",
-    "I need planning and distilled done right here.",
-    "Review this change for nextlevelbuilder problems."
+    "Run a full UX audit of this app and prioritize the fixes.",
+    "Before launch, check every screen against a proper UX checklist and plan fixes.",
+    "Just change this button color to blue."
   ],
   "ux-edge-states": [
-    "Help me with states beyond work in this project.",
-    "I need happy and path done right here.",
-    "Review this change for design problems."
+    "Design the empty, loading, error, and offline states for every screen.",
+    "When the API is down our app shows a blank white page — handle those cases.",
+    "Make the happy-path checkout animation smoother."
   ],
   "vengeance-ui": [
-    "Help me with modern animated work in this project.",
-    "I need react and components done right here.",
-    "Review this change for distilled problems."
+    "Give me premium animated React components for this landing page hero.",
+    "I want fancy motion components without building them from scratch.",
+    "Audit the security of the API these components call."
   ],
   "debug-first": [
-    "Help me with root-cause debugging work in this project.",
-    "I need reproduce and first done right here.",
-    "Review this change for cause problems."
+    "This login bug: users get logged out randomly — find the root cause before fixing.",
+    "The total is sometimes off by one cent; reproduce it and find why.",
+    "Hunt for unknown bugs across the whole codebase."
   ],
   "refactor": [
-    "Help me with dedicated reorganization work in this project.",
-    "I need pass and over done right here.",
-    "Review this change for existing problems."
+    "Split this 2,000-line file and reorganize folders without changing behavior.",
+    "The project structure mixes UI, logic, and data everywhere — clean it up, same behavior.",
+    "Add a new export feature to this module."
   ],
   "ub-mode": [
-    "Help me with uncle mode work in this project.",
-    "I need clean and code done right here.",
-    "Review this change for discipline problems."
+    "Refactor this backend module with Clean Code discipline and tests first.",
+    "This function is huge and duplicated everywhere — clean it properly with TDD.",
+    "Design the marketing page for this backend tool."
   ],
   "verify_before_done": [
-    "Help me with check defined-and-called work in this project.",
-    "I need plus and remote done right here.",
-    "Review this change for evidence problems."
+    "Before you say it's fixed, prove it actually works on the live site.",
+    "You said pushed — show me the remote evidence.",
+    "Explain what this function does."
   ],
   "api-security": [
-    "Help me with security rules work in this project.",
-    "I need apply and every done right here.",
-    "Review this change for backend problems."
+    "Review these API endpoints for security: auth, rate limits, leaked secrets.",
+    "Anyone can call our admin endpoint without a token — lock the API down.",
+    "Rename the API routes to follow REST naming conventions."
   ],
   "owasp-top10": [
-    "Help me with owasp security work in this project.",
-    "I need risks and check done right here.",
-    "Review this change for every problems."
+    "Check this web app against the OWASP Top 10 before we ship.",
+    "We launch Friday — scan for the classic web vulnerabilities first.",
+    "Make the login page animation smoother."
   ],
   "audit-team": [
-    "Help me with agent parallel work in this project.",
-    "I need audit and skill done right here.",
-    "Review this change for specialists problems."
+    "Run a full parallel audit of this repo and report findings by severity.",
+    "Before the defense, review everything: backend, frontend, security, UX.",
+    "Fix the three findings from yesterday's audit."
   ],
   "brainstorming": [
-    "Help me with find what work in this project.",
-    "I need edsiel and actually done right here.",
-    "Review this change for wants problems."
+    "I have a vague app idea — ask me questions until we know what to build.",
+    "Not sure what this project should even do yet; help me figure it out before coding.",
+    "Write the implementation plan from this approved spec."
   ],
   "bug-hunt": [
-    "Help me with adversarial hunting work in this project.",
-    "I need codebase and category-scoped done right here.",
-    "Review this change for hunters problems."
+    "Hunt for unknown bugs in this codebase and verify each one before reporting.",
+    "Something's wrong somewhere but I don't know where — adversarially test the whole app.",
+    "This specific error stack trace — what's causing it?"
   ],
   "explain-bisaya": [
-    "Help me with after each work in this project.",
-    "I need task and explain done right here.",
-    "Review this change for changes problems."
+    "Explain what you changed in Bisaya.",
+    "I-explain sa Bisaya ngano ni-error ganina.",
+    "Write the README in English."
   ],
   "fix-team": [
-    "Help me with agent domain work in this project.",
-    "I need fixers and audit-team done right here.",
-    "Review this change for eight problems."
+    "Fix all findings in this audit report, each area by its specialist.",
+    "Here's the audit list — apply the fixes, no new features.",
+    "Audit the repo and tell me what's wrong, but don't change anything."
   ],
   "instruction_registers": [
-    "Help me with name user work in this project.",
-    "I need target and action done right here.",
-    "Review this change for registers problems."
+    "Plan ra ni, ayaw usa i-build — and tell me if my instruction is ambiguous.",
+    "Before you start: am I asking for a plan or for code? Clarify my register.",
+    "Just build the feature I described."
   ],
   "memory-inferred-edges": [
-    "Help me with propose semantic work in this project.",
-    "I need inferred and edges done right here.",
-    "Review this change for between problems."
+    "Find connections between my memory notes that no wiki link records yet.",
+    "Propose inferred edges between project notes with confidence scores.",
+    "Write a new memory note about today's deploy."
   ],
   "writing-plans": [
-    "Help me with turn approved work in this project.",
-    "I need spec and design done right here.",
-    "Review this change for implementation problems."
+    "Turn this approved design doc into a step-by-step implementation plan.",
+    "Break this spec into bite-sized tasks an engineer can follow.",
+    "I don't know what to build yet — help me decide."
   ]
 }

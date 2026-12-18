@@ -4,3 +4,7 @@ node_modules/
 demo-project/
 .DS_Store
 *.bak*
+
+# Blank eval result files are generated locally; TEMPLATE.md stays tracked.
+evals/results/*.md
+!evals/results/TEMPLATE.md

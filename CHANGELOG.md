@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `reviewer init --obsidian <vault>`: memory/ becomes a junction/symlink to `<vault>/<project>/` so agent notes appear in Obsidian automatically; existing notes moved, conflicts refuse, vaultPath recorded.
+
+- Tasks 1-5 quality round: realistic trigger prompts; runnable rule evals (scores still not run); license audit for 15 TO VERIFY rows; generated-copy drift test + dedupe plan (no copies deleted); 7 oversized skills split verbatim into references/.
+
 ## 1.33.1
 
 - SECURITY.md matches code (supported version, .pre-harness backup, reviewer check limits); scanner adds GitLab, Hugging Face, Google OAuth token patterns with tests.

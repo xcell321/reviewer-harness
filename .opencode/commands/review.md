@@ -1,5 +1,5 @@
 ---
-description: Review the latest changes against the harness rules and the memory.
+description: 'Review the latest changes against the harness rules and the memory.'
 ---
 
 Review the latest changes in this project (git diff, or the files most recently edited).
@@ -13,3 +13,5 @@ Check:
 Focus: $ARGUMENTS
 
 Report as VIOLATION / WARNING. If it is clean, say it is clean.
+
+Language: simple English only — brief but well explained, short sentences and common words, so anyone can understand it even if their English is not strong.

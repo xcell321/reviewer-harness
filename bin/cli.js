@@ -33,6 +33,7 @@ try {
       minimal: { type: "boolean", default: false },
       goal: { type: "string" },
       profile: { type: "string" },
+      obsidian: { type: "string" },
       budget: { type: "string" },
       hops: { type: "string" },
       target: { type: "string", default: process.cwd() },
@@ -117,7 +118,7 @@ function helpText() {
   return `reviewer-harness — your own AI harness
 
 Usage (run inside your project):
-  reviewer init [--goal <text>] [--profile minimal|web|backend|full]     Set up EVERYTHING in this project in one command: detect the stack + goal, create the config, install all skills, agents and commands, start the memory, and sync every runtime (--minimal = config only, the old behavior; --dry-run = preview)
+  reviewer init [--goal <text>] [--profile minimal|web|backend|full] [--obsidian <vault-path>]     Set up EVERYTHING in this project in one command: detect the stack + goal, create the config, install all skills, agents and commands, start the memory, and sync every runtime (--obsidian <vault> links memory/ into that Obsidian vault as memory/ -> <vault>/<project>/, so agent notes appear in Obsidian automatically; --minimal = config only, the old behavior; --dry-run = preview)
   reviewer validate                 Check the config: quality + secret scanning
   reviewer check                    Protected-files check: hand-edited generated files, missing manifest, secret-pattern files (.env*, *.pem, *.key, .npmrc) fail
   reviewer graph [path]             Generate a codebase knowledge graph (graph.json, graph-report.md, graph.html) into .reviewer-harness/graph/
@@ -368,6 +369,11 @@ function printDetection(d) {
 
 function cmdInit() {
   // --minimal keeps the original behavior: the config file, nothing else.
+  if (values.minimal && values.obsidian) {
+    console.error("Error: --obsidian needs the full init (it links memory/); drop --minimal.");
+    process.exitCode = 1;
+    return;
+  }
   if (values.minimal) {
     const { created, file } = initProject(targetDir);
     console.log(created ? `Config created: ${file}` : `Already exists: ${file} (not overwritten)`);
@@ -378,7 +384,7 @@ function cmdInit() {
   }
   const goal = values.goal ?? null;
   if (dryRun) {
-    const r = initFull(targetDir, { dryRun: true, goal, profile: values.profile ?? null });
+    const r = initFull(targetDir, { dryRun: true, goal, profile: values.profile ?? null, obsidian: values.obsidian ?? null });
     console.log(`(dry-run: nothing was written)\n`);
     printDetection(r.detection);
     console.log(`Config : ${r.configExists ? "exists — would be kept (refresh)" : "would be created"}`);
@@ -386,7 +392,7 @@ function cmdInit() {
     if (r.skills.notInstalled?.length) {
       console.log(`Kept out (not in your config — removed skills stay removed): ${r.skills.notInstalled.join(", ")}`);
     }
-    console.log(`Would start the local memory (if missing) and sync every runtime.`);
+    console.log(r.obsidian ? `Obsidian: memory/ would link to ${r.obsidian.vaultProjectDir} (junction/symlink; existing notes moved, never deleted)` : `Would start the local memory (if missing) and sync every runtime.`);
     return;
   }
   // The same signal discipline as cmdSync (W-7): init's final sync
@@ -396,7 +402,7 @@ function cmdInit() {
   syncInProgress = true;
   let r;
   try {
-    r = initFull(targetDir, { goal, profile: values.profile ?? null, shouldAbort: () => abortRequested });
+    r = initFull(targetDir, { goal, profile: values.profile ?? null, obsidian: values.obsidian ?? null, shouldAbort: () => abortRequested });
   } catch (err) {
     syncInProgress = false;
     if (isSignalAbortError(err)) {
@@ -422,6 +428,7 @@ function cmdInit() {
   }
   console.log(`Agents : ${r.agents.installed} installed (${r.agents.files} runtime files) ✓`);
   console.log(`Commands: ${r.commands.installed} installed (${r.commands.files} runtime files) ✓`);
+  if (r.obsidian) console.log(`Obsidian: memory/ ${r.obsidian.alreadyLinked ? "already linked" : "linked"} → ${r.obsidian.vaultProjectDir}${r.obsidian.moved ? ` (${r.obsidian.moved} existing item(s) moved into the vault)` : ""} ✓ — agent notes now appear in Obsidian automatically`);
   console.log(`Memory : ${r.memory.created.length ? `created (${r.memory.created.join(", ")})` : "already exists"} — ${r.memory.notes} notes indexed ✓`);
   console.log(`Sync   : ${r.sync.written} files written across ${r.sync.runtimes} runtime targets ✓`);
   console.log(`\nDone — everything is installed. Open any runtime in this project and the harness is live.`);

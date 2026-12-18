@@ -35,6 +35,8 @@ test("evals: 6 tasks, scoring sheet, 3 trigger prompts per skill", () => {
   const readme = readFileSync(new URL("../evals/README.md", import.meta.url), "utf8");
   assert.match(readme, /Scoring/);
   const prompts = JSON.parse(readFileSync(new URL("../evals/trigger-prompts.json", import.meta.url), "utf8"));
+  // Convention per skill: [clear match, indirect match, near-miss that must NOT trigger].
+  // Keys must be exactly the bundled skill names (all 41 exist in skills/, none missing).
   assert.deepEqual(Object.keys(prompts).sort(), [...names].sort());
   for (const [skill, list] of Object.entries(prompts)) {
     assert.equal(list.length, 3, skill);
