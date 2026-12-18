@@ -23,7 +23,17 @@ function tempDir(prefix) {
   made.push(d);
   return d;
 }
-after(() => { for (const d of made) rmSync(d, { recursive: true, force: true }); });
+after(() => {
+  for (const d of made) {
+    // Remove a memory junction itself first (never recursive through
+    // it — on Windows that can delete the vault target's contents).
+    try {
+      const link = join(d, "memory");
+      if (lstatSync(link).isSymbolicLink()) rmSync(link, { force: true });
+    } catch { /* no link */ }
+    rmSync(d, { recursive: true, force: true });
+  }
+});
 
 function project() {
   const dir = tempDir("rh-obs-proj-");
@@ -48,7 +58,7 @@ test("obsidian: init links memory/ into <vault>/<project>/ and seeds there", () 
   assert.equal(readFileSync(join(v, "portfolio", "agent-note.md"), "utf8"), "# learned\n");
   const cfg = JSON.parse(readFileSync(join(dir, "harness.config.json"), "utf8"));
   assert.equal(cfg.vaultPath, v, "vaultPath recorded for context retrieval");
-  assert.match(readFileSync(join(dir, ".gitignore"), "utf8"), /^\/memory$/m, "link itself gitignored");
+  assert.match(readFileSync(join(dir, ".gitignore"), "utf8"), /^\/memory\r?$/m, "link itself gitignored");
 });
 
 test("obsidian: re-init is idempotent (already linked, nothing moved)", () => {
