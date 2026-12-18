@@ -4,18 +4,18 @@
 
 ## Project
 
-- Startup: read only task files; do not scan repo/catalog/history.
+- Startup: read only task files plus memory/INDEX.md; do not scan repo/catalog/history.
 - Stack: JavaScript · npm
 - Commands: test `npm test` · check `npm run check` · single-test `npm test -- tests/FILE` (check = tests + validate gate)
-- Conventions: match module style; no new deps without need.
-- Structure: lib/ (core logic) · bin/ (CLI entry) · tests/ (test suite) · skills/ (skill playbooks) · agents/ (agent specs) · commands/ (slash commands) · docs/ (documentation) · evals/ (skill evals) · scripts/ (helper scripts)
+- Conventions: ESM imports with .js extensions; zero runtime deps; no barrel files.
+- Structure: lib/ (core logic) · bin/ (CLI entry) · tests/ (test suite) · skills/ (skill playbooks) · agents/ (agent specs) · commands/ (slash commands) · docs/ (documentation) · evals/ (skill evals) · scripts/ (helper scripts) · memory/ (project notes)
 - Boundaries: protected (never commit/hand-edit): .env*, secrets, CLAUDE.md, GEMINI.md, .clinerules, .opencode/instructions.md, .harness-manifest.json, *.bak.
 
 ## Rules — never break these
 
 1. Edit surgically: change only the code the task requires — never rewrite a whole file.
 2. Use only libraries that are already in the project. Never invent package names or APIs.
-3. After coding, run the tests/lint before saying the task is done; report every file changed with the actual output — never finish silently.
+3. After coding, run `npm run check` (tests + validate gate) before saying the task is done; report every file changed with the actual output — never finish silently.
 4. When unsure about existing code, read the surrounding files first before changing anything.
 5. Read memory/INDEX.md before coding — project memory; add learnings as memory/ notes with [[links]].
 6. Answer in simple English only, brief and well explained — even if the user writes Bisaya. Exception: explain-bisaya skill.
@@ -24,46 +24,27 @@
 
 Playbooks: .claude/skills/SKILL-NAME/SKILL.md — open only the matching one.
 
-- safe-editing: surgical edits
-- no-hallucination: verify APIs exist
-- debug-first: root-cause bugs
-- explain-bisaya: Bisaya explain
-- clone: clone site design
-- rea: reverse-engineer
-- api-security: endpoint security
-- ux-edge-states: UX edge states
-- owasp-top10: OWASP check
-- motion-design: GSAP animation
-- motion-entrance: entrance motion
-- motion-hover: hover motion
-- motion-scroll: scroll motion
-- motion-widgets: widget motion
-- frontend-performance: frontend speed
-- flutter-principles: Flutter apps
-- nextjs-principles: Next.js apps
-- system-design: system design
-- nodejs-quality: Node backend
-- audit-team: parallel audit
-- bug-hunt: hunt bugs
-- ub-mode: Clean Code
-- refactor: reorganize code
-- design-taste-frontend: frontend taste
-- ui-ux-pro-max: UI/UX audit
-- vengeance-ui: animated UI
-- brainstorming: clarify first
-- writing-plans: write plans
-- memory-inferred-edges: memory links
-- fix-team: parallel fixes
-- verify_before_done: verify done
-- instruction_registers: name registers
-- playwright-cli: browser tests
-- database-migration: DB migrations
-- elasticsearch-patterns: Elasticsearch
-- firebase-principles: Firebase
-- mongodb-principles: MongoDB
-- mysql-principles: MySQL
-- prisma-drizzle-orm: Prisma/Drizzle
-- sqlite-principles: SQLite
-- supabase-principles: Supabase
-- php-principles: PHP
-- api-design: REST APIs
+- safe-editing: when editing code
+- no-hallucination: when API unsure
+- debug-first: when fixing a bug
+- explain-bisaya: when Bisaya asked
+- api-security: when endpoints reviewed
+- owasp-top10: when security checking
+- frontend-performance: when frontend slow
+- nextjs-principles: when building Next.js
+- system-design: when designing systems
+- nodejs-quality: when Node backend
+- audit-team: when auditing codebase
+- bug-hunt: when hunting bugs
+- ub-mode: when Clean Code wanted
+- refactor: when reorganizing code
+- brainstorming: when clarifying ideas
+- writing-plans: when writing plans
+- fix-team: when fixing findings
+- verify_before_done: before claiming done
+- instruction_registers: when naming mode
+- playwright-cli: when browser testing
+- database-migration: when DB migrating
+- prisma-drizzle-orm: when Prisma/Drizzle
+- supabase-principles: when Supabase used
+- api-design: when designing APIs

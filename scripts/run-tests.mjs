@@ -10,7 +10,8 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const testsDir = path.join(root, 'tests');
 
-const files = readdirSync(testsDir)
+const args = process.argv.slice(2).filter((a) => a.endsWith('.test.js'));
+const files = args.length ? args.map((a) => path.resolve(root, a)) : readdirSync(testsDir)
   .filter((f) => f.endsWith('.test.js'))
   .sort()
   .map((f) => path.join(testsDir, f));

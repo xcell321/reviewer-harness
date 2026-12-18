@@ -52,7 +52,7 @@ test("render: project facts, boundaries, name+trigger, <=3KB, no angle-name lite
   assert.match(out, /Commands: test `npm test`/);
   assert.match(out, /Structure: src\/ \(source\) · tests\/ \(test suite\)/); assert.match(out,/Startup: read only/); assert.match(out,/Conventions:/); assert.match(out,/single-test/); assert.doesNotMatch(out,/The problem this solves/);
   assert.match(out, /Boundaries: protected.*\.env/);
-  assert.match(out, /- safe-editing: surgical edits/);
+  assert.match(out, /- safe-editing: when editing code/);
   assert.ok(!out.includes("<name>"), "angle-bracket placeholder must not render invisible");
   assert.match(out, /SKILL-NAME\/SKILL\.md/);
 });
@@ -64,14 +64,14 @@ test("profile-filtered list: minimal lists only its 6 skills", () => {
     name: "demo", rules: ["R."], project: {},
     skillIndex: minimal.map((s) => ({ name: s.name, trigger: skillTrigger(s) })),
   }, { numbered: true, lazySkills: true, skillDir: ".claude/skills" });
-  assert.match(out, /- safe-editing: surgical edits/);
+  assert.match(out, /- safe-editing: when editing code/);
   assert.ok(!out.includes("motion-design"));
 });
 
 test("every bundled skill has a short trigger", () => {
   for (const s of loadBundledSkills()) {
     assert.ok(SKILL_TRIGGERS[s.name], `missing trigger: ${s.name}`);
-    assert.ok(SKILL_TRIGGERS[s.name].length <= 20);
+    assert.ok(SKILL_TRIGGERS[s.name].length <= 24);
   }
 });
 
