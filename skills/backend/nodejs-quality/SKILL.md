@@ -2,6 +2,7 @@
 name: nodejs-quality
 description: 93 Node.js backend rules distilled from nodebestpractices (105k stars) — the 62 quality rules (error handling, project structure, code style, testing, production, Node-specific security, Docker) plus the merged backend-performance (19) and devops-basics (12) rule sets. Excludes what system-design, api-security, and owasp-top10 cover.
 version: 1.3.0
+ownerAgent: frodo
 ---
 
 ## Skill: nodejs-quality

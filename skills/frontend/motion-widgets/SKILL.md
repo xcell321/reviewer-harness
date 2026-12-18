@@ -2,6 +2,7 @@
 name: motion-widgets
 description: Use when building interactive widget motion: AI chat FAB/messages/typing dots, confetti (canvas and DOM), copy-icon swap, CTA arrow nudge, webcam hand-tracking cursor, hero dot grid, like count/heart, emoji reactions, rotating headline word, skill accordion and hover card, status ping/line, tool chips, and ticklish wordmark.
 version: 1.2.0
+ownerAgent: legolas
 ---
 
 ## Skill: motion-widgets

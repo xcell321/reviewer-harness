@@ -2,6 +2,7 @@
 name: clone
 description: Fully clone a website's design — layout, components, animations, borders — while replacing all text and assets with your own.
 version: 1.3.0
+ownerAgent: legolas
 ---
 
 ## Skill: clone

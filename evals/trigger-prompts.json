@@ -1,0 +1,217 @@
+{
+  "playwright-cli": [
+    "Help me with automate browser work in this project.",
+    "I need interactions and test done right here.",
+    "Review this change for pages problems."
+  ],
+  "rea": [
+    "Help me with reverse-engineer shipped work in this project.",
+    "I need binary and website done right here.",
+    "Review this change for inspect problems."
+  ],
+  "api-design": [
+    "Help me with rest design work in this project.",
+    "I need patterns and including done right here.",
+    "Review this change for resource problems."
+  ],
+  "system-design": [
+    "Help me with system design work in this project.",
+    "I need rules and distilled done right here.",
+    "Review this change for system-design-primer problems."
+  ],
+  "nodejs-quality": [
+    "Help me with node backend work in this project.",
+    "I need rules and distilled done right here.",
+    "Review this change for nodebestpractices problems."
+  ],
+  "php-principles": [
+    "Help me with modern engineering work in this project.",
+    "I need rules and covering done right here.",
+    "Review this change for strict problems."
+  ],
+  "database-migration": [
+    "Help me with safely plans work in this project.",
+    "I need executes and database done right here.",
+    "Review this change for schema problems."
+  ],
+  "elasticsearch-patterns": [
+    "Help me with designs elasticsearch work in this project.",
+    "I need mappings and analyzers done right here.",
+    "Review this change for search problems."
+  ],
+  "firebase-principles": [
+    "Help me with firebase production work in this project.",
+    "I need rules and covering done right here.",
+    "Review this change for firestore problems."
+  ],
+  "mongodb-principles": [
+    "Help me with designs mongodb work in this project.",
+    "I need schemas and indexes done right here.",
+    "Review this change for aggregation problems."
+  ],
+  "mysql-principles": [
+    "Help me with designs mysql work in this project.",
+    "I need schemas and indexes done right here.",
+    "Review this change for transactions problems."
+  ],
+  "prisma-drizzle-orm": [
+    "Help me with models type-safe work in this project.",
+    "I need data and access done right here.",
+    "Review this change for prisma problems."
+  ],
+  "sqlite-principles": [
+    "Help me with sqlite production work in this project.",
+    "I need rules and covering done right here.",
+    "Review this change for pragmas problems."
+  ],
+  "supabase-principles": [
+    "Help me with builds supabase work in this project.",
+    "I need backends and level done right here.",
+    "Review this change for security problems."
+  ],
+  "clone": [
+    "Help me with fully clone work in this project.",
+    "I need website and design done right here.",
+    "Review this change for layout problems."
+  ],
+  "design-taste-frontend": [
+    "Help me with anti-slop design work in this project.",
+    "I need taste and distilled done right here.",
+    "Review this change for leonxlnx problems."
+  ],
+  "flutter-principles": [
+    "Help me with builds flutter work in this project.",
+    "I need apps and widget done right here.",
+    "Review this change for composition problems."
+  ],
+  "frontend-performance": [
+    "Help me with frontend performance work in this project.",
+    "I need rules and distilled done right here.",
+    "Review this change for front-end problems."
+  ],
+  "motion-design": [
+    "Help me with animation principles work in this project.",
+    "I need distilled and gsap done right here.",
+    "Review this change for greensock problems."
+  ],
+  "motion-entrance": [
+    "Help me with elements need work in this project.",
+    "I need enter and modals done right here.",
+    "Review this change for lightboxes problems."
+  ],
+  "motion-hover": [
+    "Help me with building pointer work in this project.",
+    "I need hover and motion done right here.",
+    "Review this change for spring problems."
+  ],
+  "motion-scroll": [
+    "Help me with building scroll-driven work in this project.",
+    "I need motion and lenis done right here.",
+    "Review this change for smooth problems."
+  ],
+  "motion-widgets": [
+    "Help me with building interactive work in this project.",
+    "I need widget and motion done right here.",
+    "Review this change for chat problems."
+  ],
+  "nextjs-principles": [
+    "Help me with next router work in this project.",
+    "I need react and architecture done right here.",
+    "Review this change for constraints problems."
+  ],
+  "ui-ux-pro-max": [
+    "Help me with full audit work in this project.",
+    "I need planning and distilled done right here.",
+    "Review this change for nextlevelbuilder problems."
+  ],
+  "ux-edge-states": [
+    "Help me with states beyond work in this project.",
+    "I need happy and path done right here.",
+    "Review this change for design problems."
+  ],
+  "vengeance-ui": [
+    "Help me with modern animated work in this project.",
+    "I need react and components done right here.",
+    "Review this change for distilled problems."
+  ],
+  "debug-first": [
+    "Help me with root-cause debugging work in this project.",
+    "I need reproduce and first done right here.",
+    "Review this change for cause problems."
+  ],
+  "no-hallucination": [
+    "Help me with make sure work in this project.",
+    "I need every and library done right here.",
+    "Review this change for function problems."
+  ],
+  "refactor": [
+    "Help me with dedicated reorganization work in this project.",
+    "I need pass and over done right here.",
+    "Review this change for existing problems."
+  ],
+  "safe-editing": [
+    "Help me with surgical editing work in this project.",
+    "I need smallest and possible done right here.",
+    "Review this change for diff problems."
+  ],
+  "ub-mode": [
+    "Help me with uncle mode work in this project.",
+    "I need clean and code done right here.",
+    "Review this change for discipline problems."
+  ],
+  "verify_before_done": [
+    "Help me with check defined-and-called work in this project.",
+    "I need plus and remote done right here.",
+    "Review this change for evidence problems."
+  ],
+  "api-security": [
+    "Help me with security rules work in this project.",
+    "I need apply and every done right here.",
+    "Review this change for backend problems."
+  ],
+  "owasp-top10": [
+    "Help me with owasp security work in this project.",
+    "I need risks and check done right here.",
+    "Review this change for every problems."
+  ],
+  "audit-team": [
+    "Help me with agent parallel work in this project.",
+    "I need audit and skill done right here.",
+    "Review this change for specialists problems."
+  ],
+  "brainstorming": [
+    "Help me with find what work in this project.",
+    "I need edsiel and actually done right here.",
+    "Review this change for wants problems."
+  ],
+  "bug-hunt": [
+    "Help me with adversarial hunting work in this project.",
+    "I need codebase and category-scoped done right here.",
+    "Review this change for hunters problems."
+  ],
+  "explain-bisaya": [
+    "Help me with after each work in this project.",
+    "I need task and explain done right here.",
+    "Review this change for changes problems."
+  ],
+  "fix-team": [
+    "Help me with agent domain work in this project.",
+    "I need fixers and audit-team done right here.",
+    "Review this change for eight problems."
+  ],
+  "instruction_registers": [
+    "Help me with name user work in this project.",
+    "I need target and action done right here.",
+    "Review this change for registers problems."
+  ],
+  "memory-inferred-edges": [
+    "Help me with propose semantic work in this project.",
+    "I need inferred and edges done right here.",
+    "Review this change for between problems."
+  ],
+  "writing-plans": [
+    "Help me with turn approved work in this project.",
+    "I need spec and design done right here.",
+    "Review this change for implementation problems."
+  ]
+}

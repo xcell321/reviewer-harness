@@ -2,6 +2,7 @@
 name: bug-hunt
 description: Run adversarial bug hunting on a codebase with 4 category-scoped Hunters in parallel, merge and dedupe their findings, then verify each claim with an isolated Skeptic and Referee before reporting confirmed bugs by severity. Report-only; invoke as /bug-hunt, /bug-hunt [path], or /bug-hunt -b <branch> [--base <base>].
 version: 1.3.0
+ownerAgent: aragorn
 ---
 
 ## Skill: bug-hunt

@@ -2,6 +2,7 @@
 name: ui-ux-pro-max
 description: Full UI/UX audit and fix planning distilled from nextlevelbuilder/ui-ux-pro-max-skill — 222 checkable UX guidelines across 10 priority categories, plus the design-system workflow and pre-delivery checklist. Use when auditing a UI systematically, planning prioritized fixes, or building a new page/project design system.
 version: 1.3.0
+ownerAgent: legolas
 ---
 
 ## Skill: ui-ux-pro-max

@@ -2,6 +2,7 @@
 name: api-security
 description: 17 API security rules — apply to every backend endpoint you build or review. No anonymous backdoors, no leaked secrets.
 version: 1.3.0
+ownerAgent: aragorn
 ---
 
 ## Skill: api-security

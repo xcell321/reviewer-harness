@@ -2,6 +2,7 @@
 name: explain-bisaya
 description: After each task, explain the changes in simple Bisaya (Cebuano).
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 ## Skill: explain-bisaya

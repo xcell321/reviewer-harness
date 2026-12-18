@@ -2,6 +2,7 @@
 name: no-hallucination
 description: Make sure every library, function, and API actually exists before using it.
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 ## Skill: no-hallucination

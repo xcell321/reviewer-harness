@@ -2,6 +2,7 @@
 name: ux-edge-states
 description: 10 UX states beyond the happy path — design every screen for empty, loading, error, offline, and success. The real test is what the UI does when nothing goes right.
 version: 1.2.0
+ownerAgent: legolas
 ---
 
 ## Skill: ux-edge-states

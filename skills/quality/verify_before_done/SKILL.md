@@ -2,6 +2,7 @@
 name: verify_before_done
 description: Check defined-and-called plus remote evidence before reporting done, pushed, fixed, or working — and never present an untested guess as done. Also covers provider claims and publish/install surfaces (verify_provider_claims and verify_publish_install_surface merged in, 2026-11-13).
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 ## Skill: verify_before_done

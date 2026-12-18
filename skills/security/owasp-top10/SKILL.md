@@ -2,6 +2,7 @@
 name: owasp-top10
 description: OWASP Top 10 web security risks — check every app against these before shipping. The industry standard for web security.
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 ## Skill: owasp-top10

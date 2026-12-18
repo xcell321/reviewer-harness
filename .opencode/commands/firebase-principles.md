@@ -149,6 +149,14 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 **Input:** "Our social feed costs a fortune and anyone can list users."
 **Output:** Blueprint with denormalized feed docs, locked per-collection rules, App Check enforcement, and per-screen read budget.
 
+## Engine-specific rules
+
+- Model for the read path: one screen = one query on one collection; denormalize and fan out, reads are what you pay for.
+- Document max 1 MiB; unbounded arrays (chat, audit log) belong in a subcollection. Deleting a parent does not delete subcollections.
+- Single-field indexes are automatic; filter+orderBy on different fields needs a composite index — declare it in firestore.indexes.json, deploy with code.
+- Security Rules are NOT filters: a query is rejected unless rules guarantee every matched document is readable, so the query must carry the same constraint (e.g. where ownerId == uid).
+- Rules are the access control for direct client access: default deny, validate request.resource.data shape in rules, test with the emulator (@firebase/rules-unit-testing).
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -167,9 +175,15 @@ Before reporting the task done, check each line against the actual work:
 
 ### Sources
 
+- Engine rules distilled from: Firebase/Firestore documentation: data model limits (1 MiB document), composite indexes, Security Rules are not filters.
+
+- Engine rules distilled from: Firebase/Firestore documentation: data model limits (1 MiB document), composite indexes, Security Rules are not filters.
+
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its own normative-base references.
 
 ### Changelog
+
+- 1.3.0 (2026-12-18) — Engine-specific rules section added, distilled from official docs (see Sources).
 
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 

@@ -151,6 +151,13 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 **Input:** "Design MongoDB for multi-tenant task boards with activity feeds."
 **Output:** Blueprint with tenant-keyed collections, compound indexes on board plus updated order, and match-first feed pipeline.
 
+## Engine-specific rules
+
+- Order compound indexes Equality-Sort-Range; $ne/$nin/$regex count as range, not equality.
+- Embed one-to-few co-read data; reference unbounded/shared data; watch the 16MB document ceiling, bucket growing arrays.
+- Aggregation: selective $match first, $project early, $limit before $lookup; verify with explain() executionStats (keys/docs examined vs returned).
+- Multikey indexes: at most one array field per compound index.
+
 ### Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -169,9 +176,15 @@ Before reporting the task done, check each line against the actual work:
 
 ### Sources
 
+- Engine rules distilled from: MongoDB ESR guideline (mongodb.com/docs): equality fields first, then sort, then range; a very selective range may go before sort (ERS). Confirm with explain().
+
+- Engine rules distilled from: MongoDB ESR guideline (mongodb.com/docs): equality fields first, then sort, then range; a very selective range may go before sort (ERS). Confirm with explain().
+
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged. Its own normative base also names MongoDB data modeling practice, as recorded inside Rules.
 
 ### Changelog
+
+- 1.3.0 (2026-12-18) — Engine-specific rules section added, distilled from official docs (see Sources).
 
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 

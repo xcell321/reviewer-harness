@@ -30,6 +30,7 @@ try {
       "dry-run": { type: "boolean", default: false },
       minimal: { type: "boolean", default: false },
       goal: { type: "string" },
+      profile: { type: "string" },
       budget: { type: "string" },
       hops: { type: "string" },
       target: { type: "string", default: process.cwd() },
@@ -115,7 +116,7 @@ function helpText() {
   return `reviewer-harness — your own AI harness
 
 Usage (run inside your project):
-  reviewer init [--goal <text>]     Set up EVERYTHING in this project in one command: detect the stack + goal, create the config, install all skills, agents and commands, start the memory, and sync every runtime (--minimal = config only, the old behavior; --dry-run = preview)
+  reviewer init [--goal <text>] [--profile minimal|web|backend|full]     Set up EVERYTHING in this project in one command: detect the stack + goal, create the config, install all skills, agents and commands, start the memory, and sync every runtime (--minimal = config only, the old behavior; --dry-run = preview)
   reviewer validate                 Check the config: quality + secret scanning
   reviewer graph [path]             Generate a codebase knowledge graph (graph.json, graph-report.md, graph.html) into .reviewer-harness/graph/
   reviewer sync [--dry-run]         Sync the rules to every runtime (--dry-run = preview only)
@@ -361,7 +362,7 @@ function cmdInit() {
   }
   const goal = values.goal ?? null;
   if (dryRun) {
-    const r = initFull(targetDir, { dryRun: true, goal });
+    const r = initFull(targetDir, { dryRun: true, goal, profile: values.profile ?? null });
     console.log(`(dry-run: nothing was written)\n`);
     printDetection(r.detection);
     console.log(`Config : ${r.configExists ? "exists — would be kept (refresh)" : "would be created"}`);
@@ -379,7 +380,7 @@ function cmdInit() {
   syncInProgress = true;
   let r;
   try {
-    r = initFull(targetDir, { goal, shouldAbort: () => abortRequested });
+    r = initFull(targetDir, { goal, profile: values.profile ?? null, shouldAbort: () => abortRequested });
   } catch (err) {
     syncInProgress = false;
     if (isSignalAbortError(err)) {

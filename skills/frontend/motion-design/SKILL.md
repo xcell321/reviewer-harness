@@ -2,6 +2,7 @@
 name: motion-design
 description: Animation principles distilled from GSAP (GreenSock) — easing, sequencing, stagger, and performance. Make UI motion feel premium, not flashy. For any task involving CSS/JS animations, transitions, or micro-interactions.
 version: 1.2.0
+ownerAgent: legolas
 ---
 
 ## Skill: motion-design

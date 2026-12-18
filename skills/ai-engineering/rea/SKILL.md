@@ -2,6 +2,7 @@
 name: rea
 description: Reverse-engineer a shipped app, binary, or website with REA: inspect it without source code, get evidence for how a feature works, and rebuild it as your own code.
 version: 1.3.0
+ownerAgent: aragorn
 ---
 
 ## Skill: rea

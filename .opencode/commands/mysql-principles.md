@@ -150,6 +150,14 @@ The blueprint below is the approval-gate summary only. Once approved, output is 
 **Input:** "Our orders table locks during deploys and search is slow."
 **Output:** Blueprint with composite index on status plus created order, covering index for search reads, and online alter plan.
 
+## Engine-specific rules
+
+- InnoDB stores rows in primary-key order and every secondary index carries the PK: short, monotonic PK (BIGINT AUTO_INCREMENT); random UUIDv4 PKs cause page splits and fat indexes.
+- Composite index: equality columns first, then one range/sort column; leftmost-prefix rule. Functions on a column defeat the index — rewrite as a range or use a functional index.
+- Read EXPLAIN: type=ALL on a big table, key=NULL, Using filesort/temporary on hot paths are red flags; EXPLAIN ANALYZE shows actual rows/time.
+- Schema change: state ALGORITHM=INSTANT/INPLACE and LOCK=NONE so MySQL fails fast instead of silently copying; set a short lock_wait_timeout first.
+- Retire indexes safely: check sys.schema_unused_indexes, make INVISIBLE, watch, then drop.
+
 ## Validation gate
 
 Before reporting the task done, check each line against the actual work:
@@ -168,10 +176,14 @@ Before reporting the task done, check each line against the actual work:
 
 ## Sources
 
+- Engine rules distilled from: MySQL 8.4 Reference Manual: InnoDB clustered index, online DDL (ALGORITHM/LOCK), EXPLAIN/EXPLAIN ANALYZE, invisible indexes.
+
 - Cloned verbatim from iging/sauron (MIT) — the entire Rules body above is the sauron skill text, unchanged, including its section headings, trigger matrices, validation gates, portability matrices, and anti-pattern ids.
 - The skill itself names MySQL 8.4 practice in its normative base (see Section 0 in Rules); no separate distillation from MySQL documentation is claimed here.
 
 ## Changelog
+
+- 1.3.0 (2026-12-18) — Engine-specific rules section added, distilled from official docs (see Sources).
 
 - 1.2.0 (2026-12-17) — Language rule: all output in simple English only, brief but well explained; explain-bisaya is the only Bisaya exception. Work rules unchanged.
 

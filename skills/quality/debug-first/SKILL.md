@@ -2,6 +2,7 @@
 name: debug-first
 description: Root-cause debugging — reproduce first, fix the cause, not the symptom.
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 ## Skill: debug-first

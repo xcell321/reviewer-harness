@@ -2,6 +2,7 @@
 name: safe-editing
 description: Surgical editing — the smallest possible diff, no collateral damage, always seasoned senior-developer quality and well structured.
 version: 1.2.0
+ownerAgent: aragorn
 ---
 
 ## Skill: safe-editing
