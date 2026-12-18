@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // reviewer-harness — CLI: sync engine, guardrail validation, local memory,
 // skills, sub-agents, and slash commands.
-// Commands: status | sync | init | remove | validate | memory | skills | agents | commands | global | graph
+// Commands: status | sync | init | remove | validate | check | memory | skills | agents | commands | global | graph
 
 import { parseArgs } from "node:util";
 import { existsSync, readFileSync } from "node:fs";
@@ -12,6 +12,7 @@ import { adapters, supportedRuntimes } from "../lib/adapters/index.js";
 import { sync, writeSafe } from "../lib/sync.js";
 import { initProject, initFull } from "../lib/init.js";
 import { removeHarness } from "../lib/remove.js";
+import { runProtectedCheck } from "../lib/protected-check.js";
 import { initMemory, buildIndex, readNotes, memoryDir, queryContext } from "../lib/memory.js";
 import { validateConfig, validateBundledSkills } from "../lib/validate.js";
 import { listBundledSkills, addSkill, removeSkill, loadBundledSkills, skillCommandContent, skillBundleContent, assertValidName, assertInside } from "../lib/skills.js";
@@ -46,11 +47,10 @@ try {
   process.exit(1);
 }
 // v1.22: short command aliases, normalized once here so every dispatch
-// below only ever sees the canonical names. Top level: `check` =
-// validate, `cmd` = commands. Inside the grouped commands (skills,
+// below only ever sees the canonical names. Top level: `cmd` = commands. Inside the grouped commands (skills,
 // agents, commands, memory): `ls` = list, `rm` = remove. The long
 // forms keep working unchanged.
-const COMMAND_ALIASES = { check: "validate", cmd: "commands" };
+const COMMAND_ALIASES = { cmd: "commands" };
 const SUB_ALIASES = { ls: "list", rm: "remove" };
 const GROUPED_COMMANDS = ["skills", "agents", "commands", "memory"];
 if (positionals[0] && COMMAND_ALIASES[positionals[0]]) {
@@ -119,6 +119,7 @@ function helpText() {
 Usage (run inside your project):
   reviewer init [--goal <text>] [--profile minimal|web|backend|full]     Set up EVERYTHING in this project in one command: detect the stack + goal, create the config, install all skills, agents and commands, start the memory, and sync every runtime (--minimal = config only, the old behavior; --dry-run = preview)
   reviewer validate                 Check the config: quality + secret scanning
+  reviewer check                    Protected-files check: hand-edited generated files, missing manifest, secret-pattern files (.env*, *.pem, *.key, .npmrc) fail
   reviewer graph [path]             Generate a codebase knowledge graph (graph.json, graph-report.md, graph.html) into .reviewer-harness/graph/
   reviewer sync [--dry-run]         Sync the rules to every runtime (--dry-run = preview only)
   reviewer remove [--dry-run]       Uninstall the harness from this project: delete generated files, restore your originals, keep memory notes + config (as .pre-harness)
@@ -139,7 +140,7 @@ Usage (run inside your project):
   reviewer memory list              List memory notes + their links
   reviewer context "<question>"     Retrieve only the memory notes relevant to a question — graph walk from the best matches, within a token budget [--budget <tokens>] [--hops <n>]
 
-Short forms: check = validate, cmd = commands, ls = list, rm = remove.
+Short forms: cmd = commands, ls = list, rm = remove.
 The long name reviewer-harness works as the command too.
 Every command accepts --target <dir> (default: the current directory).
 `;
@@ -424,6 +425,13 @@ function cmdInit() {
   console.log(`Memory : ${r.memory.created.length ? `created (${r.memory.created.join(", ")})` : "already exists"} — ${r.memory.notes} notes indexed ✓`);
   console.log(`Sync   : ${r.sync.written} files written across ${r.sync.runtimes} runtime targets ✓`);
   console.log(`\nDone — everything is installed. Open any runtime in this project and the harness is live.`);
+}
+
+function cmdCheck() {
+  const failures = runProtectedCheck(resolve(targetDir ?? "."));
+  for (const f of failures) console.error(`check-protected: FAILED ${f}`);
+  if (failures.length) { process.exitCode = 1; return; }
+  console.log("check-protected: OK — generated files match manifest, no secret-pattern files");
 }
 
 function cmdValidate() {
@@ -789,7 +797,7 @@ function cmdGlobal() {
 // swallowed — `status extra-junk` ran as if the junk were not there,
 // and a path typed without --target quietly targeted somewhere else.
 function maxPositionals() {
-  const noPositional = ["status", "sync", "init", "remove", "validate", "global", "help"];
+  const noPositional = ["status", "sync", "init", "remove", "validate", "check", "global", "help"];
   if (!command || noPositional.includes(command)) return 1;
   if (command === "memory" || command === "graph") return 2;
   if (command === "context") return 2;
@@ -832,6 +840,7 @@ async function main() {
   else if (command === "init") cmdInit();
   else if (command === "remove") cmdRemove();
   else if (command === "validate") cmdValidate();
+  else if (command === "check") cmdCheck();
   else if (command === "memory") cmdMemory();
   else if (command === "context") cmdContext();
   else if (command === "skills") cmdSkills();

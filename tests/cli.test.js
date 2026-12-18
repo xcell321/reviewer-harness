@@ -272,13 +272,11 @@ test("package.json exposes both bin names", () => {
   assert.equal(pkg.bin["reviewer-harness"], "./bin/cli.js", "the long command keeps working");
 });
 
-test("check is an alias for validate", () => {
+test("check runs the protected-files check", () => {
   const dir = tempDir();
-  writeConfig(dir, { name: "t", rules: ["Do x."], runtimes: [], skills: [] });
-  const long = runCli(["validate"], dir);
-  const short = runCli(["check"], dir);
-  assert.equal(short.status, long.status, "check exits like validate");
-  assert.equal(short.stdout, long.stdout, "check prints exactly what validate prints");
+  const r = runCli(["check"], dir);
+  assert.equal(r.status, 0, "no harness folder passes check");
+  assert.match(r.stdout, /check-protected: OK/);
 });
 
 test("cmd and ls aliases reach the grouped commands", () => {
