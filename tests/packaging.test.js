@@ -146,6 +146,8 @@ test("protected check fails on hand-edited generated instruction file", () => {
   writeFileSync(join(dir, "CLAUDE.md"), "generated\n");
   saveManifest(dir, new Map([["CLAUDE.md", hashContent("generated\n")]]));
   assert.deepEqual(protectedMismatches(dir), []);
+  writeFileSync(join(dir, "CLAUDE.md"), "generated\r\n");
+  assert.deepEqual(protectedMismatches(dir), [], "CRLF checkout is not a hand-edit");
   writeFileSync(join(dir, "CLAUDE.md"), "hand edit\n");
   assert.deepEqual(protectedMismatches(dir), ["CLAUDE.md"]);
 });
