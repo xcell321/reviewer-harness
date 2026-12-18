@@ -78,7 +78,7 @@ test("upgrade from checked-in v1.24.1 fixture: shrinks, no junk .pre-harness", (
   sync({ targetDir: dir });
   const claude = readFileSync(join(dir, "CLAUDE.md"), "utf8");
   assert.ok(Buffer.byteLength(claude) < 10240, "upgraded CLAUDE.md < 10 KB");
-  assert.match(claude, /^- refactor: when reorganizing code$/m);
+  assert.match(claude, /^- refactor: when reorganizing, behavior same$/m);
   assert.equal(existsSync(join(dir, ".claude", "skills", "refactor", "SKILL.md")), true);
   const junk = walk(dir).filter((p) => p.includes(".pre-harness"));
   assert.deepEqual(junk, [], `no .pre-harness junk: ${junk.join(", ")}`);
@@ -89,7 +89,7 @@ test("skills remove: gone from CLAUDE.md index and .claude/skills", () => {
   initFull(dir);
   removeRefactor(dir);
   const claude = readFileSync(join(dir, "CLAUDE.md"), "utf8");
-  assert.doesNotMatch(claude, /^- refactor: when reorganizing code$/m);
+  assert.doesNotMatch(claude, /^- refactor: when reorganizing, behavior same$/m);
   assert.equal(existsSync(join(dir, ".claude", "skills", "refactor", "SKILL.md")), false);
   assert.equal(existsSync(join(dir, ".claude", "skills", "debug-first", "SKILL.md")), true,
     "other skills untouched");

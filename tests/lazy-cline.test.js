@@ -107,7 +107,7 @@ test("upgrade from checked-in v1.25.0 fixture: shrinks, no junk .pre-harness", (
   sync({ targetDir: dir });
   const cline = readFileSync(join(dir, ".clinerules"), "utf8");
   assert.ok(Buffer.byteLength(cline) < 10240, "upgraded .clinerules < 10 KB");
-  assert.match(cline, /^- refactor: when reorganizing code$/m);
+  assert.match(cline, /^- refactor: when reorganizing, behavior same$/m);
   assert.equal(existsSync(join(dir, ".cline", "skills", "refactor", "SKILL.md")), true);
   const junk = walk(dir).filter((p) => p.includes(".pre-harness"));
   assert.deepEqual(junk, [], `no .pre-harness junk: ${junk.join(", ")}`);
