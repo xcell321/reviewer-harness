@@ -139,7 +139,7 @@ test("initFull: React project gets EVERYTHING, adapted", () => {
   assert.equal(config.goal, "A demo app goal.");
   assert.equal(config.stack.framework, "React");
   assert.equal(config.validation.test, "npm test");
-  assert.deepEqual([...config.skills].sort(), bundledSkills.map((s) => s.name).sort());
+  assert.equal(config.skills.length, 24); assert.ok(!config.skills.includes("flutter-principles")); assert.equal(r.profile, "js");
   assert.ok(
     config.rules.some((rule) => rule.includes("`npm test`")),
     "the validation rule names the project's real test command"
@@ -151,7 +151,7 @@ test("initFull: React project gets EVERYTHING, adapted", () => {
   const skillFiles = readdirSync(join(dir, "skills"), { recursive: true }).filter((f) =>
     String(f).endsWith(".md") && !String(f).split(/[\\/]/).includes("references")
   );
-  assert.equal(skillFiles.length, bundledSkills.length);
+  assert.equal(skillFiles.length, 24);
   assert.ok(existsSync(join(dir, "skills", "workflow", "fix-team", "SKILL.md")));
   assert.ok(existsSync(join(dir, "skills", "architecture", "system-design", "SKILL.md")));
 
@@ -174,7 +174,7 @@ test("initFull: React project gets EVERYTHING, adapted", () => {
   assert.ok(existsSync(join(dir, ".opencode", "instructions.md")));
 
   // The receipt counts come from the run itself.
-  assert.equal(r.skills.installed, bundledSkills.length);
+  assert.equal(r.skills.installed, 24);
   assert.equal(r.agents.installed, bundledAgents.length);
   assert.equal(r.commands.installed, bundledCommands.length);
   assert.ok(r.sync.written > 0);
@@ -362,7 +362,7 @@ test("initFull dryRun: detects and plans, writes nothing", () => {
   const r = initFull(dir, { dryRun: true });
   assert.equal(r.dryRun, true);
   assert.equal(r.configExists, false);
-  assert.equal(r.planned.skills, listBundledSkills().length);
+  assert.equal(r.planned.skills, 24);
   assert.equal(existsSync(join(dir, "harness.config.json")), false);
   assert.equal(existsSync(join(dir, "skills")), false);
 });
@@ -435,5 +435,5 @@ test("CLI init: full setup in one command, with a receipt", () => {
   assert.match(res.stdout, /Skills : \d+ installed/);
   assert.match(res.stdout, /Done — everything is installed/);
   assert.ok(existsSync(join(dir, "skills", "workflow", "fix-team", "SKILL.md")));
-  assert.equal(readConfig(dir).skills.length, listBundledSkills().length);
+  assert.equal(readConfig(dir).skills.length, 24);
 });

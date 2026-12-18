@@ -40,7 +40,7 @@ test("fresh init: CLAUDE.md < 10 KB name-only index, skills in .claude/skills", 
   const claude = readFileSync(join(dir, "CLAUDE.md"), "utf8");
   assert.ok(Buffer.byteLength(claude) < 10240,
     `CLAUDE.md is ${Buffer.byteLength(claude)} bytes, must be < 10240`);
-  assert.match(claude, /## The problem this solves/);
+  assert.doesNotMatch(claude, /The problem this solves/);
   assert.match(claude, /## Rules/);
   // No skill body text inlined.
   assert.equal(claude.includes("Apply this playbook"), false);

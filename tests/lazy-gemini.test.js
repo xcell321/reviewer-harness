@@ -47,7 +47,7 @@ test("fresh init: GEMINI.md < 10 KB name-only index, skills in .agents/skills", 
   const gemini = readFileSync(join(dir, "GEMINI.md"), "utf8");
   assert.ok(Buffer.byteLength(gemini) < 10240,
     `GEMINI.md is ${Buffer.byteLength(gemini)} bytes, must be < 10240`);
-  assert.match(gemini, /## The problem this solves/);
+  assert.doesNotMatch(gemini, /The problem this solves/);
   assert.match(gemini, /## Rules/);
   assert.match(gemini, /\.agents\/skills\/SKILL-NAME\/SKILL\.md/);
   assert.equal(gemini.includes("Apply this playbook"), false, "no skill body inlined");
