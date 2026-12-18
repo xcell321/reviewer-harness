@@ -40,12 +40,10 @@ test("memory index writes are atomic", () => {
     "no .tmp files remain in memory/"
   );
 
-  // A second buildIndex after a change rotates a backup of graph.json
-  // (memory writes go through writeSafe — F-W16 memory half).
-  const before = readFileSync(graph, "utf8");
+  // A second buildIndex after a change makes no .bak (harness-owned).
   writeFileSync(join(mem, "project.md"), "# Project\n\nNo links now.\n");
   buildIndex(dir);
-  assert.equal(readFileSync(graph + ".bak", "utf8"), before);
+  assert.equal(existsSync(graph + ".bak"), false);
   assert.deepEqual(
     readdirSync(mem).filter((f) => f.endsWith(".tmp")),
     []

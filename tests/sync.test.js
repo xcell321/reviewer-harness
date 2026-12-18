@@ -18,66 +18,33 @@ function tempDir() {
   return dir;
 }
 
-// Backup rotation scheme (picked here, implemented exactly in lib/sync.js):
-// .bak holds the previous version, .bak.1 the one before, .bak.2 the
-// oldest kept generation. A fourth overwrite drops the oldest.
-// Single-generation .bak alone FAILS this test (F-B6 evidence: VERSION-A
-// was lost after the second sync).
-test("writeSafe is atomic", () => {
+// No .bak copies: harness-owned/identical files regenerate cleanly;
+// a user file is preserved only as .pre-harness.
+test("writeSafe is atomic and makes no .bak", () => {
   const dir = tempDir();
   const abs = join(dir, "CLAUDE.md");
-
   let r = writeSafe(abs, "VERSION-A");
   assert.deepEqual(r, { written: true, backup: false });
-  assert.equal(readFileSync(abs, "utf8"), "VERSION-A");
-  assert.equal(existsSync(abs + ".tmp"), false, "no .tmp left behind");
-
   r = writeSafe(abs, "VERSION-B");
-  assert.deepEqual(r, { written: true, backup: true });
+  assert.deepEqual(r, { written: true, backup: false });
   assert.equal(readFileSync(abs, "utf8"), "VERSION-B");
-  assert.equal(readFileSync(abs + ".bak", "utf8"), "VERSION-A");
-  assert.equal(existsSync(abs + ".tmp"), false);
-
+  // VERSION-A was a user file (no harness header): kept once.
+  assert.equal(readFileSync(abs + ".pre-harness", "utf8"), "VERSION-A");
   writeSafe(abs, "VERSION-C");
-  assert.equal(readFileSync(abs + ".bak", "utf8"), "VERSION-B");
-  assert.equal(readFileSync(abs + ".bak.1", "utf8"), "VERSION-A");
-
-  writeSafe(abs, "VERSION-D");
-  assert.equal(readFileSync(abs + ".bak", "utf8"), "VERSION-C");
-  assert.equal(readFileSync(abs + ".bak.1", "utf8"), "VERSION-B");
-  assert.equal(readFileSync(abs + ".bak.2", "utf8"), "VERSION-A");
-
-  // Fourth overwrite: the oldest generation (.bak.2 = VERSION-A) is dropped.
-  writeSafe(abs, "VERSION-E");
-  assert.equal(readFileSync(abs, "utf8"), "VERSION-E");
-  assert.equal(readFileSync(abs + ".bak", "utf8"), "VERSION-D");
-  assert.equal(readFileSync(abs + ".bak.1", "utf8"), "VERSION-C");
-  assert.equal(readFileSync(abs + ".bak.2", "utf8"), "VERSION-B");
-  assert.equal(existsSync(abs + ".bak.3"), false);
-  assert.deepEqual(
-    readdirSync(dir).filter((f) => f.endsWith(".tmp")),
-    [],
-    "no .tmp files remain after any write"
-  );
-
-  // Unchanged content is a no-op (same return shape as before).
-  assert.deepEqual(writeSafe(abs, "VERSION-E"), { unchanged: true });
-  // Dry-run writes nothing and keeps the same return shape.
-  assert.deepEqual(writeSafe(abs, "VERSION-F", true), { dryRun: true, changed: true });
-  assert.equal(readFileSync(abs, "utf8"), "VERSION-E");
+  assert.equal(readFileSync(abs + ".pre-harness", "utf8"), "VERSION-B");
+  assert.deepEqual(readdirSync(dir).filter((f) => f.includes(".bak")), []);
+  assert.deepEqual(readdirSync(dir).filter((f) => f.endsWith(".tmp")), []);
+  assert.deepEqual(writeSafe(abs, "VERSION-C"), { unchanged: true });
+  assert.deepEqual(writeSafe(abs, "VERSION-D", true), { dryRun: true, changed: true });
+  assert.equal(readFileSync(abs, "utf8"), "VERSION-C");
 });
 
 test("writeSafe writes via temp file + rename + fsync", () => {
-  // Source-level pin: the atomic mechanism must be visible in
-  // lib/write-safe.js (writeSafe's home since the S-8 extraction from
-  // lib/sync.js), not just behaviourally implied. A direct
-  // writeFileSync(abs) fails this.
   const src = readFileSync(new URL("../lib/write-safe.js", import.meta.url), "utf8");
   assert.match(src, /\.tmp/);
   assert.match(src, /renameSync/);
   assert.match(src, /fsyncSync/);
-  assert.match(src, /\.bak\.1/);
-  assert.match(src, /\.bak\.2/);
+  assert.doesNotMatch(src, /copyFileSync\(abs, abs \+ "\.bak"\)/);
   assert.doesNotMatch(src, /writeFileSync\(abs, content\)/);
 });
 

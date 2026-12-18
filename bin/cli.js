@@ -232,7 +232,7 @@ function cmdSync() {
     } else if (r.unchanged) {
       console.log(`- ${r.runtime} → ${r.file}: no changes, skipped ✓`);
     } else {
-      console.log(`- ${r.runtime} → ${r.file}: WRITTEN ✓${r.backup ? " (.bak backup made)" : ""}`);
+      console.log(`- ${r.runtime} → ${r.file}: WRITTEN ✓`);
     }
   }
   // If the project has a local memory, refresh its index as part of
