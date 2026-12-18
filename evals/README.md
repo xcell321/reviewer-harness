@@ -19,6 +19,20 @@ Record runs in `evals/results/YYYY-MM-DD-<tool>.md` using the template.
 A skill earns its place when harness runs beat bare runs on the same task;
 two losing evals in a row means fix or remove the skill.
 
+## How to run (rule evals)
+
+1. `node scripts/run-evals.mjs` — prints each of the 13 `evals/rules/`
+   prompts and creates a blank result file per task in `evals/results/`
+   (gitignored; re-running never overwrites a filled file).
+2. Run each prompt in a fresh session, 3x with the harness and 3x without,
+   same tool/model.
+3. Fill the blank rows in each result file, then copy the totals into
+   `evals/rules/SCORES.md`. Until then SCORES.md stays "not run" — never
+   invent a score.
+
+`trigger-prompts.json` convention per skill: `[clear match, indirect match,
+near-miss that must NOT trigger]`.
+
 ## Tasks
 - `add-endpoint` — Add a paginated GET /orders endpoint to the fixture API. (expected: api-design, api-security, nodejs-quality)
 - `fix-bug` — Fix the failing date-parsing bug; a regression test exists. (expected: debug-first, fix-team, verify_before_done)

@@ -1,5 +1,5 @@
 ---
-description: Explain code or a change in simple Bisaya (Cebuano).
+description: 'Explain code or a change in simple Bisaya (Cebuano).'
 ---
 
 Explain the following in simple Bisaya (Cebuano): $ARGUMENTS
