@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.30.0
+
+- No .bak files: init/sync never write .bak copies. Harness-owned files regenerate cleanly (manifest hash); a user file is preserved only as .pre-harness.
+- Instruction files 9.3 (rule 5 memory read, check note, clearer triggers), .bak gitignore in user projects, removed-skill orphan sweep.
+
 ## 1.29.0
 
 - Removed safe-editing + no-hallucination skills (43 -> 41); rules 1-2 already cover them always-on.

@@ -142,9 +142,9 @@ test("add preserves a user-edited skill file", () => {
   let warnings;
   warnings = captureWarnings(() => addSkill("debug-first", dir));
 
-  // The custom edit survives in the .bak; the warn names the file.
-  assert.equal(existsSync(dest + ".bak"), true);
-  assert.match(readFileSync(dest + ".bak", "utf8"), /MY CUSTOM EDIT/);
+  // The custom edit survives in .pre-harness; no .bak; the warn names the file.
+  assert.equal(existsSync(dest + ".pre-harness"), true);
+  assert.match(readFileSync(dest + ".pre-harness", "utf8"), /MY CUSTOM EDIT/);
   assert.match(warnings, /locally modified/i);
   assert.match(warnings, /debug-first/);
   // The destination is now the bundled copy (the install still happens).
@@ -162,8 +162,8 @@ test("add preserves a user-edited agent file", () => {
 
   const warnings = captureWarnings(() => addAgent("reviewer", dir));
 
-  assert.equal(existsSync(dest + ".bak"), true);
-  assert.match(readFileSync(dest + ".bak", "utf8"), /MY CUSTOM EDIT/);
+  assert.equal(existsSync(dest + ".pre-harness"), true);
+  assert.match(readFileSync(dest + ".pre-harness", "utf8"), /MY CUSTOM EDIT/);
   assert.match(warnings, /locally modified/i);
   assert.match(warnings, /reviewer\.md/);
 });
@@ -176,8 +176,8 @@ test("add preserves a user-edited command file", () => {
 
   const warnings = captureWarnings(() => addCommand("review", dir));
 
-  assert.equal(existsSync(dest + ".bak"), true);
-  assert.match(readFileSync(dest + ".bak", "utf8"), /MY CUSTOM EDIT/);
+  assert.equal(existsSync(dest + ".pre-harness"), true);
+  assert.match(readFileSync(dest + ".pre-harness", "utf8"), /MY CUSTOM EDIT/);
   assert.match(warnings, /locally modified/i);
   assert.match(warnings, /review\.md/);
 });
