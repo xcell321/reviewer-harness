@@ -71,7 +71,7 @@ Before reporting the task done, check each line against the actual work:
 - GSAP / GreenSock (motion-design): https://gsap.com/
 - 12 API security rules reel (api-security): Code Crack — "12 API Security Rules"
 - 10 UX states reel (ux-edge-states): Strategy Fox — "10 UX States"
-- Clean Code (safe-editing, ub-mode): Robert Martin — *Clean Code*
+- Clean Code (ub-mode): Robert Martin — *Clean Code*
 - ub-mode skill (source): https://github.com/unclebob/ub-mode
 - Vengeance UI (vengeance-ui): https://github.com/Ashutoshx7/vengeance-ui
 - Superpowers (brainstorming, writing-plans): https://github.com/obra/superpowers

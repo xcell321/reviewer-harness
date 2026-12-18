@@ -139,20 +139,10 @@
     "I need reproduce and first done right here.",
     "Review this change for cause problems."
   ],
-  "no-hallucination": [
-    "Help me with make sure work in this project.",
-    "I need every and library done right here.",
-    "Review this change for function problems."
-  ],
   "refactor": [
     "Help me with dedicated reorganization work in this project.",
     "I need pass and over done right here.",
     "Review this change for existing problems."
-  ],
-  "safe-editing": [
-    "Help me with surgical editing work in this project.",
-    "I need smallest and possible done right here.",
-    "Review this change for diff problems."
   ],
   "ub-mode": [
     "Help me with uncle mode work in this project.",

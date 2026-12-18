@@ -35,7 +35,7 @@ function writeConfig(dir, config) {
   writeFileSync(join(dir, "harness.config.json"), JSON.stringify(config, null, 2));
 }
 
-function writeSkill(dir, name = "safe-editing") {
+function writeSkill(dir, name = "debug-first") {
   mkdirSync(join(dir, "skills"), { recursive: true });
   writeFileSync(
     join(dir, "skills", `${name}.md`),
@@ -115,7 +115,7 @@ test("empty config sync reports nothing to sync", () => {
 
 test("memory-index failure does not fail a successful sync", () => {
   const dir = tempDir();
-  writeConfig(dir, { name: "t", rules: ["Do x."], runtimes: ["claude"], skills: ["safe-editing"] });
+  writeConfig(dir, { name: "t", rules: ["Do x."], runtimes: ["claude"], skills: ["debug-first"] });
   writeSkill(dir);
   // Block the memory index write: INDEX.md as a directory makes
   // buildIndex throw EISDIR after sync itself already succeeded.
@@ -197,7 +197,7 @@ test("unknown flag prints a clean error, not a stack trace", () => {
 
 test("unexpected errors keep their stack with --verbose only", () => {
   const dir = tempDir();
-  writeConfig(dir, { name: "t", rules: ["Do x."], runtimes: ["claude"], skills: ["safe-editing"] });
+  writeConfig(dir, { name: "t", rules: ["Do x."], runtimes: ["claude"], skills: ["debug-first"] });
   writeSkill(dir);
   // Block the instruction-file write: CLAUDE.md as a directory makes
   // sync throw (a wrapped "Sync failed — partial results" error).
@@ -239,7 +239,7 @@ test("S-9: skills remove auto-syncs — generated command/bundle files are gone 
   assert.equal(existsSync(bundleFile), false, "the skill bundle is gone without a manual sync");
   // Another skill's generated files are untouched by the removal.
   assert.ok(
-    existsSync(join(dir, ".claude", "commands", "safe-editing.md")),
+    existsSync(join(dir, ".claude", "commands", "refactor.md")),
     "other skills stay live"
   );
 });

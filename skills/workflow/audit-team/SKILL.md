@@ -38,11 +38,11 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 | 3 | **ux-edge-states** | ux-edge-states | Loading / empty / error / offline states, keyboard + screen-reader access, dark mode |
 | 4 | **backend-performance** | nodejs-quality (Backend Performance section) | Queries, N+1, missing indexes, re-renders, Edge Function cost |
 | 5 | **system-design** | system-design | Status transitions, trust boundaries, scale (pilot city → bigger) |
-| 6 | **backend** (area) | safe-editing, debug-first, owasp-top10, nodejs-quality, rea | Code correctness and quality: surgical edits, error handling, OWASP Top 10, Node quality rules, tracing unfamiliar flows |
+| 6 | **backend** (area) | debug-first, owasp-top10, nodejs-quality, rea | Code correctness and quality: surgical edits, error handling, OWASP Top 10, Node quality rules, tracing unfamiliar flows |
 | 7 | **frontend** (area) | motion-design, frontend-performance, playwright-cli | Real animations (not static visuals), render performance, visual quality, runtime behavior in a real browser |
 | 8 | **devops** (area) | nodejs-quality (the CI guidance in its DevOps Basics section) | The live shipping path: CI green on this exact commit, tests (pass count AND exit code AND the "Errors" line), build, lint, typecheck, migrations idempotent + re-runnable, deploy config, no secrets in the repo |
 
-**Every agent also applies no-hallucination** — every finding cites a real file and line, and every claim about what runs or passes is backed by evidence the agent actually saw.
+**Every agent also applies rule 2 (never invent APIs)** — every finding cites a real file and line, and every claim about what runs or passes is backed by evidence the agent actually saw.
 
 **The report is written in simple English** — findings in plain, easy English; technical detail (file paths, code, SQL) stays exact.
 
@@ -58,7 +58,7 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
    *Source: harness rule #1 (edit surgically, only what the task requires) + the user's standing rule that he picks what to fix.*
 
 4. **Every finding needs evidence.** File path + line number + what happens (or the exact error/output). A finding without a location is an opinion, not a finding — drop it or mark it unverified.
-   *Source: no-hallucination (`skills/quality/no-hallucination.md`).*
+   *Source: harness rule #2 (never invent package names or APIs).*
 
 5. **Grade every finding: Blocker / Warning / Suggestion.** Blocker = broken, insecure, or data-losing in real use. Warning = works today, breaks or leaks under real conditions. Suggestion = polish for later. Never inflate a Suggestion into a Blocker to make the report look serious.
    *Source: Pantry audit round 3 triage (8 Blockers, 29 Warnings, 28 Suggestions).*
@@ -87,7 +87,7 @@ Spawn all eight at once. The first five are skill specialists (one skill each, d
 
 **5 — system-design agent brief:** "Audit the system design of <repo> at <commit>. Read this skill first and apply it genuinely, not as a label: system-design. Check: status transitions (can a client force an illegal state?); trust boundaries (what does the client control that the server must not trust?); race conditions and idempotency (double-submit, re-invocation); scale (what breaks when the pilot grows 10× — one city today, more tomorrow?). Report-only — do not edit anything. Every finding: severity (Blocker/Warning/Suggestion), file:line, evidence, and what breaks in real use."
 
-**6 — backend area agent brief:** "Audit the backend of <repo> at <commit> as a whole. Read these skills first and apply them genuinely, not as labels: safe-editing, debug-first, owasp-top10, nodejs-quality, rea. Check: code correctness and quality (surgical edits, readable at a glance, separated files, no spaghetti, no hardcoded values, nothing unnecessary); error handling (no swallowed errors, no silent failures); OWASP Top 10 coverage; Node quality rules; trace unfamiliar flows end-to-end before judging them. Report-only — do not edit anything. Every finding: severity (Blocker/Warning/Suggestion), file:line, evidence, and what breaks in real use."
+**6 — backend area agent brief:** "Audit the backend of <repo> at <commit> as a whole. Read these skills first and apply them genuinely, not as labels: debug-first, owasp-top10, nodejs-quality, rea. Check: code correctness and quality (surgical edits, readable at a glance, separated files, no spaghetti, no hardcoded values, nothing unnecessary); error handling (no swallowed errors, no silent failures); OWASP Top 10 coverage; Node quality rules; trace unfamiliar flows end-to-end before judging them. Report-only — do not edit anything. Every finding: severity (Blocker/Warning/Suggestion), file:line, evidence, and what breaks in real use."
 
 **7 — frontend area agent brief:** "Audit the frontend of <repo> at <commit> as a whole. Read these skills first and apply them genuinely, not as labels: motion-design, frontend-performance, playwright-cli. Check: animations are real motion, not static visuals; render performance (no infinite fetch loops, no jank from layout-triggering animations — transform/opacity only); visual quality (no generic purple-blue gradients, no floating orbs, no identical glass cards); contrast (WCAG AA on text over gradients). When the target is a web app that can be run (dev server or deployed URL), also drive its key flows with playwright-cli — open, snapshot, walk the primary journeys — and report runtime failures (console errors, dead buttons, broken states) as findings with screenshot or snapshot evidence; if it cannot be run, say so and label the findings code-only. Report-only — do not edit anything. Every finding: severity (Blocker/Warning/Suggestion), file:line, evidence, and what breaks in real use."
 
@@ -125,7 +125,7 @@ Before reporting the task done, check each line against the actual work:
 - GSAP / GreenSock (motion-design): https://gsap.com/
 - 12 API security rules reel (api-security): Code Crack — "12 API Security Rules"
 - 10 UX states reel (ux-edge-states): Strategy Fox — "10 UX States"
-- Clean Code (safe-editing, ub-mode): Robert Martin — *Clean Code*
+- Clean Code (ub-mode): Robert Martin — *Clean Code*
 
 ### Changelog
 

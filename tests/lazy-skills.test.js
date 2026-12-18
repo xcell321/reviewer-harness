@@ -60,8 +60,8 @@ test("fresh init: CLAUDE.md < 10 KB name-only index, skills in .claude/skills", 
       `.claude/commands/${name}.md kept`);
   }
   // Companion stays embedded in SKILL.md.
-  const safe = readFileSync(join(dir, ".claude", "skills", "safe-editing", "SKILL.md"), "utf8");
-  assert.match(safe, /Companion playbook: no-hallucination/);
+  const dbg = readFileSync(join(dir, ".claude", "skills", "debug-first", "SKILL.md"), "utf8");
+  assert.doesNotMatch(dbg, /Companion playbook/);
   // Gemini and Cline are lazy too now.
   const gemini = readFileSync(join(dir, "GEMINI.md"), "utf8");
   assert.ok(Buffer.byteLength(gemini) < 10240, "GEMINI.md lazy index");

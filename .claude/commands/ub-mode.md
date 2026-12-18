@@ -21,9 +21,9 @@ When to use: `/ub-mode`, or any backend/logic change, bug fix, or refactor where
 
 Pairings:
 
-- Backend/logic changes (paired with safe-editing)
+- Backend/logic changes (rule 1: edit surgically)
 - Bug fixes (paired with debug-first)
-- Refactors (paired with safe-editing + debug-first)
+- Refactors (rule 1 + debug-first)
 
 Do NOT use when: the work is purely visual or frontend — `design-taste-frontend` and `ui-ux-pro-max` own page design. Endpoint security specifics belong to `api-security`, and security audits to `owasp-top10`.
 
@@ -122,7 +122,7 @@ The source names three quality-gate tools: **crapper**, **dryer**, **mutator** (
 
 ### Edsiel's rule
 
-Backend team = `ub-mode` + `safe-editing` (+ `api-security` for endpoints, `owasp-top10` for audits, `debug-first` for bugs).
+Backend team = `ub-mode` + rule 1 (edit surgically) (+ `api-security` for endpoints, `owasp-top10` for audits, `debug-first` for bugs).
 
 ### Output — code first
 

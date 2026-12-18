@@ -5,8 +5,8 @@
 ## Project
 
 - Startup: read only task files plus memory/INDEX.md; do not scan repo/catalog/history.
-- Stack: JavaScript · npm
-- Commands: test `npm test` · check `npm run check` · single-test `npm test -- tests/FILE` (check = tests + validate gate)
+- Stack: JavaScript · npm · skills apply to the reviewed project, not this repo
+- Commands: test `npm test` · check `npm run check` · single-test `npm test -- tests/FILE`
 - Conventions: ESM imports with .js extensions; zero runtime deps; no barrel files.
 - Structure: lib/ (core logic) · bin/ (CLI entry) · tests/ (test suite) · skills/ (skill playbooks) · agents/ (agent specs) · commands/ (slash commands) · docs/ (documentation) · evals/ (skill evals) · scripts/ (helper scripts) · memory/ (project notes)
 - Boundaries: protected (never commit/hand-edit): .env*, secrets, CLAUDE.md, GEMINI.md, .clinerules, .opencode/instructions.md, .harness-manifest.json, *.bak.
@@ -15,19 +15,17 @@
 
 1. Edit surgically: change only the code the task requires — never rewrite a whole file.
 2. Use only libraries that are already in the project. Never invent package names or APIs.
-3. After coding, run `npm run check` (tests + validate gate) before saying the task is done; report every file changed with the actual output — never finish silently.
+3. After coding, run `npm run check` before saying the task is done; report every file changed with the actual output — never finish silently.
 4. When unsure about existing code, read the surrounding files first before changing anything.
-5. Read memory/INDEX.md before coding — project memory; add learnings as memory/ notes with [[links]].
+5. Add learnings as memory/ notes with [[links]].
 6. Answer in simple English only, brief and well explained — even if the user writes Bisaya. Exception: explain-bisaya skill.
 
 ## Skills — use when the trigger matches
 
 Playbooks: .agents/skills/SKILL-NAME/SKILL.md — open only the matching one.
 
-- safe-editing: when editing code
-- no-hallucination: when API unsure
 - debug-first: when fixing a bug
-- explain-bisaya: when Bisaya asked
+- explain-bisaya: when user asks Bisaya explain
 - api-security: when endpoints reviewed
 - owasp-top10: when security checking
 - frontend-performance: when frontend slow
@@ -36,13 +34,13 @@ Playbooks: .agents/skills/SKILL-NAME/SKILL.md — open only the matching one.
 - nodejs-quality: when Node backend
 - audit-team: when auditing codebase
 - bug-hunt: when hunting bugs
-- ub-mode: when Clean Code wanted
+- ub-mode: when user asks clean refactor
 - refactor: when reorganizing code
 - brainstorming: when clarifying ideas
 - writing-plans: when writing plans
 - fix-team: when fixing findings
 - verify_before_done: before claiming done
-- instruction_registers: when naming mode
+- instruction_registers: when user asks plan/build mode
 - playwright-cli: when browser testing
 - database-migration: when DB migrating
 - prisma-drizzle-orm: when Prisma/Drizzle

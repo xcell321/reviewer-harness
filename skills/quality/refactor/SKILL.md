@@ -9,7 +9,7 @@ ownerAgent: aragorn
 
 ### Purpose
 
-Give a codebase a dedicated, safe reorganization pass: files split by responsibility, concerns separated, folders arranged by feature — with behavior provably unchanged. It exists because the harness's other quality skills deliberately do not do this job: ub-mode refactors small and in place, safe-editing limits refactoring to the part a change touches, and nodejs-quality states structure rules for Node backends but runs no pass.
+Give a codebase a dedicated, safe reorganization pass: files split by responsibility, concerns separated, folders arranged by feature — with behavior provably unchanged. It exists because the harness's other quality skills deliberately do not do this job: ub-mode refactors small and in place, rule 1 (edit surgically) limits refactoring to the part a change touches, and nodejs-quality states structure rules for Node backends but runs no pass.
 
 ### When to use
 
@@ -25,7 +25,7 @@ When to use: `/refactor`, or any request to reorganize an existing codebase's st
 Pairings:
 
 - Small in-place refactors while coding (owned by ub-mode — do not escalate them into a full pass)
-- Edits inside existing files (paired with safe-editing)
+- Edits inside existing files (rule 1: edit surgically)
 - Node backend structure decisions (follow nodejs-quality rules 11, 12, 22 — referenced, never duplicated here)
 
 Do NOT use when: the request changes behavior (that is a feature or fix task, before or after the refactor — never mixed into it), or the project is new (writing-plans front-loads structure on new builds).
@@ -41,7 +41,7 @@ Do NOT use when: the request changes behavior (that is a feature or fix task, be
 *Source: Fowler, "Refactoring" (2nd ed.); AnastasiyaW, "refactoring-safely" skill — workflow*
 
 3. **Rollback anchor first.** Before the first move, make sure the current state is committed (or otherwise restorable) and note the anchor. Any step that cannot be undone cleanly does not start.
-*Source: general practice (safe-editing discipline)*
+*Source: general practice (surgical-edit discipline)*
 
 **Workflow — five steps, in order**
 

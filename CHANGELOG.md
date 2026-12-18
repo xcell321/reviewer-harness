@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.29.0
+
+- Removed safe-editing + no-hallucination skills (43 -> 41); rules 1-2 already cover them always-on.
+- Instruction files: plain trigger hints, skills-apply-to-reviewed-project line, repeats cut.
+- `npm run check` fails when a protected generated instruction file was hand-edited (manifest hash).
+
 ## 1.28.0
 
 - Project-aware instruction files: auto-detected commands, structure, and boundaries (protected paths, no secrets).

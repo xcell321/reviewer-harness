@@ -18,7 +18,7 @@ It also covers provider claims and publish/install surfaces, so a stale third-pa
 | Asserting a claim about a provider | "That provider is still free and available" |
 | Checking whether a published update is live or installed | "The new version is live on my machine" |
 
-Do NOT use when: the question is whether a library, function, or API exists before it is used — `no-hallucination` owns that check. A failure that is not yet understood is reproduced first under `debug-first`, and the edit itself is governed by `safe-editing`.
+Do NOT use when: the question is whether a library, function, or API exists before it is used — rule 2 (never invent APIs) owns that check. A failure that is not yet understood is reproduced first under `debug-first`, and the edit itself is governed by rule 1 (edit surgically).
 
 ### Rules
 

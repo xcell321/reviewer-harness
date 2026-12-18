@@ -6,6 +6,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { protectedMismatches } from '../lib/protected-check.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -38,4 +39,8 @@ if (failed > 0) {
   console.error(`check-syntax: ${failed} of ${files.length} file(s) failed`);
   process.exit(1);
 }
-console.log(`check-syntax: ${files.length} file(s) OK`);
+const protectedBad = protectedMismatches(root);
+for (const rel of protectedBad)
+  console.error(`check-protected: FAILED ${rel} hand-edited (manifest hash mismatch) — edit harness.config.json, then sync`);
+if (protectedBad.length) process.exit(1);
+console.log(`check-syntax: ${files.length} file(s) OK, protected files match manifest`);

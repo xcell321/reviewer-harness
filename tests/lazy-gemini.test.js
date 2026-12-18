@@ -63,8 +63,8 @@ test("fresh init: GEMINI.md < 10 KB name-only index, skills in .agents/skills", 
     assert.ok(data.description?.length > 0);
     assert.ok(body.length > 100);
   }
-  const safe = readFileSync(join(dir, ".agents", "skills", "safe-editing", "SKILL.md"), "utf8");
-  assert.match(safe, /Companion playbook: no-hallucination/);
+  const dbg = readFileSync(join(dir, ".agents", "skills", "debug-first", "SKILL.md"), "utf8");
+  assert.doesNotMatch(dbg, /Companion playbook/);
   // Other tools unchanged: claude/opencode/cline lazy.
   assert.ok(Buffer.byteLength(readFileSync(join(dir, "CLAUDE.md"), "utf8")) < 10240);
   assert.ok(Buffer.byteLength(readFileSync(join(dir, ".opencode", "instructions.md"), "utf8")) < 10240);
