@@ -16,7 +16,7 @@ One sync to bind them all,
 and in your codebase, protect them.
 ```
 
-![version](https://img.shields.io/badge/version-1.32.0-blue)
+![version](https://img.shields.io/badge/version-1.33.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellowgreen)
 ![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -118,6 +118,8 @@ curl -fsSL https://raw.githubusercontent.com/xcell321/reviewer-harness/main/bin/
 irm https://raw.githubusercontent.com/xcell321/reviewer-harness/main/bin/install.ps1 | iex
 ```
 
+> Read the script before piping it to a shell — download it first and inspect what it does.
+
 ### Method F — Docker (zero local Node.js required)
 
 Run the harness without installing Node.js on your machine at all:
@@ -143,7 +145,7 @@ reviewer status
 Expected output (version number varies):
 
 ```
-Harness : reviewer-harness v1.24.0
+Harness : reviewer-harness v1.33.0
 Target  : /path/to/your/project
 Runtimes:
   - opencode → .opencode/instructions.md
@@ -175,11 +177,11 @@ Init reads your project first — its manifest (`package.json`, `composer.json`,
 Project: your-app — TypeScript · React
 Goal   : (from your package.json description or README)
 Config : created → /path/to/your/project/harness.config.json
-Skills : 28 installed + enabled ✓
+Skills : 22 installed + enabled ✓ (JS project, js profile; 19 kept out)
 Agents : 3 installed (6 runtime files) ✓
 Commands: 2 installed (4 runtime files) ✓
 Memory : created (project.md, decisions.md) — 2 notes indexed ✓
-Sync   : 144 files written across 9 runtime targets ✓
+Sync   : 234 files written across 15 runtime targets ✓
 
 Done — everything is installed. Open any runtime in this project and the harness is live.
 ```
@@ -202,7 +204,7 @@ reviewer validate
 
 `validate` checks for empty or duplicate rules and scans the config for leaked API keys and tokens — secrets must never be synced into instruction files (they would leak into Git).
 
-**Add or remove a skill.** `init` installed all 28; trim or extend the set any time (full list below):
+**Add or remove a skill.** `init` installs the profile subset (22 of 41 bundled for a JS project; the rest are kept out and stay removed until added); trim or extend the set any time (full list below):
 
 ```bash
 reviewer skills list             # everything bundled, grouped by category
@@ -210,7 +212,7 @@ reviewer skills remove clone     # disable + remove one
 reviewer skills add clone        # bring it back
 ```
 
-**Re-sync after edits.** Preview first if you like — sync writes a `.bak` backup before overwriting any instruction file, and leaves unchanged files untouched:
+**Re-sync after edits.** Preview first if you like — harness-owned files are regenerated, a user file is preserved once as `.pre-harness`, and unchanged files are left untouched:
 
 ```bash
 reviewer sync --dry-run   # preview: what would change, writes nothing
@@ -246,7 +248,7 @@ npx reviewer-harness skills add debug-first
 npx reviewer-harness skills add refactor
 ```
 
-**Full Harness Mode — one config, every runtime.** `init` sets up everything in one command (config, all skills, agents, commands, memory, and a first sync), `validate` checks the config, and `sync` regenerates the native instruction file for every runtime you enable. This is the mode the Quick start above walks through, and the mode this README documents in detail.
+**Full Harness Mode — one config, every runtime.** `init` sets up everything in one command (config, profile skills, agents, commands, memory, and a first sync), `validate` checks the config, and `sync` regenerates the native instruction file for every runtime you enable. This is the mode the Quick start above walks through, and the mode this README documents in detail.
 
 ### Skills — reusable playbooks
 
@@ -334,22 +336,18 @@ GEMINI.md                    ← Gemini CLI
 .opencode/commands/<name>.md + .claude/commands/<name>.md  ← slash command per skill
 ```
 
-Change the rules in **one** place (`harness.config.json`), and `sync` propagates them to every runtime.
+Change the rules in **one** place (`harness.config.json`), and `sync` propagates them to every runtime. There are 8 runtimes; sync reports 15 runtime targets because several runtimes generate more than one target group (instruction file, skill bundles, slash commands, agents).
 
 Four guardrails run before any file is written:
 
 1. **VALIDATE GATE** — if the spec is broken or contains a secret, sync refuses to run.
 2. **DRY-RUN** — `sync --dry-run`: preview only, writes nothing.
-3. **BACKUP** — before overwriting an existing file, sync writes a `.bak` copy first.
+3. **USER-FILE PROTECTION** — harness-owned files are regenerated; a user's existing file is preserved once as `.pre-harness`.
 4. **IDEMPOTENT** — if nothing changed, sync touches nothing. Safe to run repeatedly.
 
-### Scale limit — instruction files grow linearly with skills
+### Scale limit
 
-Claude Code, Gemini, OpenCode, and Cline load skills lazily: their instruction files carry a name-only index and each playbook lives in `.claude/skills/<name>/SKILL.md` (Claude), the shared `.agents/skills/<name>/SKILL.md` (Gemini/OpenCode), or `.cline/skills/<name>/SKILL.md` (Cline). Measured today (41 skills, js profile): **789,522 bytes** of skill source; `CLAUDE.md` is **2,525 bytes**, `GEMINI.md` is **2,519 bytes**, and `.clinerules` is **2,518 bytes** — down from **704,057 bytes** when Cline inlined every skill. The binding constraint is the AI runtime's context window, not disk.
-
-**Target ceiling the project accepts: total generated output ≤ 10 MB, and no single instruction file larger than 1 MB** — at today's skill sizes, the 1 MB per-file ceiling binds first, at roughly 1.6× today's skills (≈ 67 skills). Two cheap wins already reduce the amplification: shared bundle directories are written once (Freebuff + Antigravity share `.agents/skills`), and each skill's content is built once per `sync` run instead of once per runtime.
-
-Beyond that ceiling, the fix is a re-architecture (summaries + lazy-loading skills on demand) — that is **out of scope** for this fix; nothing here shrinks the files, it only documents the limit and the ceiling.
+See [docs/scale-limit.md](docs/scale-limit.md).
 
 ### Validate + secret scanning
 
@@ -425,12 +423,24 @@ One of the rules orders the AI to read the memory first, and to write what it le
 
 reviewer-harness eats its own cooking: the instruction files at this repo's root — `.opencode/instructions.md`, `CLAUDE.md`, `GEMINI.md`, `.clinerules` — plus the agents and commands in `.opencode/` and `.claude/` and the skill bundles in `.agents/skills/`, `.cline/skills/`, `.github/skills/`, and `.qoder/skills/` are **generated by reviewer-harness itself** from its own `harness.config.json`. Open this repo in any AI coding tool and the tool follows the harness's own rules while working on the harness. To refresh them after editing the config, just run `node bin/cli.js sync` here.
 
+### Protected-files check — `reviewer check`
+
+`reviewer check` fails if a generated instruction file or skill playbook was hand-edited (manifest hash mismatch — edit `harness.config.json`, then sync), if `.harness-manifest.json` was deleted while generated files exist (fail-closed), or if a secret-pattern file is present/tracked: `.env*` (except `.env.example`), `*.pem`, `*.key`, `.npmrc` (names only; contents are never read). Generated instruction files list `reviewer check` in their Commands line. What it does NOT cover: someone who edits both a generated file and its manifest hash can still pass — it catches accidents and drift, not a determined editor with write access to both.
+
+### Before / after
+
+Without the harness: "fix the login bug" → the AI rewrites the whole auth file, dropping working code. With the harness: rule 1 (surgical editing) + `debug-first` → it changes only the broken lines and runs the project's tests before claiming done.
+
+### Status
+
+Proven: the test suite passes; hand-edit, missing-manifest, skill-playbook, and secret-pattern checks fail as designed (tests); init is idempotent. NOT yet run: the evals in `evals/rules` (with/without harness), the real-session tests in `evals/sessions`, and the CI sync-diff job (see docs/ci-workflow.md). No result is claimed for those.
+
 ## Sandboxing and security notice
 
 reviewer-harness executes locally and is fully transparent:
 
 - **Zero telemetry, zero network.** The tool reads and writes files in your project only. It sends no code or prompts to external servers, and it never needs an API key.
-- **Non-destructive backups.** Before modifying any existing instruction file, sync creates a `.bak` copy; files that would not change are skipped.
+- **Non-destructive.** Harness-owned files are regenerated; a user's existing file is preserved once as `.pre-harness`; unchanged files are skipped.
 - **Inspect before applying.** Run `sync --dry-run` to see exactly what would change — it writes nothing.
 - **Secrets are blocked, not leaked.** `validate` (and sync itself) scans the config for API keys and tokens and refuses to sync if one is found.
 - **Prefer a hard sandbox?** Run it in the Docker container (Installation, Method F).
@@ -443,8 +453,9 @@ Requires Node.js 18+ (no dependencies). Run these inside your project — every 
 
 | Command | What it does |
 |---|---|
-| `reviewer init` | One command: detect the project, create the config, install every skill, agent and command, start the memory, and sync all runtimes (never overwrites an existing config; `--minimal` = config only) |
+| `reviewer init` | One command: detect the project, create the config, install the profile skills, agents and commands, start the memory, and sync all runtimes (never overwrites an existing config; `--minimal` = config only) |
 | `reviewer validate` | Check the config: rule quality + secret scanning |
+| `reviewer check` | Protected-files check: hand-edited generated files, missing manifest, secret-pattern files fail |
 | `reviewer sync --dry-run` | Preview the sync: shows what would change, writes nothing |
 | `reviewer sync` | Apply the rules to every enabled runtime |
 | `reviewer remove [--dry-run]` | Uninstall the harness from the project: delete generated files, restore your originals, keep memory notes and config (as `.pre-harness`) |
@@ -476,12 +487,12 @@ Running from a source checkout instead? The same commands work as `node bin/cli.
 
 ## File map
 
-- `bin/cli.js` — commands: `status`, `sync`, `init`, `validate`, `memory`, `skills`, `agents`, `commands`, `global`, `graph`
+- `bin/cli.js` — commands: `status`, `sync`, `init`, `validate`, `check`, `memory`, `skills`, `agents`, `commands`, `global`, `graph`
 - `bin/install.sh` / `bin/install.ps1` — one-liner installers (Linux/macOS, Windows)
 - `Dockerfile` / `docker-compose.yml` — run the harness with zero local Node.js
 - `lib/config.js` — loads and validates the structure of the master spec
 - `lib/validate.js` — rule quality checks + secret scanning
-- `lib/sync.js` — THE SYNC ENGINE: validate gate, dry-run, backup, idempotent writes
+- `lib/sync.js` — THE SYNC ENGINE: validate gate, dry-run, user-file protection, idempotent writes
 - `lib/frontmatter.js` — frontmatter parser (normalizes CRLF line endings, fixed in v1.14.0)
 - `lib/init.js` — the config template + init v2: the full one-command setup (detect → install everything → sync)
 - `lib/detect.js` — reads a project's manifests + README to detect its name, stack, goal, and validation commands
@@ -490,7 +501,7 @@ Running from a source checkout instead? The same commands work as `node bin/cli.
 - `lib/skills.js` — skills system: bundled store, install/enable, section rendering
 - `lib/agents.js` / `lib/commands.js` — one source → OpenCode + Claude formats
 - `lib/adapters/` — registry + one adapter per runtime (opencode, claude, gemini, cline, freebuff, copilot, antigravity, qoder)
-- `skills/` — bundled skills, organized by category (`backend/`, `frontend/`, `security/`, `quality/`, `workflow/`, `architecture/`, `devops/`, `ai-engineering/`) — installs mirror the same folders in your project · `agents/` — bundled sub-agents · `commands/` — bundled slash commands
+- `skills/` — bundled skills, organized by category (`ai-engineering/`, `architecture/`, `backend/`, `database/`, `frontend/`, `quality/`, `security/`, `workflow/`) — installs mirror the same folders in your project · `agents/` — bundled sub-agents · `commands/` — bundled slash commands
 - `docs/superpowers/specs/` — design docs for releases and big changes
 
 ## Troubleshooting
@@ -513,28 +524,9 @@ Skill files with Windows (`\r\n`) line endings used to lose their frontmatter on
 **Sync changed nothing, but I edited the config**
 Check that you edited the config in the same folder you are syncing (`--target` defaults to the current directory), and that `validate` passes — sync refuses to run on a broken config.
 
-## How it was built (the lessons)
+## How it was built
 
-1. ✅ Scaffold — CLI + master config + adapter pattern
-2. ✅ Sync engine — dry-run, .bak backup, idempotent
-3. ✅ Guardrails — `validate` command + secret scanning + sync gate
-4. ✅ Skills system — `skills add/list/remove`
-5. ✅ Sub-agents and slash commands — `agents add`, `commands add`
-6. ✅ Polish and publish — v1.0.0, LICENSE, publish-ready for GitHub/npx
-7. ✅ v1.1.0 — all-English repo, validate-and-report rule, self-governing repo, modular skills, one-liner installers, Docker
-8. ✅ v1.14.0 — the working peak: 27 skills (audit-team + fix-team, ub-mode, design-taste-frontend, ui-ux-pro-max, vengeance-ui, brainstorming, writing-plans, verification skills), Qoder as 8th runtime, system-design, nodejs-quality, all fix rounds verified WORKS, CRLF frontmatter fix (Windows sync without manual LF conversion), --help/--version flags fixed
-9. ✅ v1.15.0 — 22 pre-tested commits merged, CI on GitHub, full 27-skill re-test (every skill graded WORKS/PARTIAL with evidence)
-10. ✅ v1.15.1 — audit fix round F1–F8: vendored design libraries shipped with the harness, durable version tests, suite green on a fresh clone
-11. ✅ v1.16.0 — playwright-cli skill (28 skills): real browser testing for coding agents
-12. ✅ v1.17.0 — init v2: one command sets up everything — project detection (name, stack, goal, real validation commands) → adapted config → all skills, agents, commands → seeded memory → sync, with a receipt; re-running init refreshes instead of overwriting
-13. ✅ v1.17.1 — less hassle edition: brainstorming hands off to writing-plans automatically after design approval, and the skills are organized into 8 category folders — in the harness and mirrored in every project it sets up
-14. ✅ v1.18.0 — house-template edition: all 34 skills retrofitted to one house template (Purpose, When to use, Rules, Validation gate, Examples, Sources, Changelog) with per-skill SemVer versions, a template validation gate in `validate` and CI, the upstream database clones and merges landed, and every skill in folder layout
-15. ✅ v1.19.0 — knowledge graph edition: the `graph` command (ported from iging/sauron's engine, MIT) maps any codebase into graph.json + graph-report.md + graph.html — dependencies, circular imports, god modules — across 11 languages, zero dependencies
-16. ✅ v1.20.0 — audit fix edition: the harness audited itself (78 findings) and fixed every non-deferred one — sync can no longer delete hand-written files or escape the project through symlinks, removed skills stay removed, the graph visualizer is truly standalone (vis-network vendored, zero network requests) and XSS-safe, the import parser no longer hangs on minified files, and the sync↔skills import cycle is dissolved (the repo's own graph now reports 0 cycles); suite 106 tests
-17. ✅ v1.21.0 — client-trust edition: api-security grows from 14 to 17 rules (skill v1.1.0) with a "Never trust the client" section — public env-prefix secrets (`VITE_` / `NEXT_PUBLIC_`), mass assignment + server-side checkout pricing, and Row Level Security as the authorization layer — every rule source-cited (OWASP API3:2023/API8:2023, Vite, Supabase and PostgreSQL docs) and effect-tested baseline-vs-new against a seeded vulnerable sample
-18. ✅ v1.22.0 — short-command edition: the CLI answers to `reviewer` (a second bin name; `reviewer-harness` keeps working), and the long subcommands gain short forms — `check` for `validate`, `cmd` for `commands`, `ls` for `list`, `rm` for `remove` — so `reviewer memory init` replaces `reviewer-harness memory init`
-19. ✅ v1.23.0 — second-brain edition: the memory grows Graphify/ICM wings — frontmatter + EXTRACTED tags + REPORT.md audit (Phase 1), agent-proposed INFERRED edges with confidence, communities and surprising connections via the new `memory-inferred-edges` skill (Phase 2), a `reviewer context "<question>"` retrieval command that walks the graph within a token budget so the AI reads ~5 notes instead of the whole memory (Phase 3), ICM-lite stage folders (00-inbox → 01-active → 02-decisions → 03-archive) with CONTEXT.md contracts (Phase 4), and a read-only Obsidian bridge via config `vaultPath` (Phase 5). Plus the new `refactor` skill (36 bundled skills): a Fowler-grounded, approval-gated reorganization pass whose report is a folder tree + moves table
-20. ✅ v1.24.0 — code-first edition: the new `bug-hunt` skill (43 bundled skills) hunts bugs with 4 category Hunters in parallel, merge/dedupe, an adversarial Skeptic, and a final Referee (adapted from danpeg/bug-hunt, MIT; effect-tested on a real project: 108 raw findings → 77 confirmed bugs); every skill's output is trimmed to Edsiel's rule — work maximized, text minimized, silent execution, code shown only when something was actually fixed or added, and from the moment work starts the output is code, not talk (coding skills must output code; findings/artifact skills output the findings/artifact); branding names reviewer-harness as Edsiel's own harness with upstream kept as reference
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing & Security
 

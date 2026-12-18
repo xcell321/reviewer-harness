@@ -6,7 +6,7 @@
 
 - Startup: read only task files; do not scan repo/catalog/history.
 - Stack: JavaScript · npm · skills apply to the reviewed project, not this repo
-- Commands: test `npm test` · check `npm run check` (check = tests + validate gate) · single-test `npm test -- tests/FILE`
+- Commands: test `npm test` · check `npm run check` (check = tests + validate gate) · single-test `npm test -- tests/FILE` · check `reviewer check`
 - Conventions: ESM imports with .js extensions; zero runtime deps; no barrel files.
 - Structure: lib/ (core logic) · bin/ (CLI entry) · tests/ (test suite) · skills/ (skill playbooks) · agents/ (agent specs) · commands/ (slash commands) · docs/ (documentation) · evals/ (skill evals) · scripts/ (helper scripts) · memory/ (project notes)
 - Boundaries: protected, never commit/hand-edit: .env*, *.pem, *.key, .npmrc, CLAUDE.md, GEMINI.md, .clinerules, .opencode/instructions.md, .harness-manifest.json.
