@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (next patch)
+## 1.33.1
 
 - SECURITY.md matches code (supported version, .pre-harness backup, reviewer check limits); scanner adds GitLab, Hugging Face, Google OAuth token patterns with tests.
 
