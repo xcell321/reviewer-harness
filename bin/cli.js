@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // reviewer-harness — CLI: sync engine, guardrail validation, local memory,
 // skills, sub-agents, and slash commands.
-// Commands: status | sync | init | validate | memory | skills | agents | commands | global | graph
+// Commands: status | sync | init | remove | validate | memory | skills | agents | commands | global | graph
 
 import { parseArgs } from "node:util";
 import { existsSync, readFileSync } from "node:fs";
@@ -11,6 +11,7 @@ import { loadConfig } from "../lib/config.js";
 import { adapters, supportedRuntimes } from "../lib/adapters/index.js";
 import { sync, writeSafe } from "../lib/sync.js";
 import { initProject, initFull } from "../lib/init.js";
+import { removeHarness } from "../lib/remove.js";
 import { initMemory, buildIndex, readNotes, memoryDir, queryContext } from "../lib/memory.js";
 import { validateConfig, validateBundledSkills } from "../lib/validate.js";
 import { listBundledSkills, addSkill, removeSkill, loadBundledSkills, skillCommandContent, skillBundleContent, assertValidName, assertInside } from "../lib/skills.js";
@@ -120,6 +121,7 @@ Usage (run inside your project):
   reviewer validate                 Check the config: quality + secret scanning
   reviewer graph [path]             Generate a codebase knowledge graph (graph.json, graph-report.md, graph.html) into .reviewer-harness/graph/
   reviewer sync [--dry-run]         Sync the rules to every runtime (--dry-run = preview only)
+  reviewer remove [--dry-run]       Uninstall the harness from this project: delete generated files, restore your originals, keep memory notes + config (as .pre-harness)
   reviewer status                   Show the config + target files
 
   reviewer skills list              List bundled skills (+ which are enabled)
@@ -249,6 +251,19 @@ function cmdSync() {
       );
     }
   }
+}
+
+function cmdRemove() {
+  const r = removeHarness(targetDir, { dryRun });
+  const verb = dryRun ? "Would remove" : "Removed";
+  console.log(`${verb} ${r.removed.length} generated file(s)${r.manifestRemoved ? " + manifest" : ""}.`);
+  for (const f of r.restored) console.log(`- restored your original ${f}`);
+  if (r.configPreserved) console.log(`- config kept as ${r.configPreserved}`);
+  for (const k of r.kept) console.log(`- kept ${k.file} (${k.reason})`);
+  if (r.gitignoreCleaned) console.log(`- .gitignore harness block removed`);
+  console.log(dryRun
+    ? "(dry-run: nothing was deleted)"
+    : "Harness uninstalled. Memory notes and your files were kept. Run \"reviewer init\" to reinstall fresh.");
 }
 
 function cmdMemory() {
@@ -774,7 +789,7 @@ function cmdGlobal() {
 // swallowed — `status extra-junk` ran as if the junk were not there,
 // and a path typed without --target quietly targeted somewhere else.
 function maxPositionals() {
-  const noPositional = ["status", "sync", "init", "validate", "global", "help"];
+  const noPositional = ["status", "sync", "init", "remove", "validate", "global", "help"];
   if (!command || noPositional.includes(command)) return 1;
   if (command === "memory" || command === "graph") return 2;
   if (command === "context") return 2;
@@ -815,6 +830,7 @@ async function main() {
   else if (!command || command === "status") cmdStatus();
   else if (command === "sync") cmdSync();
   else if (command === "init") cmdInit();
+  else if (command === "remove") cmdRemove();
   else if (command === "validate") cmdValidate();
   else if (command === "memory") cmdMemory();
   else if (command === "context") cmdContext();

@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { writeSafe, sync } from "../lib/sync.js";
+import { HARNESS_GITIGNORE_PATTERNS } from "../lib/gitignore.js";
 
 // S-30: every temp dir created here is registered and removed by
 // the after() hook — no leaks.
@@ -297,13 +298,14 @@ test("the scale limit is documented with the measured numbers", () => {
   }
 });
 
-test("sync ensures .gitignore has *.bak* (created, then idempotent; dry-run writes nothing)", () => {
+test("sync ensures .gitignore has every harness pattern (created, then idempotent; dry-run writes nothing)", () => {
   const dir = makeProject();
   sync({ targetDir: dir, dryRun: true });
   assert.equal(existsSync(join(dir, ".gitignore")), false);
   sync({ targetDir: dir });
   const text = readFileSync(join(dir, ".gitignore"), "utf8");
-  assert.match(text, /^\*\.bak\*$/m);
+  for (const pattern of HARNESS_GITIGNORE_PATTERNS)
+    assert.ok(text.split(/\r?\n/).includes(pattern), `.gitignore has ${pattern}`);
   sync({ targetDir: dir });
   assert.equal(readFileSync(join(dir, ".gitignore"), "utf8"), text);
 });

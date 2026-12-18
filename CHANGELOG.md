@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.32.0
+
+- `reviewer remove [--dry-run]`: uninstall the harness from a project — deletes only provably generated files (manifest hash / exact content), restores `.pre-harness` originals, keeps edited files, memory notes, and config (as `harness.config.json.pre-harness`).
+- Full harness gitignore: init/sync ensure every generated path (instruction files, bundles, commands, config, manifest, memory, installed skills, .pre-harness/.bak) is gitignored in user projects — the harness stays local-only on push. `.github/workflows` stays committable.
+
 ## 1.31.0
 
 - Instruction files 10/10 text: distinct skill triggers, protected patterns .env* *.pem *.key .npmrc (detected names listed, never read).
