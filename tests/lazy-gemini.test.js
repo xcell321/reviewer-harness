@@ -95,7 +95,7 @@ test("upgrade from checked-in v1.25.0 fixture: shrinks, no junk .pre-harness", (
   sync({ targetDir: dir });
   const gemini = readFileSync(join(dir, "GEMINI.md"), "utf8");
   assert.ok(Buffer.byteLength(gemini) < 10240, "upgraded GEMINI.md < 10 KB");
-  assert.match(gemini, /^- refactor: reorganize code$/m);
+  assert.match(gemini, /^- refactor: when reorganizing code$/m);
   assert.equal(existsSync(join(dir, ".agents", "skills", "refactor", "SKILL.md")), true);
   const junk = walk(dir).filter((p) => p.includes(".pre-harness"));
   assert.deepEqual(junk, [], `no .pre-harness junk: ${junk.join(", ")}`);
