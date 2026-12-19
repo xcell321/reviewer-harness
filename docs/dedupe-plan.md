@@ -1,16 +1,18 @@
 # Dedupe plan — generated skill copies (Task 4, investigate only)
 
-Measured 2026-12-19, v1.33.1 tree (`git ls-files` = 666 total, not ~1,047):
+Measured 2026-12-19, v1.34.0 tree (`git ls-files` = 728 total, not ~1,047):
+Re-measured 2026-12-19 (728 tracked files; 727 once the duplicate root
+`ROADMAP-sauron-grade.md` deletion in the same working tree is committed).
 
 | Folder | Tracked files | Bytes | Contents |
 |---|---:|---:|---|
-| `.agents/` | 66 | 724,458 | 41 skill bundles + 25 reference files |
-| `.claude/` | 112 | 1,245,463 | 41 bundles + 25 references + 43 commands + agents/settings |
-| `.cline/` | 66 | 724,458 | 41 bundles + 25 references |
-| `.github/` | 67 | 726,596 | 41 bundles + 25 references + 1 workflow (keep) |
-| `.qoder/` | 66 | 724,458 | 41 bundles + 25 references |
-| `.opencode/` | 47 | 523,802 | instructions + 43 commands + agents |
-| `skills/` (source) | 69 | — | 41 SKILL.md + 25 references + 3 library data files |
+| `.agents/` | 74 | 735,747 | 41 skill bundles + 33 reference files |
+| `.claude/` | 120 | 1,132,325 | 41 bundles + 33 references + 43 commands + 3 agents |
+| `.cline/` | 74 | 735,747 | 41 bundles + 33 references |
+| `.github/` | 75 | 737,885 | 41 bundles + 33 references + 1 workflow (keep) |
+| `.qoder/` | 74 | 735,747 | 41 bundles + 33 references |
+| `.opencode/` | 47 | 399,375 | instructions + 43 commands + agents |
+| `skills/` (source) | 77 | 798,144 | 41 SKILL.md + 33 references + 3 library data files |
 
 ## How generation works
 

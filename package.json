@@ -32,7 +32,7 @@
     "test": "node scripts/run-tests.mjs"
   },
   "type": "module",
-  "version": "1.34.0",
+  "version": "1.34.1",
   "files": [
     "bin",
     "lib",
