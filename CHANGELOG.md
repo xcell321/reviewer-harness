@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.34.0 - 2026-12-19
+
 - Headroom fix: nodejs-quality version history moved verbatim to `references/changelog.md` (SKILL.md 8,191 -> 7,623 B, version 1.3.5); performance.md header notes combined CC BY / CC BY-SA material. Rules, descriptions, notices unchanged; TO VERIFY marks unchanged.
 
 - Combined-file license statements: NOTICE.md now states that system-design/SKILL.md, nodejs-quality/SKILL.md and nodejs-quality/references/performance.md combine CC BY 4.0 and CC BY-SA 4.0 material and are distributed as a whole under CC BY-SA 4.0; the two skills carry the same statement in Sources; notice test guards it. Rules and descriptions unchanged; TO VERIFY marks unchanged.
@@ -18,7 +20,7 @@
 
 - `reviewer init --obsidian <vault>`: memory/ becomes a junction/symlink to `<vault>/<project>/` so agent notes appear in Obsidian automatically; existing notes moved, conflicts refuse, vaultPath recorded.
 
-- Tasks 1-5 quality round: realistic trigger prompts; runnable rule evals (scores still not run); license audit for 15 TO VERIFY rows; generated-copy drift test + dedupe plan (no copies deleted); 7 oversized skills split verbatim into references/.
+- Tasks 1-5 quality round: realistic trigger prompts; runnable rule evals (a first batch of 5 tasks was run and was inconclusive; no measured benefit is claimed); license audit for 15 TO VERIFY rows; generated-copy drift test + dedupe plan (no copies deleted); 7 oversized skills split verbatim into references/.
 
 ## 1.33.1
 
