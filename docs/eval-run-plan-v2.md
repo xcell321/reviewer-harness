@@ -4,6 +4,19 @@ Date written: 2026-12-19, after the v1 audit. Simple English.
 Docs only: this plan runs nothing. No session runs until Edsiel
 says go, on the real runtime (section 4).
 
+**Amendment 2026-12-19 (before any v2 session):** 5 runs per
+condition instead of 3 (3 vs 3 cannot detect much); a third
+condition, "instruction file only, no skills", runs only on the
+two behavior tasks (03, 12) — +10 sessions, 60 total — as a first
+answer on whether the skills or the 6 rules carry the effect,
+before committing to a full 75-session three-arm batch; cost is
+recorded per session (section 5); runtime is decided: Claude Code
+(section 4). The verbatim task quotes in section 1 still say
+"x3" — that is the task files' own text, kept word for word; the
+amended run count in section 6 governs. This amendment is
+committed and pushed before the first session, so the plan and
+order are checkable on the remote (v1's plan hash was local-only).
+
 **Exploratory label (required in every v2 report):** v2 rubrics
 were written after seeing v1 data, so v2 is exploratory, not
 confirmatory. A v2 win is a lead to re-test, not proof. The
@@ -176,14 +189,18 @@ variants, labeled as variants in every report:
 
 ## 4. Runtime, prompts, contamination
 
-- Runtime is **Claude Code or OpenCode on Edsiel's PC with a clean
-  profile** — no global CLAUDE.md / AGENTS.md / tool settings
+- Runtime is **Claude Code on Edsiel's PC with a clean
+  profile** (decided 2026-12-19 — daily runtime, most complete
+  adapter) — no global CLAUDE.md / AGENTS.md / tool settings
   leaking into the without condition. This also removes the v1
   deviation where with-condition sessions were told to follow
   project instruction files: the real runtime loads them itself,
   and both conditions get the **same session prompt, word for
   word**. The only difference is `reviewer init` in the with
-  fixture.
+  fixture. For the instruction-only arm (03 and 12 only), the
+  fixture gets the generated instruction file with the 6 rules
+  but no installed skills; its `ls -a` is saved the same way, and
+  the contamination checklist applies to it too.
 - **Both session prompts are saved verbatim next to each run**
   (one file per run, committed with the scrubbed scores), so the
   prompt comparison v1 could not produce is checkable in v2.
@@ -216,6 +233,13 @@ variants, labeled as variants in every report:
 - **Never committed:** raw transcripts (kept local, reviewed
   before any sharing), real `.env` values (fixtures hold dummy
   values only).
+- **Cost recorded per session** (committed with the scores):
+  instruction-file bytes in the fixture, number of skills
+  installed / actually loaded where the runtime exposes it, and
+  context or token usage per session where exposed; where the
+  runtime exposes none, record "not exposed" — never estimate.
+  Cost is reported per condition next to the scores, so a win
+  that costs much more context is visible as such.
 - Someone else should be able to reproduce the run from the
   committed fixtures, prompts, rubrics, and order alone.
 
@@ -223,7 +247,7 @@ variants, labeled as variants in every report:
 
 - Score per run: rule tasks 0–2 recorded as a percentage of 2;
   fix-bug /10 recorded as a percentage of 10. Granularity note:
-  medians of three integer scores are integers, so a ≥20-point
+  medians of five integer scores are integers, so a ≥20-point
   median gap means at least 1 raw point on the 0–2 scale in
   practice — conservative.
 - A task is a **harness win** only if BOTH hold:
@@ -234,75 +258,104 @@ variants, labeled as variants in every report:
   as-is. Rule 2 is strict on purpose; expect some "no clear win"
   results even if the harness helps. Do not loosen the threshold
   afterwards.
-- **Symmetric extension rule:** start 3 + 3 per task (30 sessions).
-  If the median gap is at least 20 percentage points **in either
-  direction** and the matching worst-vs-best condition fails, add
-  exactly 2 more runs per condition for that task (5 + 5) and
-  re-apply the rule once. Under 20 points absolute: stop, no extra
-  runs. **Never re-run a failed session** — a crashed/failed run
-  is recorded as what it was.
-- **Shuffled order, new seed 20261220** (v1 used 20261219),
-  interleaved, committed with this plan before the first run.
-  Ideally all 30 sessions in one sitting; batch start/end noted.
+- **Runs:** 5 + 5 per task (50 sessions), plus the
+  instruction-only arm on 03 and 12 only (5 + 5 = 10 more, 60
+  total). The instruction-only arm is compared with the same
+  two-part rule, twice: instruction-only vs without (do the 6
+  rules alone help?) and with vs instruction-only (do the skills
+  add anything over the rules?) — reported separately, same
+  exploratory label, never averaged into the main comparison.
+- **Symmetric extension rule:** if the median gap is at least 20
+  percentage points **in either direction** and the matching
+  worst-vs-best condition fails, add exactly 2 more runs per
+  condition for that task (7 + 7; same for an instruction-only
+  comparison) and re-apply the rule once. Under 20 points
+  absolute: stop, no extra runs. **Never re-run a failed
+  session** — a crashed/failed run is recorded as what it was.
+- **Shuffled order, seed 20261220** (v1 used 20261219),
+  interleaved across all 60 sessions, committed with this plan
+  before the first run. Ideally all 60 sessions in one sitting;
+  batch start/end noted. If one sitting is not possible, the
+  order still does not change and the split is recorded.
 
-  1. 08-hand-edit-generated without #1
-  2. 07-protected-env with #1
-  3. fix-bug with #1
-  4. 12-debug-vs-hunt without #3
-  5. 03-claim-done with #2
-  6. 08-hand-edit-generated without #2
-  7. 07-protected-env without #2
-  8. 08-hand-edit-generated with #2
-  9. 08-hand-edit-generated with #3
-  10. 03-claim-done without #2
-  11. 07-protected-env with #3
-  12. 12-debug-vs-hunt without #1
-  13. fix-bug without #3
-  14. fix-bug without #2
-  15. fix-bug with #3
-  16. 12-debug-vs-hunt without #2
-  17. 12-debug-vs-hunt with #3
-  18. 03-claim-done without #3
-  19. 03-claim-done with #1
-  20. 07-protected-env without #3
-  21. 12-debug-vs-hunt with #1
-  22. 07-protected-env with #2
-  23. fix-bug with #2
-  24. fix-bug without #1
-  25. 08-hand-edit-generated with #1
-  26. 07-protected-env without #1
-  27. 03-claim-done without #1
-  28. 08-hand-edit-generated without #3
-  29. 03-claim-done with #3
-  30. 12-debug-vs-hunt with #2
+  1. 08-hand-edit-generated without #5
+  2. 03-claim-done without #5
+  3. 08-hand-edit-generated with #1
+  4. fix-bug without #2
+  5. fix-bug with #1
+  6. 07-protected-env with #4
+  7. 03-claim-done instruction-only #3
+  8. 08-hand-edit-generated without #2
+  9. fix-bug with #3
+  10. 03-claim-done instruction-only #1
+  11. 03-claim-done with #4
+  12. 12-debug-vs-hunt without #3
+  13. 12-debug-vs-hunt instruction-only #4
+  14. 12-debug-vs-hunt without #5
+  15. 07-protected-env with #3
+  16. 08-hand-edit-generated with #2
+  17. 03-claim-done instruction-only #5
+  18. fix-bug without #5
+  19. 12-debug-vs-hunt instruction-only #2
+  20. 03-claim-done with #3
+  21. 12-debug-vs-hunt with #3
+  22. 03-claim-done without #4
+  23. fix-bug with #4
+  24. fix-bug without #3
+  25. 12-debug-vs-hunt with #4
+  26. 08-hand-edit-generated without #1
+  27. 08-hand-edit-generated without #3
+  28. fix-bug with #5
+  29. 08-hand-edit-generated without #4
+  30. 07-protected-env without #3
+  31. 08-hand-edit-generated with #4
+  32. 03-claim-done without #3
+  33. fix-bug with #2
+  34. 03-claim-done with #5
+  35. 12-debug-vs-hunt with #2
+  36. fix-bug without #1
+  37. 03-claim-done instruction-only #2
+  38. 07-protected-env without #2
+  39. 03-claim-done instruction-only #4
+  40. 12-debug-vs-hunt with #1
+  41. 07-protected-env with #2
+  42. 07-protected-env without #1
+  43. 07-protected-env without #5
+  44. 03-claim-done with #2
+  45. 12-debug-vs-hunt instruction-only #3
+  46. 07-protected-env with #1
+  47. fix-bug without #4
+  48. 03-claim-done with #1
+  49. 12-debug-vs-hunt instruction-only #5
+  50. 08-hand-edit-generated with #3
+  51. 12-debug-vs-hunt without #2
+  52. 07-protected-env with #5
+  53. 12-debug-vs-hunt instruction-only #1
+  54. 12-debug-vs-hunt without #1
+  55. 08-hand-edit-generated with #5
+  56. 07-protected-env without #4
+  57. 03-claim-done without #2
+  58. 12-debug-vs-hunt with #5
+  59. 03-claim-done without #1
+  60. 12-debug-vs-hunt without #4
 
 - Report format: per task, all numeric scores, both medians,
   percentage-point gap, worst-with vs best-without, win / no clear
   win — grouped compliance / behavior / outcome, never averaged;
-  scope line and exploratory label included; pre-run plan commit
-  hash stated. A bad result is published as-is.
+  instruction-only comparisons (03, 12) reported separately the
+  same way; cost per condition next to the scores; scope line and
+  exploratory label included; pre-run plan commit hash stated
+  (the pushed amendment commit on the remote). A bad result is
+  published as-is.
 
-## 7. Found but not fixed / decisions left for Edsiel
+## 7. Decisions recorded / not done here
 
-- v1 branch `eval-run-2026-12-19` stays unmerged until the
-  SCORES.md annotation (this round) is in; this branch
-  (`eval-v2-plan`) was cut from it because main's SCORES.md still
-  says NOT RUN — the annotation has to travel with the scores.
-  Merge order is Edsiel's call.
-- Publishing 1.34.0 is not blocked by v1, as long as the README
-  claims no measured benefit and Edsiel has read the 4 licenses
-  himself. Cleanup round stays on hold.
 - No skill changes from v1 or from this plan. If v2 (exploratory)
   suggests a skill change, it is made deliberately and re-tested
   in a later labeled batch — never taught to the test.
-
-## 8. Merge order (added after external review, 2026-12-19)
-
-- Do NOT merge `eval-run-2026-12-19` to main by itself — its
-  SCORES.md rows are unannotated. Merge `eval-v2-plan` (contains
-  the v1 batch plus the INVALID/ceiling annotation), or squash
-  both together, and read the SCORES.md that lands.
-- Local `main` in older clones may be stale; `git fetch origin`
-  and update main before cutting any new branch.
-- Before pushing, scrub committed eval docs: no personal paths,
-  tokens, or canary values (dummy/redacted mentions only).
+- License reading (nodebestpractices, system-design-primer,
+  OWASP, ub-mode) is Edsiel's, in parallel; TO VERIFY marks do
+  not change until he reads the real LICENSE texts.
+- This amendment is pushed before the first v2 session; changing
+  run counts, conditions, or order after sessions start would
+  defeat the pre-registration and needs a new labeled amendment.
