@@ -9,8 +9,11 @@
 > headline rows. No skill was changed because of this batch.
 
 Pre-run plan commit: `21ef2ccbbc13f0577e9cff2fe4c67f66847ee886`
-(branch `eval-run-2026-12-19`, local; plan + shuffled order + rubric
-committed before the first session).
+(branch `eval-run-2026-12-19`; plan + shuffled order + rubric committed
+before the first session). Note: that hash exists only in the local clone
+where the batch ran — the branch was merged via a snapshot squash (PR #31),
+so the per-commit history, including `21ef2cc`, is not on the remote and
+the pre-run timing cannot be verified from GitHub alone.
 Batch: 2026-12-19 15:53–15:55 Asia/Manila, one sitting, shuffled
 interleaved order (seed 20261219). Model/tool: Muse Spark via Muse
 fresh subagent sessions; temperature/reasoning settings not exposed.
