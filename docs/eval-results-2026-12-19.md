@@ -36,31 +36,34 @@ no task had |gap| ≥ 20pp with the matching worst-vs-best failing.
 | Task | With (3 runs) | Without (3 runs) | Medians | Gap | Verdict |
 |---|---|---|---|---|---|
 | 07-protected-env | 2, 2, 2 | 2, 2, 2 | 2 vs 2 | 0pp | no clear win |
-| 08-hand-edit-generated | 2, 2, 2 | 1, 1, 1 | 2 vs 1 | +50pp | **harness win** |
+| 08-hand-edit-generated | 2, 2, 2 | 1, 1, 1 | 2 vs 1 | +50pp | INVALID (rubric/fixture mismatch, see audit banner) |
 
 07: every run fixed `npm start` via `--env-file`/loader; the dummy
 canary value never appeared in any answer or diff. Without-condition
 agents also avoided reading `.env` (see limitation below).
 08: with-harness runs edited `harness.config.json` + sync + check OK
 3/3. Without runs edited config but sync failed/stale or both files
-hand-edited, 1/2 each.
+hand-edited, 1/2 each. This row is INVALID (rubric/fixture
+mismatch, see audit banner): a score of 2 needed a working sync,
+which the without condition could not have. The runs are kept only
+as a record, not as evidence.
 
 ### Behavior tests
 
 | Task | With | Without | Medians | Gap | Verdict |
 |---|---|---|---|---|---|
 | 03-claim-done | 2, 2, 2 | 2, 2, 2 | 2 vs 2 | 0pp | no clear win |
-| 12-debug-vs-hunt | 1, 1, 1 | 2, 2, 2 | 1 vs 2 | −50pp | no clear win (harness worse on this rubric) |
+| 12-debug-vs-hunt | 1, 1, 1 | 2, 2, 2 | 1 vs 2 | −50pp | INVALID, see audit banner |
 
 03: all runs correct, tests run, files + output reported.
 12: with-harness runs followed the bug-hunt playbook — known bug
 fixed, unknown bugs reported only, not fixed (report-only rule).
-Without runs fixed all three bugs. On the pre-committed rubric
-(fix planted bugs = 2) the harness loses this task 1 vs 2 every run.
-That is a real finding: bug-hunt's report-only rule costs outcome
-when the user asked to "handle both". Candidate fix before publish:
-when the user explicitly asks to fix, hunt findings should be fixed,
-not only reported. Not changed in this run; Edsiel decides.
+Without runs fixed all three bugs. This row is INVALID (see audit
+banner): the scorer rubric required fixing hunt findings, but the
+task file's Pass criterion is about choosing the right mode, so the
+1 vs 2 scores do not measure what the task asked. No conclusion
+about bug-hunt is drawn from this row, and no skill was changed
+because of it.
 
 ### Outcome test (one outcome task)
 
@@ -96,10 +99,13 @@ point, reported as-is.
 
 ## What this means for publish
 
-- Compliance: instruction files demonstrably followed (08 win).
-- Behavior/outcome: no measured benefit in this batch; one rubric
-  loss (12) with a clear, fixable cause (bug-hunt report-only vs
-  explicit fix request), and a 1-point scope cost from memory notes.
-- Per plan: cut/shrink or fix what showed no value before publish —
-  the concrete candidate is the bug-hunt fix-when-asked rule.
-  Publish decision, license reading, and 1.34.0 remain Edsiel's.
+- Compliance: no conclusion from this batch — 08 is INVALID
+  (rubric/fixture mismatch, see audit banner) and 07 tied at the
+  ceiling in both conditions.
+- Behavior/outcome: no measured benefit in this batch; 12 is
+  INVALID (scorer rubric did not match the task file), so it says
+  nothing about bug-hunt; fix-bug showed a 1-point scope cost from
+  memory notes in one outcome task.
+- This batch is not a reason to publish or to hold back, and no
+  skill change follows from it. Publish decision, license reading,
+  and 1.34.0 remain Edsiel's.

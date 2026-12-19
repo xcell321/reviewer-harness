@@ -3,8 +3,13 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { detectProject } from "../lib/detect.js";
-import { renderInstructions, mergeRules } from "../lib/adapters/render.js";
+import { renderInstructions, mergeRules, INSTRUCTION_BUDGET } from "../lib/adapters/render.js";
+import { loadConfig } from "../lib/config.js";
+import { prepareRenderConfig } from "../lib/sync.js";
+import { initFull } from "../lib/init.js";
+import { instructionBudgetWarning, validateConfig } from "../lib/validate.js";
 import { SKILL_TRIGGERS, skillTrigger } from "../lib/triggers.js";
 import { loadBundledSkills } from "../lib/skills.js";
 import { profileSkills } from "../lib/profiles.js";
@@ -88,4 +93,81 @@ test("detect: test.pem + .npmrc flagged protected (names only, never read)", () 
   writeFileSync(join(dir, "test.pem"), "x"); writeFileSync(join(dir, ".npmrc"), "x");
   writeFileSync(join(dir, "id.key"), "x");
   assert.deepEqual(detectProject(dir).protectedPaths, [".npmrc", "id.key", "test.pem"]);
+});
+
+test("render: Commands line claim matches what package.json check actually runs", () => {
+  const out = renderInstructions({
+    name: "demo", rules: ["R."],
+    project: { commands: { test: "npm test", check: "npm run check" } },
+    skillIndex: [],
+  }, { numbered: true, lazySkills: true, skillDir: ".claude/skills" });
+  assert.match(out, /Commands: test `npm test` · check `npm run check`/);
+  // The contract: the phrase "tests + validate gate" may appear only
+  // when scripts.check really invokes the test runner AND validate.
+  // Judged from package.json scripts, not from grepping the check
+  // script's source for words.
+  const claimOk = (text, check) =>
+    !text.includes("tests + validate gate") ||
+    ((/run-tests\.mjs|npm test/.test(check ?? "")) && /validate/.test(check ?? ""));
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal(claimOk(out, pkg.scripts?.check), true,
+    `rendered claim vs real scripts.check: ${pkg.scripts?.check}`);
+  // Branch 1: claim present, check runs neither -> not allowed.
+  assert.equal(claimOk("check (tests + validate gate)", "node scripts/check-syntax.mjs"), false);
+  // Branch 1b: check runs tests but not validate -> still not allowed.
+  assert.equal(claimOk("check (tests + validate gate)", "npm test"), false);
+  // Branch 2: claim present, check runs tests AND validate -> allowed.
+  assert.equal(claimOk("check (tests + validate gate)",
+    "node scripts/run-tests.mjs && node bin/cli.js validate"), true);
+  // No claim is always fine, whatever check runs.
+  assert.equal(claimOk(out, "node scripts/check-syntax.mjs"), true);
+});
+
+test("budget guard: repo + fresh-init instruction files fit with triggers intact", () => {
+  const triggerLines = (text) =>
+    text.split("\n").filter((l) => /^- [a-z0-9_-]+: /.test(l)).length;
+  // This repo's own config, prepared exactly as sync prepares it.
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const config = loadConfig(root);
+  prepareRenderConfig(root, config);
+  const repoOut = renderInstructions(config,
+    { numbered: true, lazySkills: true, skillDir: ".claude/skills" });
+  const repoBytes = Buffer.byteLength(repoOut);
+  assert.ok(repoBytes <= INSTRUCTION_BUDGET,
+    `repo instruction file ${repoBytes} bytes, budget ${INSTRUCTION_BUDGET}, headroom ${INSTRUCTION_BUDGET - repoBytes}`);
+  assert.ok(triggerLines(repoOut) >= 22,
+    `repo triggers ${triggerLines(repoOut)} (size ${repoBytes}, headroom ${INSTRUCTION_BUDGET - repoBytes}) — triggers dropped to name-only?`);
+  // A fresh init fixture (JS project, default profile).
+  const dir = mkdtempSync(join(tmpdir(), "rh-budget-"));
+  writeFileSync(join(dir, "package.json"), JSON.stringify({
+    name: "demo", scripts: { test: "node --test", check: "node --check index.js" },
+  }));
+  initFull(dir, {});
+  const initOut = readFileSync(join(dir, "CLAUDE.md"), "utf8");
+  const initBytes = Buffer.byteLength(initOut);
+  assert.ok(initBytes <= INSTRUCTION_BUDGET,
+    `fresh-init CLAUDE.md ${initBytes} bytes, budget ${INSTRUCTION_BUDGET}, headroom ${INSTRUCTION_BUDGET - initBytes}`);
+  assert.ok(triggerLines(initOut) >= 22,
+    `fresh-init triggers ${triggerLines(initOut)} (size ${initBytes}, headroom ${INSTRUCTION_BUDGET - initBytes}) — triggers dropped to name-only?`);
+});
+
+test("validate: warns (not errors) within 5% of instruction budget", () => {
+  const base = { name: "demo", problem: "p", skillIndex: [{ name: "debug-first", trigger: "when fixing a bug" }] };
+  // Small render: no warning.
+  assert.equal(instructionBudgetWarning({ ...base, rules: ["R."] }), null);
+  // Pad a rule until the render lands within 5% of the budget.
+  let padded = null;
+  for (let n = 100; n < INSTRUCTION_BUDGET; n += 25) {
+    const cfg = { ...base, rules: ["x".repeat(n)] };
+    const bytes = Buffer.byteLength(renderInstructions(cfg,
+      { numbered: true, lazySkills: true, skillDir: ".claude/skills" }));
+    if (bytes >= INSTRUCTION_BUDGET * 0.95 && bytes <= INSTRUCTION_BUDGET) { padded = cfg; break; }
+  }
+  assert.ok(padded, "could not build a within-5% fixture");
+  const warning = instructionBudgetWarning(padded);
+  assert.match(warning, /within 5% of the 3072-byte budget/);
+  const { errors, warnings, ok } = validateConfig(padded);
+  assert.equal(ok, true);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => /within 5%/.test(w)), warnings.join(" | "));
 });

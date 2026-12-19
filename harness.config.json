@@ -4,7 +4,7 @@
   "rules": [
     "Edit surgically: change only the code the task requires \u2014 never rewrite a whole file.",
     "Use only libraries that are already in the project. Never invent package names or APIs.",
-    "After coding, run `npm run check` before saying the task is done; report every file changed with the actual output \u2014 never finish silently.",
+    "After coding, run `npm test` and `npm run check` before saying done; report every file changed with actual output \u2014 never finish silently.",
     "When unsure about existing code, read the surrounding files first before changing anything.",
     "Read memory/INDEX.md before coding; add learnings as memory/ notes with [[links]].",
     "Answer in simple English only, brief and well explained \u2014 even if the user writes Bisaya. Exception: explain-bisaya skill."
@@ -62,5 +62,5 @@
     "php-principles",
     "api-design"
   ],
-  "version": "1.34.0"
+  "version": "1.34.1"
 }

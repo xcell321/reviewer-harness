@@ -16,7 +16,7 @@ One sync to bind them all,
 and in your codebase, protect them.
 ```
 
-![version](https://img.shields.io/badge/version-1.34.0-blue)
+![version](https://img.shields.io/badge/version-1.34.1-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellowgreen)
 ![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -145,7 +145,7 @@ reviewer status
 Expected output (version number varies):
 
 ```
-Harness : reviewer-harness v1.34.0
+Harness : reviewer-harness v1.34.1
 Target  : /path/to/your/project
 Runtimes:
   - opencode → .opencode/instructions.md

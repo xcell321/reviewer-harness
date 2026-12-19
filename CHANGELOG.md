@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 1.34.1 - 2026-12-19
+
+- Eval results doc: prose under rows 08 and 12 now matches the audit banner (both INVALID; no win, no bug-hunt conclusion drawn).
+- Guard: `reviewer validate` warns when the rendered instruction file is within 5% of its 3 KB budget, and tests assert repo + fresh-init files fit with skill triggers intact; the check-claim test now reads package.json scripts.
+- Fix: the "done" gate now requires both the test command and the check command; generated instruction files no longer claim `npm run check` runs tests + validate.
+- Removed the duplicate root `ROADMAP-sauron-grade.md` (byte-identical to `docs/ROADMAP-sauron-grade.md`; nothing linked to the root copy).
+- Doc corrections: dedupe-plan numbers re-measured; eval results rows 08 and 12 marked INVALID in the tables, matching the audit banner.
+
 ## 1.34.0 - 2026-12-19
 
 - Headroom fix: nodejs-quality version history moved verbatim to `references/changelog.md` (SKILL.md 8,191 -> 7,623 B, version 1.3.5); performance.md header notes combined CC BY / CC BY-SA material. Rules, descriptions, notices unchanged; TO VERIFY marks unchanged.

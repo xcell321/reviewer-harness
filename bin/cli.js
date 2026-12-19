@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { loadConfig } from "../lib/config.js";
 import { adapters, supportedRuntimes } from "../lib/adapters/index.js";
-import { sync, writeSafe } from "../lib/sync.js";
+import { sync, writeSafe, prepareRenderConfig } from "../lib/sync.js";
 import { initProject, initFull } from "../lib/init.js";
 import { removeHarness } from "../lib/remove.js";
 import { runProtectedCheck } from "../lib/protected-check.js";
@@ -443,6 +443,10 @@ function cmdCheck() {
 
 function cmdValidate() {
   const config = loadConfig(targetDir);
+  // Render-ready config so validate can warn when the instruction
+  // file nears its byte budget. Best-effort: if skills cannot load,
+  // the config report below still runs without the budget warning.
+  try { prepareRenderConfig(targetDir, config); } catch { /* warning only */ }
   const { errors, warnings, ok } = validateConfig(config, {
     knownRuntimes: supportedRuntimes,
   });

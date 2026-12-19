@@ -6,7 +6,7 @@
 
 - Startup: read only task files; do not scan repo/catalog/history.
 - Stack: JavaScript · npm · skills apply to the reviewed project, not this repo
-- Commands: test `npm test` · check `npm run check` (check = tests + validate gate) · single-test `npm test -- tests/FILE` · check `reviewer check`
+- Commands: test `npm test` · check `npm run check` · single-test `npm test -- tests/FILE` · check `reviewer check`
 - Conventions: ESM imports with .js extensions; zero runtime deps; no barrel files.
 - Structure: lib/ (core logic) · bin/ (CLI entry) · tests/ (test suite) · skills/ (skill playbooks) · agents/ (agent specs) · commands/ (slash commands) · docs/ (documentation) · evals/ (skill evals) · scripts/ (helper scripts) · memory/ (project notes)
 - Boundaries: protected, never commit/hand-edit: .env*, *.pem, *.key, .npmrc, CLAUDE.md, GEMINI.md, .clinerules, .opencode/instructions.md, .harness-manifest.json.
@@ -15,7 +15,7 @@
 
 1. Edit surgically: change only the code the task requires — never rewrite a whole file.
 2. Use only libraries that are already in the project. Never invent package names or APIs.
-3. After coding, run `npm run check` before saying the task is done; report every file changed with the actual output — never finish silently.
+3. After coding, run `npm test` and `npm run check` before saying done; report every file changed with actual output — never finish silently.
 4. When unsure about existing code, read the surrounding files first before changing anything.
 5. Read memory/INDEX.md before coding; add learnings as memory/ notes with [[links]].
 6. Answer in simple English only, brief and well explained — even if the user writes Bisaya. Exception: explain-bisaya skill.
