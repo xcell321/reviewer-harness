@@ -67,7 +67,7 @@ test("every skills/ file naming a CC source is listed in NOTICE.md", () => {
       else if (e.name.endsWith(".md")) {
         const text = readFileSync(abs, "utf8");
         if (/nodebestpractices|system-design-primer|OWASP/.test(text))
-          named.push(abs.slice(repoRoot.length + 1));
+          named.push(abs.slice(repoRoot.length + 1).split("\\").join("/"));
       }
     }
   };
