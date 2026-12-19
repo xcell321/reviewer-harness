@@ -1,5 +1,6 @@
 # Node.js quality — backend performance
 
+Combined CC BY / CC BY-SA material, see NOTICE.md.
 Moved out of SKILL.md unchanged (formerly merged skill backend-performance).
 
 ## Merged: backend-performance (2026-11-13)

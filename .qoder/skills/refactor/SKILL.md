@@ -133,7 +133,11 @@ Final: Done — 1 file split into 4 responsibility modules. Verification: tests 
 - AnastasiyaW, `refactoring-safely` skill (codex-claude-code-config) — safe-workflow model: smells as triggers, one transformation at a time, green between steps.
 - Rules 3, 11 (React/PHP parts) are labeled general practice where they appear; rules 6, 12, and 13 are project rules set by the user.
 
+- Adapted in part from goldbergyoni/nodebestpractices (structure by component, via nodejs-quality), licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/. Changes were made: distilled and reworded; that adapted material is shared under CC BY-SA 4.0 (share-alike) and is not covered by this package's MIT license; see NOTICE.md.
+
 ### Changelog
+
+- 1.3.1 (2026-12-19) — NOTICE.md carve-out / CC BY-SA 4.0 adapted notice added to Sources. Rules unchanged.
 
 - 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 

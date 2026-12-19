@@ -1,7 +1,7 @@
 ---
 name: ub-mode
 description: Uncle Bob mode — Clean Code discipline from Robert C. Martin (author of Clean Code): TDD first, CRAP < 10, duplication ≥ 0.8 eliminated, mutation-tested. Use on backend/logic changes, bug fixes, and refactors.
-version: 1.3.0
+version: 1.3.1
 ownerAgent: aragorn
 ---
 
@@ -156,8 +156,11 @@ Distilled from [unclebob/ub-mode](https://github.com/unclebob/ub-mode) — by Ro
 
 - ub-mode skill (source): https://github.com/unclebob/ub-mode
 - Clean Code (Robert C. Martin): the book behind the discipline
+- License notice: ub-mode is licensed under the MIT License. Copyright (c) 2026 Robert C. Martin. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. Upstream: https://github.com/unclebob/ub-mode (LICENSE at repo root). Changes were made: distilled and reorganized into this skill's template.
 
 ### Changelog
+
+- 1.3.1 (2026-12-19) — MIT copyright + permission notice added to Sources. Rules unchanged.
 
 - 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 

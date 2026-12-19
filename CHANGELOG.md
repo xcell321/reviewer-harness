@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Headroom fix: nodejs-quality version history moved verbatim to `references/changelog.md` (SKILL.md 8,191 -> 7,623 B, version 1.3.5); performance.md header notes combined CC BY / CC BY-SA material. Rules, descriptions, notices unchanged; TO VERIFY marks unchanged.
+
+- Combined-file license statements: NOTICE.md now states that system-design/SKILL.md, nodejs-quality/SKILL.md and nodejs-quality/references/performance.md combine CC BY 4.0 and CC BY-SA 4.0 material and are distributed as a whole under CC BY-SA 4.0; the two skills carry the same statement in Sources; notice test guards it. Rules and descriptions unchanged; TO VERIFY marks unchanged.
+
+- Self-contained Sources license notices in nodejs-quality and system-design (per source: name, fetched license, link, adapted, MIT carve-out) so they make sense in user projects without NOTICE.md; NOTICE.md now says the evidence files live in the source repository only and lists mentions-only files; notice tests extended (source-naming files must be listed, listed references must exist). Rules and descriptions unchanged; TO VERIFY marks unchanged.
+
+- NOTICE.md added and shipped in the npm package: adapted CC BY-SA 4.0 / CC BY 4.0 material (nodejs-quality, system-design, owasp-top10, api-security rules 13-16, refactor in part) is carved out of the package MIT license; OWASP noticed under the stricter CC BY-SA 4.0; notice-line test added. Rules unchanged; THIRD_PARTY_NOTICES TO VERIFY marks unchanged.
+
+- skills: license comply notices added to Sources (nodejs-quality CC BY-SA 4.0 adapted/share-alike, system-design CC BY 4.0 adapted, owasp-top10 + api-security OWASP attribution/adapted under CC BY-SA 4.0 (stricter notice), ub-mode MIT copyright + permission notice). Rules unchanged; THIRD_PARTY_NOTICES TO VERIFY marks unchanged pending Edsiel verification.
+
+- skills: ux-edge-states rewritten in own words (rules kept, description unchanged); license evidence table added to docs/license-audit.md (unverified by a human).
+
+- fix: `sync`/`init` no longer append the user-project .gitignore block inside the reviewer-harness repo itself (combined name + bin/cli.js + skills/ signal); skip is reported in the receipt.
+
 - `reviewer init --obsidian <vault>`: memory/ becomes a junction/symlink to `<vault>/<project>/` so agent notes appear in Obsidian automatically; existing notes moved, conflicts refuse, vaultPath recorded.
 
 - Tasks 1-5 quality round: realistic trigger prompts; runnable rule evals (scores still not run); license audit for 15 TO VERIFY rows; generated-copy drift test + dedupe plan (no copies deleted); 7 oversized skills split verbatim into references/.
