@@ -1,7 +1,7 @@
 ---
 name: api-security
 description: 17 API security rules — apply to every backend endpoint you build or review. No anonymous backdoors, no leaked secrets.
-version: 1.3.0
+version: 1.3.2
 ownerAgent: aragorn
 ---
 
@@ -93,12 +93,17 @@ Before reporting the task done, check each line against the actual work:
 
 - Rules 1–12 originate from the "12 API Security Rules" reel by Code Crack — the reel is their origin; their detailed wording in this file is general practice. Rules 13–17 cite their sources inline (OWASP; Vite, Supabase and PostgreSQL documentation).
 - OWASP API Security Top 10: https://owasp.org/API-Security/
+- License notice (OWASP-cited rules 13-16): Adapted from OWASP material (https://owasp.org/Top10/), licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/ (upstream LICENSE: https://github.com/OWASP/Top10/blob/master/LICENSE). Changes were made: distilled and reworded. The adapted material is shared under CC BY-SA 4.0 (share-alike) and is not covered by this package's MIT license; see NOTICE.md.
 - OWASP Cheat Sheet Series (API Security): https://cheatsheetseries.owasp.org/
 - OWASP Web Security Testing Guide: https://github.com/OWASP/wstg
 - Practice on a vulnerable API: https://github.com/OWASP/crAPI
 - Prevent committing secrets: https://github.com/awslabs/git-secrets
 
 ### Changelog
+
+- 1.3.2 (2026-12-19) — OWASP notice now plain CC BY-SA 4.0 (stricter); NOTICE.md carve-out stated. Rules unchanged.
+
+- 1.3.1 (2026-12-19) — OWASP license/attribution/adapted notice added to Sources (CC BY-SA 4.0 stricter notice; TO VERIFY kept in THIRD_PARTY_NOTICES.md). Rules unchanged; Code Crack rules 1-12 unchanged.
 
 - 1.2.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 

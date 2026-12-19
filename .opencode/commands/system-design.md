@@ -88,11 +88,20 @@ Before reporting the task done, check each line against the actual work:
 
 Every rule cites its source inline (the *Source:* line under each rule).
 
-- System design primer (377k stars): https://github.com/donnemartin/system-design-primer
+- Adapted from System design primer by donnemartin: https://github.com/donnemartin/system-design-primer — licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. Changes: distilled, reworded, reorganized; not covered by this package's MIT license.
 - CAP theorem revisited: https://robertgreiner.com/cap-theorem-revisited/
-- Node.js best practices (rate limiting, APM): https://github.com/goldbergyoni/nodebestpractices
+- Adapted in part from Node.js best practices by goldbergyoni (rate limiting, APM): https://github.com/goldbergyoni/nodebestpractices — licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/. Changes: distilled and reworded; shared under CC BY-SA 4.0 (share-alike), not covered by this package's MIT license. see NOTICE.md in the reviewer-harness package.
+- Combined file: this file combines material from system-design-primer (CC BY 4.0) and nodebestpractices (CC BY-SA 4.0), and the file as a whole is distributed under CC BY-SA 4.0.
 
 ### Changelog
+
+- 1.3.4 (2026-12-19) — Combined-file license statement in Sources. Rules unchanged.
+
+- 1.3.3 (2026-12-19) — Sources notices self-contained per source (name, license, link, adapted, MIT carve-out). Rules unchanged.
+
+- 1.3.2 (2026-12-19) — NOTICE.md carve-out line added to Sources. Rules unchanged.
+
+- 1.3.1 (2026-12-19) — License notices added to Sources (CC BY 4.0 adapted for system-design-primer; CC BY-SA 4.0 for nodebestpractices mentions). Rules unchanged.
 
 - 1.3.0 (2026-12-18) — Split into a core SKILL.md plus `references/` files that load on demand; content moved unchanged, plus a short core-rules summary and a reference index.
 

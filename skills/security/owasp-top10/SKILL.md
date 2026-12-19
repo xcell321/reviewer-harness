@@ -1,7 +1,7 @@
 ---
 name: owasp-top10
 description: OWASP Top 10 web security risks — check every app against these before shipping. The industry standard for web security.
-version: 1.2.0
+version: 1.2.2
 ownerAgent: aragorn
 ---
 
@@ -67,11 +67,16 @@ Before reporting the task done, check each line against the actual work:
 ### Sources
 
 - OWASP Top 10: https://owasp.org/Top10/
+- License notice: Adapted from OWASP material (https://owasp.org/Top10/), licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/ (upstream LICENSE: https://github.com/OWASP/Top10/blob/master/LICENSE). Changes were made: distilled and reworded. The adapted material is shared under CC BY-SA 4.0 (share-alike) and is not covered by this package's MIT license; see NOTICE.md.
 - Cheat Sheet Series: https://cheatsheetseries.owasp.org/
 - Test your app: https://github.com/OWASP/wstg
 - Practice: https://github.com/juice-shop/juice-shop
 
 ### Changelog
+
+- 1.2.2 (2026-12-19) — OWASP notice now plain CC BY-SA 4.0 (stricter); NOTICE.md carve-out stated. Rules unchanged.
+
+- 1.2.1 (2026-12-19) — OWASP license/attribution/adapted notice added to Sources (CC BY-SA 4.0 stricter notice; TO VERIFY kept in THIRD_PARTY_NOTICES.md). Rules unchanged.
 
 - 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
 

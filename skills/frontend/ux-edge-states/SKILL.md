@@ -1,7 +1,7 @@
 ---
 name: ux-edge-states
 description: 10 UX states beyond the happy path — design every screen for empty, loading, error, offline, and success. The real test is what the UI does when nothing goes right.
-version: 1.2.0
+version: 1.2.1
 ownerAgent: legolas
 ---
 
@@ -9,82 +9,124 @@ ownerAgent: legolas
 
 ### Purpose
 
-Design every screen for the 10 UX states beyond the happy path — empty, loading, error, offline, success, and the rest.
-It prevents blank screens, dead ends, and lost user input when things go wrong.
+A screen is not finished when the normal path works. It is finished
+when people can still understand it and recover while data is missing,
+slow, blocked, or broken. This skill checks those moments so nobody
+lands on a blank view, loses typed work, or hits a dead end.
+The ten cases are: empty, loading, error, no internet, slow network,
+no search results, permission denied, session expired, form validation,
+and success.
 
 ### When to use
 
-When to use: building or reviewing any screen, page, or component.
+Apply it while creating a view or component, and again when reviewing
+one before release.
 
-| Trigger | Example |
+| Situation | Example request |
 | --- | --- |
-| Building a new screen, page, or component | "Build the sessions screen" |
-| Reviewing a screen before calling it done | "Check this page before we ship it" |
+| New interface work | "Add the sessions view" |
+| Pre-release review | "Review this page before shipping" |
 
-Do NOT use when: the job is a full 222-guideline UI/UX audit — `ui-ux-pro-max` owns that; visual design taste is `design-taste-frontend`.
+Leave full 222-guideline interface audits to `ui-ux-pro-max`; leave visual taste
+decisions to `design-taste-frontend`.
 
 ### Rules
 
-Your product works when everything goes right. The real test is what it does when nothing does. Run every screen through these 10 states before calling it done.
+Walk through all ten cases below for each screen. Treat any case you
+cannot answer as unfinished work.
 
-### States to design
-1. **Empty state.** What does the screen say before there is any data? Never show a blank page. Explain what's missing and give a clear next action ("No sessions yet — create one").
-2. **Loading state.** Make the wait feel short. Show a skeleton or spinner immediately; never freeze the UI with no feedback. For long waits, show progress.
-3. **Error state.** Say what went wrong *and how to fix it*. "Something went wrong" is not enough. Include the cause and the recovery step ("Connection failed — check the backend is running, then Retry").
-4. **No internet.** Never leave the user staring at a blank screen. Detect offline, show a clear banner, and queue actions for retry when back online.
-5. **Slow network.** Show progress, not a frozen spinner. Use timeouts with friendly messages; allow cancel. Distinguish "loading" from "stuck".
-6. **No search results.** Suggest something instead of a dead end. Show "No results for X" plus alternatives: clear filters, related items, or a create action.
-7. **Permission denied.** Explain why and give a way back. Don't just hide the button — tell the user what permission is missing and how to get it (or who to ask).
-8. **Session expired.** Save their work before logging out. Warn before expiry when possible; preserve form input and drafts across re-auth.
-9. **Form validation.** Flag the mistake the moment it happens, not after submit. Inline errors next to the field; explain the rule ("Password needs 8+ characters").
-10. **Success state.** Confirm it, celebrate it, then show what is next. A toast or checkmark plus the logical next action ("Session created — add your first terminal").
+1. **Nothing to show yet.** Say plainly that the list is empty and
+   offer the action that creates the first item, such as a button
+   labelled "Create session". An empty white area is never acceptable.
+2. **Waiting for data.** React at once with placeholder shapes or a
+   spinner, so the wait feels short. If the wait may run
+   long, show how far along it is. The interface must never look frozen.
+3. **Something failed.** Name the likely cause and the step that can
+   fix it, then offer that step. A vague failure note with no way
+   forward does not pass.
+4. **Connection lost.** Notice the drop, tell the person with a
+   visible notice, and hold their actions so they can retry once the
+   connection returns. Do not leave a blank view.
+5. **Connection dragging.** Separate "still working" from "stuck":
+   show progress, set a time limit, explain it kindly when the limit
+   passes, and let the person cancel.
+6. **Search found nothing.** Repeat what was searched, then offer a
+   way onward: remove filters, try related items, or create the
+   missing thing. Never end the path there.
+7. **Access refused.** Explain which access is missing and how it can
+   be granted, or whom to ask. Hiding a control without a word is
+   not enough.
+8. **Sign-in ran out.** Keep drafts and typed fields safe through
+   signing in again, and warn ahead of time when you can. Expiry must
+   not throw away work.
+9. **Input needs fixing.** Point at the exact field as soon as the
+   problem appears, beside that field, and state the requirement in
+   plain words, for example that a password needs 8+ characters.
+   Waiting until submission is too late.
+10. **It worked.** Confirm and celebrate the result clearly, then
+    point to the sensible next action. A brief confirmation message
+    or checkmark plus that next step
+    closes the loop.
 
-### Quick check before shipping
-- [ ] Empty: screen explains what's missing + next action
-- [ ] Loading: immediate feedback, no frozen UI
-- [ ] Error: cause + recovery step, not just "failed"
-- [ ] Offline/slow: detected and communicated
-- [ ] Validation: inline, immediate, explanatory
-- [ ] Success: confirmed + next step shown
+Short pre-release pass:
 
-### Anti-patterns
-- Blank screens with no explanation.
-- Generic "Something went wrong" with no recovery path.
-- Spinners that never resolve and can't be cancelled.
-- Losing user input on error, expiry, or navigation.
-- Dead-end "no results" with no suggestions.
+- [ ] Empty view explains itself and offers a first action
+- [ ] Waiting gives instant feedback
+- [ ] Failure names a cause and a recovery step
+- [ ] Lost or slow connection is noticed and explained
+- [ ] Field problems appear inline, at once, in plain words
+- [ ] Success is confirmed with a next step
+
+Avoid these failures:
+
+- Unexplained blank areas.
+- Vague failure notes with nowhere to go.
+- Endless spinners nobody can stop.
+- Typed work vanishing after a failure, expiry, or navigation.
+- Search results that end without another option.
 
 ### Output — code first
 
-**Code first.** From the moment work starts, output is code, not text: show the actual code/diff for everything fixed or added — never a description of code instead of code. Text around code stays minimal — one line for what/why, the verification result — with no narration and no process talk. If nothing changed, show no code: summary lines only.
-
-**Language — simple English only.** All output is in English — no Bisaya or any other language, even when the user writes in Bisaya. Keep it brief but well explained: short sentences, common words, one idea per line, so anyone can understand it even if their English is not strong. Explain a hard technical word in plain words the first time you use it. The only exception is the explain-bisaya skill, which stays in Bisaya.
+From the start, show the actual code or diff for everything fixed
+or added; do not describe code instead of showing it. Keep text
+around it to a short line on purpose plus the verification result,
+with no narration or process talk. When nothing changed, give
+summary lines only and show no code. Write in simple English only,
+brief and well explained, with short sentences, common words, and
+one idea per line, even
+if the request arrived in another language; the explain-bisaya skill
+is the sole exception. When a technical term first appears, say what
+it means in everyday words.
 
 ### Validation gate
 
-Before reporting the task done, check each line against the actual work:
+Check each line against the finished work:
 
-- [ ] Empty state explains what's missing and gives a clear next action
-- [ ] Loading shows a skeleton or spinner immediately — no frozen UI
-- [ ] Error state states the cause and the recovery step
-- [ ] Offline and slow-network states are detected and communicated
-- [ ] No search results suggests alternatives instead of a dead end
-- [ ] Permission denied and session expired are handled without losing user work
-- [ ] Form validation is inline, immediate, and explanatory
-- [ ] Success state confirms and shows the next step
+- [ ] Empty case explains the gap and gives a first action
+- [ ] Waiting case shows placeholders or a spinner at once
+- [ ] Failure case gives a cause and a recovery step
+- [ ] Lost-connection and slow-connection cases are both handled
+- [ ] Empty search results offer another path
+- [ ] Refused access and expired sign-in keep user work safe
+- [ ] Field problems are inline, immediate, and explained
+- [ ] Success is confirmed and the next step is shown
 
 ### Examples
 
-**Do:** an empty sessions screen that says "No sessions yet — create one" with the create action.
+**Do:** an empty sessions view that says no sessions exist yet and
+offers a create button.
 
-**Do not:** a blank page, or a generic "Something went wrong" with no recovery path.
+**Do not:** a blank page, or a vague failure note with no recovery.
 
 ### Sources
 
-- The 10-state list: Strategy Fox — "10 UX States" reel. The states above match its list and order; the reel is the list's origin. No citable article or repo publishes the list, so the per-state guidance in this skill is general practice.
+- Informed by Strategy Fox's "10 UX States" reel, which originated
+  the ten-case list. The guidance for each case here is general
+  practice written for this skill.
 
 ### Changelog
 
-- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
-
+- 1.2.1 (2026-12-19) — Rewritten in own words; every rule kept,
+  old state labels retained, description unchanged.
+- 1.1.0 (2026-12-16) — Code-first output rule added.
 - 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.

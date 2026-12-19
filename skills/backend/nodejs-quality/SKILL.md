@@ -1,7 +1,7 @@
 ---
 name: nodejs-quality
 description: 93 Node.js backend rules distilled from nodebestpractices (105k stars) — the 62 quality rules (error handling, project structure, code style, testing, production, Node-specific security, Docker) plus the merged backend-performance (19) and devops-basics (12) rule sets. Excludes what system-design, api-security, and owasp-top10 cover.
-version: 1.3.0
+version: 1.3.5
 ownerAgent: frodo
 ---
 
@@ -37,6 +37,7 @@ Every rule below is distilled from goldbergyoni/nodebestpractices (cited per rul
 | `references/production-security-docker.md` | preparing production, hardening security, or writing a Dockerfile; also the gaps found by the effectiveness test. |
 | `references/performance.md` | a performance, caching, resilience, or concurrency question. |
 | `references/devops.md` | container images, shutdown, logging, or runtime guards. |
+| `references/changelog.md` | version history of this skill. |
 
 ### Quick check before shipping
 - [ ] Errors use one AppError type with `isOperational`; centralized handler; uncaught/rejection handlers wired
@@ -78,16 +79,14 @@ Before reporting the task done, check each line against the actual work:
 
 ### Sources
 
-Every rule cites its source inline (the *Source:* line under each rule).
-
-- Node.js best practices (105k stars): https://github.com/goldbergyoni/nodebestpractices
-- System design primer: https://github.com/donnemartin/system-design-primer
+- Adapted from Node.js best practices by goldbergyoni: https://github.com/goldbergyoni/nodebestpractices — licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/. Changes: distilled, reworded, reorganized; shared under CC BY-SA 4.0 (share-alike), not covered by this package's MIT license.
+- Adapted in part from System design primer by donnemartin: https://github.com/donnemartin/system-design-primer — licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. Changes: distilled and reworded; not covered by this package's MIT license.
+- OWASP-cited rules: Adapted from OWASP material (https://owasp.org/Top10/), licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/ (upstream LICENSE: https://github.com/OWASP/Top10/blob/master/LICENSE). Changes were made: distilled and reworded. The adapted material is shared under CC BY-SA 4.0 (share-alike) and is not covered by this package's MIT license; see NOTICE.md.
+- Combined file: combines material from nodebestpractices (CC BY-SA 4.0), system-design-primer (CC BY 4.0) and OWASP (CC BY-SA 4.0); the file as a whole is distributed under CC BY-SA 4.0.
 - Twelve-factor app: https://12factor.net/
 - Semantic versioning: https://semver.org/
 
 ### Changelog
 
-- 1.3.0 (2026-12-18) — Split into a core SKILL.md plus `references/` files that load on demand; all 93 rules moved unchanged, with a reference index added.
-- 1.1.0 (2026-12-16) — Code-first output rule: from the moment work starts, output is code — the actual code/diff for everything fixed or added, never a description of code — with minimal text around it, silent execution, and summary lines only when nothing changed. Work rules unchanged.
-
-- 1.0.0 — 2026-11-13 — Template retrofit; rules unchanged.
+- 1.3.5 (2026-12-19) — Version history moved to `references/changelog.md` for size headroom. Rules and notices unchanged.
+- Full version history: `references/changelog.md`.
