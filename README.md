@@ -441,7 +441,7 @@ Without the harness: "fix the login bug" → the AI rewrites the whole auth file
 
 ### Status
 
-Proven: the test suite passes; hand-edit, missing-manifest, skill-playbook, and secret-pattern checks fail as designed (tests); init is idempotent. NOT yet run: the evals in `evals/rules` (with/without harness), the real-session tests in `evals/sessions`, and the CI sync-diff job (see docs/ci-workflow.md). No result is claimed for those.
+Proven: the test suite passes; hand-edit, missing-manifest, skill-playbook, and secret-pattern checks fail as designed (tests); init is idempotent. A first eval batch (5 tasks, with/without harness) was run and was inconclusive — two rows invalid, two at ceiling; see `evals/rules/SCORES.md`. NOT yet run: a clean real-runtime eval batch, the real-session tests in `evals/sessions`, and the CI sync-diff job (see docs/ci-workflow.md). No measured benefit is claimed.
 
 ## Sandboxing and security notice
 
