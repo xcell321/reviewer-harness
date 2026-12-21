@@ -6,6 +6,7 @@ state a license, the entry is marked TO VERIFY — not guessed.
 
 | Source | URL | What was used | License (as stated in this repo) | Copyright |
 |---|---|---|---|---|
+| DietrichGebert/ponytail | https://github.com/DietrichGebert/ponytail | core rule 1 smallest-complete-change ladder distilled in own words | MIT License | Copyright (c) 2026 DietrichGebert |
 | iging/sauron | https://github.com/iging/sauron | database skills, php-principles, api-design, flutter/nextjs principles, design-tokens merge, graph engine (lib/graph.js) | MIT (stated in skill Sources / README) | not stated in this repo |
 | danpeg/bug-hunt | https://github.com/danpeg/bug-hunt | bug-hunt skill adapted | MIT License | Copyright (c) 2026 Dan Peguine |
 | VengeanceUI (Ashutoshx7) | https://github.com/Ashutoshx7/VengeanceUI | vengeance-ui skill distilled | MIT licensed (skill Sources) | not stated |
