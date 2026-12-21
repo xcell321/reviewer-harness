@@ -2,8 +2,7 @@
   "name": "reviewer-harness",
   "problem": "The problem \u2014 an AI with no guardrails: it sometimes breaks existing code it was never asked to touch, and hallucinates \u2014 inventing functions, libraries, or output that do not actually exist. These rules are the guardrails against that.",
   "rules": [
-    "Edit surgically: change only the code the task requires \u2014 never rewrite a whole file.",
-    "Use only libraries that are already in the project. Never invent package names or APIs.",
+    "Smallest complete change: skip unneeded; reuse codebase, stdlib, installed libraries only; never invent APIs; deletion beats addition; never cut validation/security/accessibility.",
     "After coding, run `npm test` and `npm run check` before saying done; report every file changed with actual output \u2014 never finish silently.",
     "When unsure about existing code, read the surrounding files first before changing anything.",
     "Read memory/INDEX.md before coding; add learnings as memory/ notes with [[links]].",

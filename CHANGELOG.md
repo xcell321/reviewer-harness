@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Core rule 1 is now the smallest-complete-change ladder (skip unneeded work; reuse codebase, standard library, then installed deps; deletion beats addition; never cut validation/security/accessibility), distilled in own words from DietrichGebert/ponytail (MIT). Rules 1-2 merged into one ladder rule (6 -> 5 rules); instruction files stay within the 3 KB budget.
+
 ## 1.34.1 - 2026-12-19
 
 - Eval results doc: prose under rows 08 and 12 now matches the audit banner (both INVALID; no win, no bug-hunt conclusion drawn).

@@ -13,12 +13,11 @@
 
 ## Rules — never break these
 
-1. Edit surgically: change only the code the task requires — never rewrite a whole file.
-2. Use only libraries that are already in the project. Never invent package names or APIs.
-3. After coding, run `npm test` and `npm run check` before saying done; report every file changed with actual output — never finish silently.
-4. When unsure about existing code, read the surrounding files first before changing anything.
-5. Read memory/INDEX.md before coding; add learnings as memory/ notes with [[links]].
-6. Answer in simple English only, brief and well explained — even if the user writes Bisaya. Exception: explain-bisaya skill.
+1. Smallest complete change: skip unneeded; reuse codebase, stdlib, installed libraries only; never invent APIs; deletion beats addition; never cut validation/security/accessibility.
+2. After coding, run `npm test` and `npm run check` before saying done; report every file changed with actual output — never finish silently.
+3. When unsure about existing code, read the surrounding files first before changing anything.
+4. Read memory/INDEX.md before coding; add learnings as memory/ notes with [[links]].
+5. Answer in simple English only, brief and well explained — even if the user writes Bisaya. Exception: explain-bisaya skill.
 
 ## Skills — use when the trigger matches
 
